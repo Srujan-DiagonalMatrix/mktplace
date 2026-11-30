@@ -1,1 +1,7 @@
-Will Akamai remove /businessvehicles from the URL before forwarding requests to ROVE, or will ROVE receive the full path?
+Hi, currently Akamai adds `/home/` when forwarding ROVE requests, while assets requested from `/assets/` return 404.
+
+Can we use this mapping for ROVE pages, assets and APIs?
+
+`/businessvehicles/assets/file.js` → `/assets/file.js`
+
+If `/home/` must remain, please confirm the path ROVE will receive.
