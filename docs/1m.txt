@@ -1,1 +1,10 @@
-brew install git-lfs && git lfs install && git push origin main
+uname -m
+command -v brew
+brew --prefix
+brew list --versions git-lfs
+command -v git
+command -v git-lfs
+git lfs version
+printf '%s\n' "$PATH"
+git config --show-origin --get core.hooksPath
+git push origin main
