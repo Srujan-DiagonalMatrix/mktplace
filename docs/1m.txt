@@ -1,8 +1,2 @@
-rove-backoffice-web-446065888450.europe-west1.run.app	GET	200	document	Other	0.5 kB	65 ms
-admin-CNRIIxde.js	GET	304	script	(index):3	0.1 kB	57 ms
-admin-BC8czWNH.css	GET	200	stylesheet	(index):4	(disk cache)	1 ms
-css2?family=Space+Grotesk:wght@400;500;600;700&display=swap	GET	200	stylesheet	admin-BC8czWNH.css:1	(memory cache)	0 ms
-V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2	GET	200	font	css2?family=Space+Grotesk:wght@400;500;600;700&display=swap	(memory cache)	0 ms
 session	GET	404	fetch	admin-CNRIIxde.js:40	0.2 kB	60 ms
 submissions?search=	GET	401	fetch	admin-CNRIIxde.js:40	0.2 kB	116 ms
-favicon.ico	GET	200	text/html	Other	0.5 kB	104 ms
