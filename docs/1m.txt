@@ -1,157 +1,173 @@
-python3 - <<'PY'
-import json
-import subprocess
-from datetime import datetime, timezone
+ROVE READ-ONLY DIAGNOSTICS
+UTC: 2026-12-02T16:45:50.781494+00:00
+Project: tactical-innovation-f2b97b | Region: europe-west1
 
-PROJECT = "tactical-innovation-f2b97b"
-REGION = "europe-west1"
-SERVICES = ["rove-web", "rove-backoffice-web", "rove-api"]
+=================================================================
+SERVICE: rove-web
+=================================================================
+Scaling mode: manual
+Manual instances: 0
+Service minimum: not set
+Revision minimum: not set
+Saved stop setting: none
+Ingress: all
+Invoker IAM check disabled: true
+Latest created: rove-web-00051-2m7
+Latest ready: rove-web-00089-qam
+Service URL: https://rove-web-b6v6r2j77a-ew.a.run.app
+FINDING: Service is intentionally PAUSED by manual scaling=0.
+FINDING: Latest created revision differs from latest ready revision.
 
-def run(args, timeout=45):
-    try:
-        result = subprocess.run(
-            args, capture_output=True, text=True, timeout=timeout
-        )
-        return result.returncode, result.stdout, result.stderr
-    except subprocess.TimeoutExpired:
-        return 124, "", "Command timed out"
+Readiness:
+{"lastTransitionTime": "2026-12-02T16:38:45.572892Z", "status": "True", "type": "Ready"}
+{"lastTransitionTime": "2026-12-02T16:38:45.503707Z", "status": "True", "type": "ConfigurationsReady"}
+{"lastTransitionTime": "2026-12-02T16:38:45.541900Z", "status": "True", "type": "RoutesReady"}
 
-def gc(*args):
-    return run(["gcloud", "--project=" + PROJECT, *args])
+Traffic:
+{"revisionName": "rove-web-00087-pul", "tag": "update-20261202155241-a70f68ce188f", "url": "https://update-20261202155241-a70f68ce188f---rove-web-b6v6r2j77a-ew.a.run.app"}
+{"revisionName": "rove-web-00088-siy", "tag": "update-20261202160157-a70f68ce188f", "url": "https://update-20261202160157-a70f68ce188f---rove-web-b6v6r2j77a-ew.a.run.app"}
+{"percent": 100, "revisionName": "rove-web-00089-qam", "tag": "u-20261202160540-a70f68ce", "url": "https://u-20261202160540-a70f68ce---rove-web-b6v6r2j77a-ew.a.run.app"}
 
-def http_check(url):
-    print("\nHTTP check:", url)
-    code, output, error = run([
-        "curl", "--silent", "--show-error", "--compressed",
-        "--connect-timeout", "10", "--max-time", "30",
-        "--output", "/dev/null",
-        "--write-out",
-        "HTTP=%{http_code} IP=%{remote_ip} "
-        "CONNECT=%{time_connect}s TOTAL=%{time_total}s "
-        "TYPE=%{content_type}\n",
-        url,
-    ], timeout=35)
-    print(output.strip() or "No HTTP response")
-    if code:
-        print("curl error:", error.strip())
+Images:
 
-print("ROVE READ-ONLY DIAGNOSTICS")
-print("UTC:", datetime.now(timezone.utc).isoformat())
-print("Project:", PROJECT, "| Region:", REGION)
+HTTP check: https://rove-web-b6v6r2j77a-ew.a.run.app/
+HTTP=503 IP=34.143.79.2 CONNECT=0.032996s TOTAL=0.119776s TYPE=text/html
 
-for service in SERVICES:
-    print("\n" + "=" * 65)
-    print("SERVICE:", service)
-    print("=" * 65)
+HTTP check: https://rove-web-b6v6r2j77a-ew.a.run.app/businessvehicles/
+HTTP=503 IP=34.143.79.2 CONNECT=0.017583s TOTAL=0.177065s TYPE=text/html
 
-    # Explicitly exclude container environment variables and secret values.
-    fields = (
-        "metadata.name,metadata.annotations,metadata.labels,"
-        "spec.template.metadata.annotations,"
-        "spec.template.spec.serviceAccountName,"
-        "spec.template.spec.containers.image,"
-        "status.url,status.conditions,status.traffic,"
-        "status.latestCreatedRevisionName,status.latestReadyRevisionName"
-    )
-    code, output, error = gc(
-        "run", "services", "describe", service,
-        "--region=" + REGION, "--format=json(" + fields + ")"
-    )
-    if code:
-        print("DESCRIBE FAILED:", error.strip())
-        continue
+HTTP check: https://rove-web-b6v6r2j77a-ew.a.run.app/api/health
+HTTP=503 IP=34.143.79.2 CONNECT=0.020754s TOTAL=0.220323s TYPE=text/html
 
-    try:
-        data = json.loads(output)
-    except ValueError:
-        print("Could not parse service details.")
-        continue
+Latest revisions:
+NAME                CREATION_TIMESTAMP           STATUS
+rove-web-00051-2m7  2026-12-02T16:37:25.785673Z  True
+rove-web-00089-qam  2026-12-02T16:09:27.610512Z  True
+rove-web-00088-siy  2026-12-02T16:04:20.704461Z  True
+rove-web-00087-pul  2026-12-02T15:55:41.477793Z  True
+rove-web-00047-qbk  2026-12-02T15:53:00.976712Z  True
 
-    metadata = data.get("metadata", {})
-    annotations = metadata.get("annotations", {})
-    template = data.get("spec", {}).get("template", {})
-    revision_annotations = template.get("metadata", {}).get("annotations", {})
-    status = data.get("status", {})
+Recent errors and failing requests (last 6 hours):
+No matching entries. This does not establish the cause.
 
-    mode = annotations.get("run.googleapis.com/scalingMode", "automatic/default")
-    manual = annotations.get("run.googleapis.com/manualInstanceCount", "not set")
-    print("Scaling mode:", mode)
-    print("Manual instances:", manual)
-    print("Service minimum:", annotations.get("run.googleapis.com/minScale", "not set"))
-    print("Revision minimum:", revision_annotations.get("autoscaling.knative.dev/minScale", "not set"))
-    print("Saved stop setting:", metadata.get("labels", {}).get("rove-stop-scaling", "none"))
-    print("Ingress:", annotations.get("run.googleapis.com/ingress", "default"))
-    print("Invoker IAM check disabled:",
-          annotations.get("run.googleapis.com/invoker-iam-disabled", "not set"))
-    print("Latest created:", status.get("latestCreatedRevisionName"))
-    print("Latest ready:", status.get("latestReadyRevisionName"))
-    print("Service URL:", status.get("url"))
+=================================================================
+SERVICE: rove-backoffice-web
+=================================================================
+Scaling mode: automatic
+Manual instances: not set
+Service minimum: 1
+Revision minimum: not set
+Saved stop setting: none
+Ingress: all
+Invoker IAM check disabled: true
+Latest created: rove-backoffice-web-00007-zaj
+Latest ready: rove-backoffice-web-00007-zaj
+Service URL: https://rove-backoffice-web-b6v6r2j77a-ew.a.run.app
 
-    if str(mode).lower() == "manual" and str(manual) == "0":
-        print("FINDING: Service is intentionally PAUSED by manual scaling=0.")
-    if status.get("latestCreatedRevisionName") != status.get("latestReadyRevisionName"):
-        print("FINDING: Latest created revision differs from latest ready revision.")
+Readiness:
+{"lastTransitionTime": "2026-12-02T16:09:55.370572Z", "status": "True", "type": "Ready"}
+{"lastTransitionTime": "2026-12-02T16:09:38.588619Z", "status": "True", "type": "ConfigurationsReady"}
+{"lastTransitionTime": "2026-12-02T16:09:55.338923Z", "status": "True", "type": "RoutesReady"}
 
-    print("\nReadiness:")
-    for condition in status.get("conditions", []):
-        print(json.dumps(condition, ensure_ascii=False))
+Traffic:
+{"percent": 100, "revisionName": "rove-backoffice-web-00007-zaj", "tag": "u-20261202160540-a70f68ce", "url": "https://u-20261202160540-a70f68ce---rove-backoffice-web-b6v6r2j77a-ew.a.run.app"}
 
-    print("\nTraffic:")
-    for target in status.get("traffic", []):
-        print(json.dumps(target, ensure_ascii=False))
+Images:
 
-    print("\nImages:")
-    for container in template.get("spec", {}).get("containers", []):
-        print(container.get("image", "unknown"))
+HTTP check: https://rove-backoffice-web-b6v6r2j77a-ew.a.run.app/
+HTTP=200 IP=34.143.76.2 CONNECT=0.031100s TOTAL=0.263931s TYPE=text/html
 
-    url = status.get("url", "")
-    if url.startswith("https://"):
-        paths = {
-            "rove-web": ["/", "/businessvehicles/", "/api/health"],
-            "rove-backoffice-web": ["/", "/api/admin/session"],
-            "rove-api": ["/api/health", "/api/admin/session"],
-        }[service]
-        for path in paths:
-            http_check(url.rstrip("/") + path)
+HTTP check: https://rove-backoffice-web-b6v6r2j77a-ew.a.run.app/api/admin/session
+HTTP=401 IP=34.143.76.2 CONNECT=0.016897s TOTAL=0.343751s TYPE=application/json
 
-    print("\nLatest revisions:")
-    code, output, error = gc(
-        "run", "revisions", "list",
-        "--service=" + service, "--region=" + REGION,
-        "--sort-by=~metadata.creationTimestamp", "--limit=5",
-        "--format=table(metadata.name,metadata.creationTimestamp,status.conditions[0].status)"
-    )
-    print(output.strip() if code == 0 else error.strip())
+Latest revisions:
+NAME                           CREATION_TIMESTAMP           STATUS
+rove-backoffice-web-00007-zaj  2026-12-02T16:09:38.160159Z  True
+rove-backoffice-web-00004-dfs  2026-12-02T15:53:07.295535Z  True
+rove-backoffice-web-00003-zmg  2026-12-02T15:06:49.854837Z  True
+rove-backoffice-web-00002-c5k  2026-12-02T14:37:46.787518Z  True
+rove-backoffice-web-00001-qds  2026-12-02T14:37:32.854405Z  True
 
-    print("\nRecent errors and failing requests (last 6 hours):")
-    log_filter = (
-        'resource.type="cloud_run_revision" '
-        f'AND resource.labels.service_name="{service}" '
-        f'AND resource.labels.location="{REGION}" '
-        'AND (severity>=ERROR OR httpRequest.status>=500 '
-        'OR textPayload:"[error]" OR textPayload:"[crit]" '
-        'OR textPayload:"[emerg]")'
-    )
-    code, output, error = gc(
-        "logging", "read", log_filter,
-        "--freshness=6h", "--limit=15",
-        "--format=json(timestamp,severity,resource.labels.revision_name,"
-        "httpRequest.status,textPayload,jsonPayload.message)"
-    )
-    if code:
-        print("LOG QUERY FAILED:", error.strip())
-    elif output.strip() in ("", "[]"):
-        print("No matching entries. This does not establish the cause.")
-    else:
-        print(output.strip())
+Recent errors and failing requests (last 6 hours):
+[
+  {
+    "resource": {
+      "labels": {
+        "revision_name": ""
+      }
+    },
+    "severity": "ERROR",
+    "timestamp": "2026-12-02T16:04:30.234108Z"
+  },
+  {
+    "resource": {
+      "labels": {
+        "revision_name": ""
+      }
+    },
+    "severity": "ERROR",
+    "timestamp": "2026-12-02T15:55:51.257822Z"
+  },
+  {
+    "resource": {
+      "labels": {
+        "revision_name": ""
+      }
+    },
+    "severity": "ERROR",
+    "timestamp": "2026-12-02T14:37:32.158991Z"
+  }
+]
 
-print("\n" + "=" * 65)
-print("INTERPRETATION")
-print("- manual scaling=0: intentionally paused.")
-print("- /api/admin/session returning 401 before login: expected.")
-print("- /api/admin/session returning 404: check API version or proxy target.")
-print("- HTTP 403: check Cloud Run access settings.")
-print("- HTTP 500: inspect the matching revision's error logs.")
-print("- No logs plus a curl error: investigate the Mac/network/proxy path.")
-print("Diagnostics completed. No service settings were changed.")
-PY
+=================================================================
+SERVICE: rove-api
+=================================================================
+Scaling mode: automatic
+Manual instances: not set
+Service minimum: not set
+Revision minimum: 0
+Saved stop setting: none
+Ingress: all
+Invoker IAM check disabled: true
+Latest created: rove-api-00093-bip
+Latest ready: rove-api-00093-bip
+Service URL: https://rove-api-b6v6r2j77a-ew.a.run.app
+
+Readiness:
+{"lastTransitionTime": "2026-12-02T16:09:48.057422Z", "status": "True", "type": "Ready"}
+{"lastTransitionTime": "2026-12-02T16:09:02.836941Z", "status": "True", "type": "ConfigurationsReady"}
+{"lastTransitionTime": "2026-12-02T16:09:48.006445Z", "status": "True", "type": "RoutesReady"}
+
+Traffic:
+{"revisionName": "rove-api-00091-jov", "tag": "update-20261202155241-a70f68ce188f", "url": "https://update-20261202155241-a70f68ce188f---rove-api-b6v6r2j77a-ew.a.run.app"}
+{"revisionName": "rove-api-00092-tix", "tag": "update-20261202160157-a70f68ce188f", "url": "https://update-20261202160157-a70f68ce188f---rove-api-b6v6r2j77a-ew.a.run.app"}
+{"percent": 100, "revisionName": "rove-api-00093-bip", "tag": "u-20261202160540-a70f68ce", "url": "https://u-20261202160540-a70f68ce---rove-api-b6v6r2j77a-ew.a.run.app"}
+
+Images:
+
+HTTP check: https://rove-api-b6v6r2j77a-ew.a.run.app/api/health
+HTTP=200 IP=34.143.79.2 CONNECT=0.042751s TOTAL=0.264269s TYPE=application/json
+
+HTTP check: https://rove-api-b6v6r2j77a-ew.a.run.app/api/admin/session
+HTTP=401 IP=34.143.79.2 CONNECT=0.016523s TOTAL=0.320092s TYPE=application/json
+
+Latest revisions:
+NAME                CREATION_TIMESTAMP           STATUS
+rove-api-00093-bip  2026-12-02T16:09:02.133913Z  True
+rove-api-00092-tix  2026-12-02T16:04:03.513864Z  True
+rove-api-00091-jov  2026-12-02T15:55:23.743369Z  True
+rove-api-00051-67v  2026-12-02T15:52:54.425758Z  True
+rove-api-00050-7m2  2026-12-02T15:07:12.002536Z  True
+
+Recent errors and failing requests (last 6 hours):
+No matching entries. This does not establish the cause.
+
+=================================================================
+INTERPRETATION
+- manual scaling=0: intentionally paused.
+- /api/admin/session returning 401 before login: expected.
+- /api/admin/session returning 404: check API version or proxy target.
+- HTTP 403: check Cloud Run access settings.
+- HTTP 500: inspect the matching revision's error logs.
+- No logs plus a curl error: investigate the Mac/network/proxy path.
+Diagnostics completed. No service settings were changed.
