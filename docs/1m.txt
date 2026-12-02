@@ -1,4 +1,2 @@
-export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
-git lfs install
-git switch main &&
-git pull --rebase --autostash origin main &&
+https://rove-admin-web-446065888450.europe-west1.run.app
+https://rove-web-446065888450.europe-west1.run.app
