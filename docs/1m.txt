@@ -1,7 +1,18 @@
-gcloud run services describe rove-api \
-  --project=tactical-innovation-f2b97b \
-  --region=europe-west1 \
-  --format='yaml(status.url,status.latestReadyRevisionName,status.traffic)'
-
-curl -sS -w '\nHTTP %{http_code}\n' \
+status:
+  latestReadyRevisionName: rove-api-00093-bip
+  traffic:
+  - revisionName: rove-api-00091-jov
+    tag: update-20261202155241-a70f68ce188f
+    url: https://update-20261202155241-a70f68ce188f---rove-api-b6v6r2j77a-ew.a.run.app
+  - revisionName: rove-api-00092-tix
+    tag: update-20261202160157-a70f68ce188f
+    url: https://update-20261202160157-a70f68ce188f---rove-api-b6v6r2j77a-ew.a.run.app
+  - percent: 100
+    revisionName: rove-api-00093-bip
+    tag: u-20261202160540-a70f68ce
+    url: https://u-20261202160540-a70f68ce---rove-api-b6v6r2j77a-ew.a.run.app
+  url: https://rove-api-b6v6r2j77a-ew.a.run.app
+srujan.kumar@DEV-H59N27LXKY rove % curl -sS -w '\nHTTP %{http_code}\n' \
   https://rove-api-446065888450.europe-west1.run.app/api/admin/session
+{"detail":"Admin authentication required"}
+HTTP 401
