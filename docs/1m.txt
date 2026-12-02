@@ -39,3 +39,10 @@ error: failed to push some refs to 'github.com:Srujan-DiagonalMatrix/mktplace.gi
 2026-12-02 14:19:32.506 [info] > git for-each-ref --sort -committerdate --format %(refname)%00%(objectname)%00%(*objectname) [17ms]
 2026-12-02 14:19:32.509 [info] > git status -z -uall [21ms]
 2026-12-02 14:19:32.627 [info] > git check-ignore -v -z --stdin [22ms]
+
+
+> git push origin main:main
+
+This repository is configured for Git LFS but 'git-lfs' was not found on your path. If you no longer wish to use Git LFS, remove this hook by deleting the 'pre-push' file in the hooks directory (set by 'core.hookspath'; usually '.git/hooks').
+
+error: failed to push some refs to 'github.com:Srujan-DiagonalMatrix/mktplace.git'
