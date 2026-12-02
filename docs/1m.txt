@@ -1,18 +1,14 @@
-status:
-  latestReadyRevisionName: rove-api-00093-bip
-  traffic:
-  - revisionName: rove-api-00091-jov
-    tag: update-20261202155241-a70f68ce188f
-    url: https://update-20261202155241-a70f68ce188f---rove-api-b6v6r2j77a-ew.a.run.app
-  - revisionName: rove-api-00092-tix
-    tag: update-20261202160157-a70f68ce188f
-    url: https://update-20261202160157-a70f68ce188f---rove-api-b6v6r2j77a-ew.a.run.app
-  - percent: 100
-    revisionName: rove-api-00093-bip
-    tag: u-20261202160540-a70f68ce
-    url: https://u-20261202160540-a70f68ce---rove-api-b6v6r2j77a-ew.a.run.app
-  url: https://rove-api-b6v6r2j77a-ew.a.run.app
-srujan.kumar@DEV-H59N27LXKY rove % curl -sS -w '\nHTTP %{http_code}\n' \
-  https://rove-api-446065888450.europe-west1.run.app/api/admin/session
-{"detail":"Admin authentication required"}
-HTTP 401
+=== 2. Inspect existing services and database configuration ===
+✓ Deploying... Done.                                                           
+  ✓ Creating Revision...                                                       
+Done.                                                                          
+Service [rove-web] revision [rove-web-00089-qam] has been deployed and is serving 100 percent of traffic.
+Service URL: https://rove-web-446065888450.europe-west1.run.app
+The revision can be reached directly at https://u-20261202160540-a70f68ce---rove-web-b6v6r2j77a-ew.a.run.app
+Proxy locally with: gcloud run services proxy rove-web --region europe-west1 --project tactical-innovation-f2b97b
+Started: rove-web.
+Checking https://rove-api-b6v6r2j77a-ew.a.run.app/api/health
+Checking https://rove-web-b6v6r2j77a-ew.a.run.app/
+curl: (56) The requested URL returned error: 500
+Deployment failed at line 183.
+Database migrations are not automatically reversed. Do not reset the database.
