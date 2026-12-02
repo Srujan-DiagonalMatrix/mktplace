@@ -1,6 +1,157 @@
-gcloud logging read \
-  'resource.type="cloud_run_revision" AND resource.labels.service_name="rove-web" AND (httpRequest.status>=500 OR textPayload:"[error]" OR textPayload:"[crit]" OR textPayload:"[emerg]")' \
-  --project=tactical-innovation-f2b97b \
-  --freshness=2h \
-  --limit=30 \
-  --format=json
+python3 - <<'PY'
+import json
+import subprocess
+from datetime import datetime, timezone
+
+PROJECT = "tactical-innovation-f2b97b"
+REGION = "europe-west1"
+SERVICES = ["rove-web", "rove-backoffice-web", "rove-api"]
+
+def run(args, timeout=45):
+    try:
+        result = subprocess.run(
+            args, capture_output=True, text=True, timeout=timeout
+        )
+        return result.returncode, result.stdout, result.stderr
+    except subprocess.TimeoutExpired:
+        return 124, "", "Command timed out"
+
+def gc(*args):
+    return run(["gcloud", "--project=" + PROJECT, *args])
+
+def http_check(url):
+    print("\nHTTP check:", url)
+    code, output, error = run([
+        "curl", "--silent", "--show-error", "--compressed",
+        "--connect-timeout", "10", "--max-time", "30",
+        "--output", "/dev/null",
+        "--write-out",
+        "HTTP=%{http_code} IP=%{remote_ip} "
+        "CONNECT=%{time_connect}s TOTAL=%{time_total}s "
+        "TYPE=%{content_type}\n",
+        url,
+    ], timeout=35)
+    print(output.strip() or "No HTTP response")
+    if code:
+        print("curl error:", error.strip())
+
+print("ROVE READ-ONLY DIAGNOSTICS")
+print("UTC:", datetime.now(timezone.utc).isoformat())
+print("Project:", PROJECT, "| Region:", REGION)
+
+for service in SERVICES:
+    print("\n" + "=" * 65)
+    print("SERVICE:", service)
+    print("=" * 65)
+
+    # Explicitly exclude container environment variables and secret values.
+    fields = (
+        "metadata.name,metadata.annotations,metadata.labels,"
+        "spec.template.metadata.annotations,"
+        "spec.template.spec.serviceAccountName,"
+        "spec.template.spec.containers.image,"
+        "status.url,status.conditions,status.traffic,"
+        "status.latestCreatedRevisionName,status.latestReadyRevisionName"
+    )
+    code, output, error = gc(
+        "run", "services", "describe", service,
+        "--region=" + REGION, "--format=json(" + fields + ")"
+    )
+    if code:
+        print("DESCRIBE FAILED:", error.strip())
+        continue
+
+    try:
+        data = json.loads(output)
+    except ValueError:
+        print("Could not parse service details.")
+        continue
+
+    metadata = data.get("metadata", {})
+    annotations = metadata.get("annotations", {})
+    template = data.get("spec", {}).get("template", {})
+    revision_annotations = template.get("metadata", {}).get("annotations", {})
+    status = data.get("status", {})
+
+    mode = annotations.get("run.googleapis.com/scalingMode", "automatic/default")
+    manual = annotations.get("run.googleapis.com/manualInstanceCount", "not set")
+    print("Scaling mode:", mode)
+    print("Manual instances:", manual)
+    print("Service minimum:", annotations.get("run.googleapis.com/minScale", "not set"))
+    print("Revision minimum:", revision_annotations.get("autoscaling.knative.dev/minScale", "not set"))
+    print("Saved stop setting:", metadata.get("labels", {}).get("rove-stop-scaling", "none"))
+    print("Ingress:", annotations.get("run.googleapis.com/ingress", "default"))
+    print("Invoker IAM check disabled:",
+          annotations.get("run.googleapis.com/invoker-iam-disabled", "not set"))
+    print("Latest created:", status.get("latestCreatedRevisionName"))
+    print("Latest ready:", status.get("latestReadyRevisionName"))
+    print("Service URL:", status.get("url"))
+
+    if str(mode).lower() == "manual" and str(manual) == "0":
+        print("FINDING: Service is intentionally PAUSED by manual scaling=0.")
+    if status.get("latestCreatedRevisionName") != status.get("latestReadyRevisionName"):
+        print("FINDING: Latest created revision differs from latest ready revision.")
+
+    print("\nReadiness:")
+    for condition in status.get("conditions", []):
+        print(json.dumps(condition, ensure_ascii=False))
+
+    print("\nTraffic:")
+    for target in status.get("traffic", []):
+        print(json.dumps(target, ensure_ascii=False))
+
+    print("\nImages:")
+    for container in template.get("spec", {}).get("containers", []):
+        print(container.get("image", "unknown"))
+
+    url = status.get("url", "")
+    if url.startswith("https://"):
+        paths = {
+            "rove-web": ["/", "/businessvehicles/", "/api/health"],
+            "rove-backoffice-web": ["/", "/api/admin/session"],
+            "rove-api": ["/api/health", "/api/admin/session"],
+        }[service]
+        for path in paths:
+            http_check(url.rstrip("/") + path)
+
+    print("\nLatest revisions:")
+    code, output, error = gc(
+        "run", "revisions", "list",
+        "--service=" + service, "--region=" + REGION,
+        "--sort-by=~metadata.creationTimestamp", "--limit=5",
+        "--format=table(metadata.name,metadata.creationTimestamp,status.conditions[0].status)"
+    )
+    print(output.strip() if code == 0 else error.strip())
+
+    print("\nRecent errors and failing requests (last 6 hours):")
+    log_filter = (
+        'resource.type="cloud_run_revision" '
+        f'AND resource.labels.service_name="{service}" '
+        f'AND resource.labels.location="{REGION}" '
+        'AND (severity>=ERROR OR httpRequest.status>=500 '
+        'OR textPayload:"[error]" OR textPayload:"[crit]" '
+        'OR textPayload:"[emerg]")'
+    )
+    code, output, error = gc(
+        "logging", "read", log_filter,
+        "--freshness=6h", "--limit=15",
+        "--format=json(timestamp,severity,resource.labels.revision_name,"
+        "httpRequest.status,textPayload,jsonPayload.message)"
+    )
+    if code:
+        print("LOG QUERY FAILED:", error.strip())
+    elif output.strip() in ("", "[]"):
+        print("No matching entries. This does not establish the cause.")
+    else:
+        print(output.strip())
+
+print("\n" + "=" * 65)
+print("INTERPRETATION")
+print("- manual scaling=0: intentionally paused.")
+print("- /api/admin/session returning 401 before login: expected.")
+print("- /api/admin/session returning 404: check API version or proxy target.")
+print("- HTTP 403: check Cloud Run access settings.")
+print("- HTTP 500: inspect the matching revision's error logs.")
+print("- No logs plus a curl error: investigate the Mac/network/proxy path.")
+print("Diagnostics completed. No service settings were changed.")
+PY
