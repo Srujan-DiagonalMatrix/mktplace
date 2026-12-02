@@ -1,35 +1,5 @@
-{
-  "textPayload": "The request was not authenticated. Either allow unauthenticated invocations or set the proper Authorization header. Empty Authorization header value. Read more at https://cloud.google.com/run/docs/securing/authenticating Additional troubleshooting documentation can be found at: https://cloud.google.com/run/docs/troubleshooting#unauthorized-client",
-  "insertId": "6b102e2400064954183baad3",
-  "httpRequest": {
-    "requestMethod": "GET",
-    "requestUrl": "https://rove-backoffice-web-446065888450.europe-west1.run.app/",
-    "requestSize": "1372",
-    "status": 403,
-    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
-    "remoteIp": "148.64.29.81",
-    "serverIp": "34.143.77.2",
-    "latency": "0s",
-    "protocol": "HTTP/1.1"
-  },
-  "resource": {
-    "type": "cloud_run_revision",
-    "labels": {
-      "revision_name": "rove-backoffice-web-00002-c5k",
-      "configuration_name": "rove-backoffice-web",
-      "project_id": "tactical-innovation-f2b97b",
-      "service_name": "rove-backoffice-web",
-      "location": "europe-west1"
-    }
-  },
-  "timestamp": "2026-12-02T14:41:40.139784Z",
-  "severity": "WARNING",
-  "labels": {
-    "rove-stop-scaling": "auto"
-  },
-  "logName": "projects/tactical-innovation-f2b97b/logs/run.googleapis.com%2Frequests",
-  "trace": "projects/tactical-innovation-f2b97b/traces/1f4bc25a1a1c902fffab6229afa99fe9",
-  "receiveTimestamp": "2026-12-02T14:41:40.418561173Z",
-  "spanId": "3f61e9ec444b708e",
-  "traceSampled": true
-}
+gcloud run services add-iam-policy-binding rove-backoffice-web \
+  --project=tactical-innovation-f2b97b \
+  --region=europe-west1 \
+  --member="allUsers" \
+  --role="roles/run.invoker"
