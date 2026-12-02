@@ -1,4 +1,4 @@
 git status &&
 git fetch origin &&
 git rebase --autostash origin/main &&
-git push origin HEAD:main
+git push origin HEAD:main.
