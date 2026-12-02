@@ -1,78 +1,11 @@
-=== 5. Configure one-off migration Job ===
-Creating Cloud Run job [rove-migrate-update-20261202134619-c8995cd493e0] in project [tactical-innovation-f2b97b] region [europe-west1]
-X Creating job... spec.template.spec.containers[0].env[9].value_from.secret_key
-_ref.name: Permission denied on secret: projects/446065888450/secrets/ADMIN_USE
-RNAME1/versions/latest for Revision service account rove-api-runtime@tactical-i
-nnovation-f2b97b.iam.gserviceaccount.com. The service account used must be gran
-ted the 'Secret Manager Secret Accessor' role (roles/secretmanager.secretAccess
-or) at the secret, project or higher level.                                    
-spec.template.spec.containers[0].en
-v[10].value_from.secret_key_ref.name: Permission denied on secret: projects/446
-065888450/secrets/ADMIN_PASSWORD1/versions/latest for Revision service account 
-rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.com. The servic
-e account used must be granted the 'Secret Manager Secret Accessor' role (roles
-/secretmanager.secretAccessor) at the secret, project or higher level.         
-spec.tem
-plate.spec.containers[0].env[11].value_from.secret_key_ref.name: Permission den
-ied on secret: projects/446065888450/secrets/ADMIN_USERNAME2/versions/latest fo
-r Revision service account rove-api-runtime@tactical-innovation-f2b97b.iam.gser
-viceaccount.com. The service account used must be granted the 'Secret Manager S
-ecret Accessor' role (roles/secretmanager.secretAccessor) at the secret, projec
-t or higher level.                                                             
-spec.template.spec.containers[0].env[12].value_from.secret_k
-ey_ref.name: Permission denied on secret: projects/446065888450/secrets/ADMIN_P
-ASSWORD2/versions/latest for Revision service account rove-api-runtime@tactical
--innovation-f2b97b.iam.gserviceaccount.com. The service account used must be gr
-anted the 'Secret Manager Secret Accessor' role (roles/secretmanager.secretAcce
-ssor) at the secret, project or higher level.                                  
-spec.template.spec.containers[0].
-env[13].value_from.secret_key_ref.name: Permission denied on secret: projects/4
-46065888450/secrets/READER_USERNAME1/versions/latest for Revision service accou
-nt rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.com. The ser
-vice account used must be granted the 'Secret Manager Secret Accessor' role (ro
-les/secretmanager.secretAccessor) at the secret, project or higher level.      
-spec.
-template.spec.containers[0].env[14].value_from.secret_key_ref.name: Permission 
-denied on secret: projects/446065888450/secrets/READER_PASSWORD1/versions/lates
-t for Revision service account rove-api-runtime@tactical-innovation-f2b97b.iam.
-gserviceaccount.com. The service account used must be granted the 'Secret Manag
-er Secret Accessor' role (roles/secretmanager.secretAccessor) at the secret, pr
-oject or higher level.                                                         
-spec.template.spec.containers[0].env[15].value_from.secr
-et_key_ref.name: Permission denied on secret: projects/446065888450/secrets/REA
-DER_USERNAME2/versions/latest for Revision service account rove-api-runtime@tac
-tical-innovation-f2b97b.iam.gserviceaccount.com. The service account used must 
-be granted the 'Secret Manager Secret Accessor' role (roles/secretmanager.secre
-tAccessor) at the secret, project or higher level.                             
-spec.template.spec.container
-s[0].env[16].value_from.secret_key_ref.name: Permission denied on secret: proje
-cts/446065888450/secrets/READER_PASSWORD2/versions/latest for Revision service 
-account rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.com. Th
-e service account used must be granted the 'Secret Manager Secret Accessor' rol
-e (roles/secretmanager.secretAccessor) at the secret, project or higher level. 
-
-spec.template.spec.containers[0].env[17].value_from.secret_key_ref.name: Permis
-sion denied on secret: projects/446065888450/secrets/READER_USERNAME3/versions/
-latest for Revision service account rove-api-runtime@tactical-innovation-f2b97b
-.iam.gserviceaccount.com. The service account used must be granted the 'Secret 
-Manager Secret Accessor' role (roles/secretmanager.secretAccessor) at the secre
-t, project or higher level.                                                    
-spec.template.spec.containers[0].env[18].value_from
-.secret_key_ref.name: Permission denied on secret: projects/446065888450/secret
-s/READER_PASSWORD3/versions/latest for Revision service account rove-api-runtim
-e@tactical-innovation-f2b97b.iam.gserviceaccount.com. The service account used 
-must be granted the 'Secret Manager Secret Accessor' role (roles/secretmanager.
-secretAccessor) at the secret, project or higher level.                        
-Job failed to deploy                                                           
-ERROR: (gcloud.run.jobs.replace) spec.template.spec.containers[0].env[9].value_from.secret_key_ref.name: Permission denied on secret: projects/446065888450/secrets/ADMIN_USERNAME1/versions/latest for Revision service account rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.com. The service account used must be granted the 'Secret Manager Secret Accessor' role (roles/secretmanager.secretAccessor) at the secret, project or higher level.
-spec.template.spec.containers[0].env[10].value_from.secret_key_ref.name: Permission denied on secret: projects/446065888450/secrets/ADMIN_PASSWORD1/versions/latest for Revision service account rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.com. The service account used must be granted the 'Secret Manager Secret Accessor' role (roles/secretmanager.secretAccessor) at the secret, project or higher level.
-spec.template.spec.containers[0].env[11].value_from.secret_key_ref.name: Permission denied on secret: projects/446065888450/secrets/ADMIN_USERNAME2/versions/latest for Revision service account rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.com. The service account used must be granted the 'Secret Manager Secret Accessor' role (roles/secretmanager.secretAccessor) at the secret, project or higher level.
-spec.template.spec.containers[0].env[12].value_from.secret_key_ref.name: Permission denied on secret: projects/446065888450/secrets/ADMIN_PASSWORD2/versions/latest for Revision service account rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.com. The service account used must be granted the 'Secret Manager Secret Accessor' role (roles/secretmanager.secretAccessor) at the secret, project or higher level.
-spec.template.spec.containers[0].env[13].value_from.secret_key_ref.name: Permission denied on secret: projects/446065888450/secrets/READER_USERNAME1/versions/latest for Revision service account rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.com. The service account used must be granted the 'Secret Manager Secret Accessor' role (roles/secretmanager.secretAccessor) at the secret, project or higher level.
-spec.template.spec.containers[0].env[14].value_from.secret_key_ref.name: Permission denied on secret: projects/446065888450/secrets/READER_PASSWORD1/versions/latest for Revision service account rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.com. The service account used must be granted the 'Secret Manager Secret Accessor' role (roles/secretmanager.secretAccessor) at the secret, project or higher level.
-spec.template.spec.containers[0].env[15].value_from.secret_key_ref.name: Permission denied on secret: projects/446065888450/secrets/READER_USERNAME2/versions/latest for Revision service account rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.com. The service account used must be granted the 'Secret Manager Secret Accessor' role (roles/secretmanager.secretAccessor) at the secret, project or higher level.
-spec.template.spec.containers[0].env[16].value_from.secret_key_ref.name: Permission denied on secret: projects/446065888450/secrets/READER_PASSWORD2/versions/latest for Revision service account rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.com. The service account used must be granted the 'Secret Manager Secret Accessor' role (roles/secretmanager.secretAccessor) at the secret, project or higher level.
-spec.template.spec.containers[0].env[17].value_from.secret_key_ref.name: Permission denied on secret: projects/446065888450/secrets/READER_USERNAME3/versions/latest for Revision service account rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.com. The service account used must be granted the 'Secret Manager Secret Accessor' role (roles/secretmanager.secretAccessor) at the secret, project or higher level.
-spec.template.spec.containers[0].env[18].value_from.secret_key_ref.name: Permission denied on secret: projects/446065888450/secrets/READER_PASSWORD3/versions/latest for Revision service account rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.com. The service account used must be granted the 'Secret Manager Secret Accessor' role (roles/secretmanager.secretAccessor) at the secret, project or higher level.
-Deployment failed at line 156.
-Database migrations are not automatically reversed. Do not reset the database.
+(
+  set -e
+  for secret in ADMIN_USERNAME1 ADMIN_PASSWORD1 ADMIN_USERNAME2 ADMIN_PASSWORD2 READER_USERNAME1 READER_PASSWORD1 READER_USERNAME2 READER_PASSWORD2 READER_USERNAME3 READER_PASSWORD3
+  do
+    gcloud secrets add-iam-policy-binding "$secret" \
+      --project=tactical-innovation-f2b97b \
+      --member="serviceAccount:rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.com" \
+      --role="roles/secretmanager.secretAccessor" \
+      --quiet
+  done
+)
