@@ -1,11 +1,70 @@
-(
-  set -e
-  for secret in ADMIN_USERNAME1 ADMIN_PASSWORD1 ADMIN_USERNAME2 ADMIN_PASSWORD2 READER_USERNAME1 READER_PASSWORD1 READER_USERNAME2 READER_PASSWORD2 READER_USERNAME3 READER_PASSWORD3
-  do
-    gcloud secrets add-iam-policy-binding "$secret" \
-      --project=tactical-innovation-f2b97b \
-      --member="serviceAccount:rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.com" \
-      --role="roles/secretmanager.secretAccessor" \
-      --quiet
-  done
-)
+Updated IAM policy for secret [ADMIN_USERNAME1].
+bindings:
+- members:
+  - serviceAccount:rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.com
+  role: roles/secretmanager.secretAccessor
+etag: BwZhpwxULYc=
+version: 1
+Updated IAM policy for secret [ADMIN_PASSWORD1].
+bindings:
+- members:
+  - serviceAccount:rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.com
+  role: roles/secretmanager.secretAccessor
+etag: BwZhpwxxV6g=
+version: 1
+Updated IAM policy for secret [ADMIN_USERNAME2].
+bindings:
+- members:
+  - serviceAccount:rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.com
+  role: roles/secretmanager.secretAccessor
+etag: BwZhpwyNYWQ=
+version: 1
+Updated IAM policy for secret [ADMIN_PASSWORD2].
+bindings:
+- members:
+  - serviceAccount:rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.com
+  role: roles/secretmanager.secretAccessor
+etag: BwZhpwyqsAQ=
+version: 1
+Updated IAM policy for secret [READER_USERNAME1].
+bindings:
+- members:
+  - serviceAccount:rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.com
+  role: roles/secretmanager.secretAccessor
+etag: BwZhpwzGUKU=
+version: 1
+Updated IAM policy for secret [READER_PASSWORD1].
+bindings:
+- members:
+  - serviceAccount:rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.com
+  role: roles/secretmanager.secretAccessor
+etag: BwZhpwzhJUQ=
+version: 1
+Updated IAM policy for secret [READER_USERNAME2].
+bindings:
+- members:
+  - serviceAccount:rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.com
+  role: roles/secretmanager.secretAccessor
+etag: BwZhpwz9Itw=
+version: 1
+Updated IAM policy for secret [READER_PASSWORD2].
+bindings:
+- members:
+  - serviceAccount:rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.com
+  role: roles/secretmanager.secretAccessor
+etag: BwZhpw0ZnI4=
+version: 1
+Updated IAM policy for secret [READER_USERNAME3].
+bindings:
+- members:
+  - serviceAccount:rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.com
+  role: roles/secretmanager.secretAccessor
+etag: BwZhpw06cFM=
+version: 1
+Updated IAM policy for secret [READER_PASSWORD3].
+bindings:
+- members:
+  - serviceAccount:rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.com
+  role: roles/secretmanager.secretAccessor
+etag: BwZhpw1W_Kw=
+version: 1
