@@ -1,10 +1,15 @@
-uname -m
-command -v brew
-brew --prefix
-brew list --versions git-lfs
-command -v git
-command -v git-lfs
-git lfs version
-printf '%s\n' "$PATH"
-git config --show-origin --get core.hooksPath
-git push origin main
+arm64
+/opt/homebrew/bin/brew
+/opt/homebrew
+git-lfs 3.8.1
+/opt/homebrew/bin/git
+/opt/homebrew/bin/git-lfs
+git-lfs/3.8.1 (GitHub; darwin arm64; go 1.27.3)
+/Users/srujan.kumar/.nvm/versions/node/v24.19.0/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/opt/homebrew/bin:/Users/srujan.kumar/Library/Application Support/Code/User/globalStorage/github.copilot-chat/debugCommand:/Applications/Visual Studio Code.app/Contents/Resources/app/bin/copilot-shim
+To github.com:Srujan-DiagonalMatrix/mktplace.git
+ ! [rejected]        main -> main (non-fast-forward)
+error: failed to push some refs to 'github.com:Srujan-DiagonalMatrix/mktplace.git'
+hint: Updates were rejected because a pushed branch tip is behind its remote
+hint: counterpart. If you want to integrate the remote changes, use 'git pull'
+hint: before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
