@@ -1,4 +1,41 @@
-git status &&
-git fetch origin &&
-git rebase --autostash origin/main &&
-git push origin HEAD:main.
+(upstream:remoteref) --ignore-case refs/heads/main refs/remotes/main [26ms]
+2026-12-02 14:19:15.987 [info] > git for-each-ref --sort -committerdate --format %(refname)%00%(objectname)%00%(*objectname) [22ms]
+2026-12-02 14:19:15.988 [info] > git status -z -uall [24ms]
+2026-12-02 14:19:23.710 [info] > git check-ignore -v -z --stdin [29ms]
+2026-12-02 14:19:26.084 [info] > git config --get commit.template [25ms]
+2026-12-02 14:19:26.086 [info] > git for-each-ref --format=%(refname)%00%(upstream:short)%00%(objectname)%00%(upstream:track)%00%(upstream:remotename)%00%(upstream:remoteref) --ignore-case refs/heads/main refs/remotes/main [26ms]
+2026-12-02 14:19:26.108 [info] > git for-each-ref --sort -committerdate --format %(refname)%00%(objectname)%00%(*objectname) [21ms]
+2026-12-02 14:19:26.110 [info] > git status -z -uall [23ms]
+2026-12-02 14:19:26.437 [info] > git check-ignore -v -z --stdin [21ms]
+2026-12-02 14:19:31.058 [info] > git add -A -- . [27ms]
+2026-12-02 14:19:31.095 [info] > git -c user.useConfigOnly=true commit --quiet --allow-empty-message --file - [36ms]
+2026-12-02 14:19:31.095 [info] 
+This repository is configured for Git LFS but 'git-lfs' was not found on your path. If you no longer wish to use Git LFS, remove this hook by deleting the 'post-commit' file in the hooks directory (set by 'core.hookspath'; usually '.git/hooks').
+2026-12-02 14:19:31.110 [info] > git config --get commit.template [14ms]
+2026-12-02 14:19:31.131 [info] > git config --get commit.template [20ms]
+2026-12-02 14:19:31.135 [info] > git for-each-ref --format=%(refname)%00%(upstream:short)%00%(objectname)%00%(upstream:track)%00%(upstream:remotename)%00%(upstream:remoteref) --ignore-case refs/heads/main refs/remotes/main [23ms]
+2026-12-02 14:19:31.156 [info] > git for-each-ref --sort -committerdate --format %(refname)%00%(objectname)%00%(*objectname) [19ms]
+2026-12-02 14:19:31.156 [info] > git status -z -uall [20ms]
+2026-12-02 14:19:31.177 [info] > git merge-base refs/heads/main refs/remotes/origin/main [18ms]
+2026-12-02 14:19:31.179 [info] > git -c i18n.logOutputEncoding=UTF-8 blame --root --incremental 9d2dc02589845daa000c7de501ced83238a710e7 -- docs/1m.txt [21ms]
+2026-12-02 14:19:31.195 [info] > git diff --name-status -z --diff-filter=ADMR 104cc10436354737ee6350826eb3ea0e0e176d97...refs/remotes/origin/main -- [17ms]
+2026-12-02 14:19:31.240 [info] > git -c i18n.logOutputEncoding=UTF-8 log --format=%H%n%aN%n%aE%n%at%n%ct%n%P%n%D%n%B -z --shortstat --diff-merges=first-parent -n50 --skip=0 --topo-order --decorate=full --stdin [75ms]
+2026-12-02 14:19:31.270 [info] > git merge-base main origin/main [21ms]
+2026-12-02 14:19:31.487 [info] > git check-ignore -v -z --stdin [24ms]
+2026-12-02 14:19:32.362 [info] > git ls-files --stage -- docs/1m.txt [27ms]
+2026-12-02 14:19:32.378 [info] > git cat-file -s 5b1798aafa54c951ae7c9a745afdec390e80a81e [16ms]
+2026-12-02 14:19:32.402 [info] > git show --textconv :docs/1m.txt [22ms]
+2026-12-02 14:19:32.418 [info] > git push origin main:main [1257ms]
+2026-12-02 14:19:32.418 [info] 
+This repository is configured for Git LFS but 'git-lfs' was not found on your path. If you no longer wish to use Git LFS, remove this hook by deleting the 'pre-push' file in the hooks directory (set by 'core.hookspath'; usually '.git/hooks').
+
+error: failed to push some refs to 'github.com:Srujan-DiagonalMatrix/mktplace.git'
+2026-12-02 14:19:32.437 [info] > git config --get commit.template [18ms]
+2026-12-02 14:19:32.440 [info] > git for-each-ref --format=%(refname)%00%(upstream:short)%00%(objectname)%00%(upstream:track)%00%(upstream:remotename)%00%(upstream:remoteref) --ignore-case refs/heads/main refs/remotes/main [21ms]
+2026-12-02 14:19:32.458 [info] > git for-each-ref --sort -committerdate --format %(refname)%00%(objectname)%00%(*objectname) [16ms]
+2026-12-02 14:19:32.460 [info] > git status -z -uall [19ms]
+2026-12-02 14:19:32.485 [info] > git config --get commit.template [16ms]
+2026-12-02 14:19:32.487 [info] > git for-each-ref --format=%(refname)%00%(upstream:short)%00%(objectname)%00%(upstream:track)%00%(upstream:remotename)%00%(upstream:remoteref) --ignore-case refs/heads/main refs/remotes/main [18ms]
+2026-12-02 14:19:32.506 [info] > git for-each-ref --sort -committerdate --format %(refname)%00%(objectname)%00%(*objectname) [17ms]
+2026-12-02 14:19:32.509 [info] > git status -z -uall [21ms]
+2026-12-02 14:19:32.627 [info] > git check-ignore -v -z --stdin [22ms]
