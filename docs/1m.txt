@@ -1,5 +1,4 @@
-git status
-git branch -vv
-git fetch origin
-git rev-list --left-right --count main...origin/main
-git pull --rebase --autostash origin main
+git status &&
+git fetch origin &&
+git rebase --autostash origin/main &&
+git push origin HEAD:main
