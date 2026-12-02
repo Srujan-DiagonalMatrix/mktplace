@@ -1,12 +1,6 @@
-# Local admin dashboard user and password
-APP_ENV=development
-ADMIN_USERNAME1=Srujan.Kumar@lloydsbanking.com
-ADMIN_PASSWORD1='P$wd-srk-202610N#'
-ADMIN_USERNAME2=Krishnaraja.Puranika@lloydsbanking.com
-ADMIN_PASSWORD2='P$Krish202610N#'
-READER_USERNAME1=Nicko.Williamson@lloydsbanking.com
-READER_PASSWORD1='P$wdNick202610N#'
-READER_USERNAME2=Holli.Galpin@lloydsbanking.com
-READER_PASSWORD2='P$wdHolliG2610N#'
-READER_USERNAME3=Stephen.Gray@lloydsbanking.com
-READER_PASSWORD3='P$wd202610StepGray#'
+=== 2. Inspect existing services and database configuration ===
+Configure a numbered ADMIN_USERNAME/ADMIN_PASSWORD pair on the API first.
+Deployment failed at line 283.
+Database migrations are not automatically reversed. Do not reset the database.
+
+..
