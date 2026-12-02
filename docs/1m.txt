@@ -1,21 +1,6 @@
-2026-12-02 16:10:56 2026/12/02 16:10:57 [notice] 1#1: signal 15 (SIGTERM) received, exiting
-2026-12-02 16:10:56 2026/12/02 16:10:57 [notice] 24#24: exiting
-2026-12-02 16:10:56 2026/12/02 16:10:57 [notice] 25#25: exiting
-2026-12-02 16:10:56 2026/12/02 16:10:57 [notice] 1#1: signal 29 (SIGIO) received
-2026-12-02 16:10:57 2026/12/02 16:10:57 [notice] 24#24: exit
-2026-12-02 16:10:57 2026/12/02 16:10:57 [notice] 25#25: exit
-2026-12-02 16:10:57 2026/12/02 16:10:57 [notice] 1#1: signal 17 (SIGCHLD) received from 25
-2026-12-02 16:10:57 2026/12/02 16:10:57 [notice] 1#1: worker process 25 exited with code 0
-2026-12-02 16:10:57 2026/12/02 16:10:57 [notice] 1#1: worker process 24 exited with code 0
-2026-12-02 16:10:57 2026/12/02 16:10:57 [notice] 1#1: exit
-2026-12-02 16:19:28 2026/12/02 16:19:28 [notice] 1#1: signal 15 (SIGTERM) received, exiting
-2026-12-02 16:19:28 2026/12/02 16:19:28 [notice] 25#25: exiting
-2026-12-02 16:19:28 2026/12/02 16:19:28 [notice] 24#24: exiting
-2026-12-02 16:19:28 2026/12/02 16:19:28 [notice] 1#1: signal 29 (SIGIO) received
-2026-12-02 16:19:28 2026/12/02 16:19:28 [notice] 25#25: exit
-2026-12-02 16:19:28 2026/12/02 16:19:28 [notice] 24#24: exit
-2026-12-02 16:19:28 2026/12/02 16:19:28 [notice] 1#1: signal 17 (SIGCHLD) received from 24
-2026-12-02 16:19:28 2026/12/02 16:19:28 [notice] 1#1: worker process 24 exited with code 0
-2026-12-02 16:19:28 2026/12/02 16:19:28 [notice] 1#1: signal 17 (SIGCHLD) received from 25
-2026-12-02 16:19:28 2026/12/02 16:19:28 [notice] 1#1: worker process 25 exited with code 0
-2026-12-02 16:19:28 2026/12/02 16:19:28 [notice] 1#1: exit
+gcloud logging read \
+  'resource.type="cloud_run_revision" AND resource.labels.service_name="rove-web" AND (httpRequest.status>=500 OR textPayload:"[error]" OR textPayload:"[crit]" OR textPayload:"[emerg]")' \
+  --project=tactical-innovation-f2b97b \
+  --freshness=2h \
+  --limit=30 \
+  --format=json
