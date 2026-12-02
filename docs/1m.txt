@@ -1,9 +1,7 @@
-=== 8a. Stage admin frontend ===
-Deploying container to Cloud Run service [rove-backoffice-web] in project [tactical-innovation-f2b97b] region [europe-west1]
-X Deploying...                                                                 
-  . Creating Revision...                                                       
-  . Routing traffic...                                                         
-Deployment failed                                                              
-ERROR: (gcloud.run.deploy) spec.traffic.tag: traffic tag 'update-20261202155241-a70f68ce188f' and service name 'rove-backoffice-web' together are too long. Combined traffic tag and service name cannot exceed 46 characters.
-Deployment failed at line 156.
-Database migrations are not automatically reversed. Do not reset the database.
+gcloud run services describe rove-api \
+  --project=tactical-innovation-f2b97b \
+  --region=europe-west1 \
+  --format='yaml(status.url,status.latestReadyRevisionName,status.traffic)'
+
+curl -sS -w '\nHTTP %{http_code}\n' \
+  https://rove-api-446065888450.europe-west1.run.app/api/admin/session
