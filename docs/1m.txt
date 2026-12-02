@@ -2,4 +2,3 @@ export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
 git lfs install
 git switch main &&
 git pull --rebase --autostash origin main &&
-git push origin main
