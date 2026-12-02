@@ -1,2 +1,64 @@
-ERROR: Policy modification failed. For a binding with condition, run "gcloud alpha iam policies lint-condition" to identify issues in condition.
-ERROR: (gcloud.run.services.add-iam-policy-binding) FAILED_PRECONDITION: One or more users named in the policy do not belong to a permitted customer,  perhaps due to an organization policy.
+Request URL
+https://rove-backoffice-web-446065888450.europe-west1.run.app/api/admin/submissions?search=
+Request method
+GET
+Status code
+401 Unauthorized
+Remote address
+34.143.76.2:443
+Referrer policy
+strict-origin-when-cross-origin
+alt-svc
+h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc
+h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+cache-control
+proxy-revalidate
+content-length
+42
+content-type
+application/json
+date
+Wed, 02 Dec 2026 14:55:56 GMT
+server
+Google Frontend
+set-cookie
+BCSI-CS-e4693bc96f872c68=1; Path=/; HttpOnly
+x-cloud-trace-context
+06df457cf66a50e5dcac4b20fed13d67
+x-symc-transaction-uuid
+e4693bc96f872c68-000000002dcf5d5c-000000006b10317c
+:authority
+rove-backoffice-web-446065888450.europe-west1.run.app
+:method
+GET
+:path
+/api/admin/submissions?search=
+:scheme
+https
+accept
+*/*
+accept-encoding
+gzip, deflate, br, zstd
+accept-language
+en-GB,en-US;q=0.9,en;q=0.8
+cookie
+BCSI-CS-e4693bc96f872c68=1
+priority
+u=1, i
+referer
+https://rove-backoffice-web-446065888450.europe-west1.run.app/
+sec-ch-ua
+"Chromium";v="158", "Not.A/Brand";v="24", "Google Chrome";v="158"
+sec-ch-ua-mobile
+?0
+sec-ch-ua-platform
+"macOS"
+sec-fetch-dest
+empty
+sec-fetch-mode
+cors
+sec-fetch-site
+same-origin
+user-agent
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
