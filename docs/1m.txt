@@ -1,2 +1,23 @@
 PORTAL_ACCESS_USERNAME=iam-rove
 PORTAL_ACCESS_PASSWORD='P$wd-srk-2026N#'
+
+=== 5. Configure one-off migration Job ===
+Creating Cloud Run job [rove-migrate-u-20261203104425-48321fb6] in project [tactical-innovation-f2b97b] region [europe-west1]
+X Creating job... spec.template.spec.containers[0].env[19].value_from.secret_ke
+y_ref.name: Permission denied on secret: projects/446065888450/secrets/PORTAL_A
+CCESS_USERNAME/versions/latest for Revision service account rove-api-runtime@ta
+ctical-innovation-f2b97b.iam.gserviceaccount.com. The service account used must
+ be granted the 'Secret Manager Secret Accessor' role (roles/secretmanager.secr
+etAccessor) at the secret, project or higher level.                            
+spec.template.spec.containe
+rs[0].env[20].value_from.secret_key_ref.name: Permission denied on secret: proj
+ects/446065888450/secrets/PORTAL_ACCESS_PASSWORD/versions/latest for Revision s
+ervice account rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.
+com. The service account used must be granted the 'Secret Manager Secret Access
+or' role (roles/secretmanager.secretAccessor) at the secret, project or higher 
+level.                                                                         
+Job failed to deploy                                                           
+ERROR: (gcloud.run.jobs.replace) spec.template.spec.containers[0].env[19].value_from.secret_key_ref.name: Permission denied on secret: projects/446065888450/secrets/PORTAL_ACCESS_USERNAME/versions/latest for Revision service account rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.com. The service account used must be granted the 'Secret Manager Secret Accessor' role (roles/secretmanager.secretAccessor) at the secret, project or higher level.
+spec.template.spec.containers[0].env[20].value_from.secret_key_ref.name: Permission denied on secret: projects/446065888450/secrets/PORTAL_ACCESS_PASSWORD/versions/latest for Revision service account rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.com. The service account used must be granted the 'Secret Manager Secret Accessor' role (roles/secretmanager.secretAccessor) at the secret, project or higher level.
+Deployment failed at line 156.
+Database migrations are not automatically reversed. Do not reset the database.
