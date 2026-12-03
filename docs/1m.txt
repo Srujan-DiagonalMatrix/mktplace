@@ -1,2 +1,29 @@
-git -C /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/rove-sync.PMADVzPf/worktree \
-  diff --cc -- deploy/deploy-rove-updates-gcp.sh
+diff --cc deploy/deploy-rove-updates-gcp.sh
+index 94cc9aab,78d98e56..00000000
+mode 100755,100644..100644
+--- a/deploy/deploy-rove-updates-gcp.sh
++++ b/deploy/deploy-rove-updates-gcp.sh
+@@@ -345,7 -345,7 +345,11 @@@ server 
+      location = /businessvehicles { return 301 /businessvehicles/; }
+      location /businessvehicles/ { rewrite ^/businessvehicles/(.*)\$ /\$1 last; }
+      # Temporary public portal login; Akamai strips /businessvehicles/ at origin.
+++<<<<<<< HEAD
+ +    location = /_frontend-health { return 200 'ok'; }
+++=======
++     location = /healthz { return 200 'ok'; }
+++>>>>>>> 897246646848f36d9cd1282cc748932abbdc268d
+      location = /_portal/check {
+          internal;
+          proxy_pass ${api_url}/api/portal/check;
+@@@ -557,7 -557,7 +561,11 @@@ get_tag "$deploy_work/staged-web.json" 
+  web_revision=$(sed -n '1p' "$deploy_work/web-tag.txt")
+  staged_web_url=$(sed -n '2p' "$deploy_work/web-tag.txt")
+  # The new frontend gate needs the new API; validate Nginx now, then the gate after traffic switches.
+++<<<<<<< HEAD
+ +check_url "$staged_web_url/_frontend-health"
+++=======
++ check_url "$staged_web_url/healthz"
+++>>>>>>> 897246646848f36d9cd1282cc748932abbdc268d
+  check_url "$staged_web_url/api/health"
+  
+  echo "=== 8a. Stage admin frontend ==="
