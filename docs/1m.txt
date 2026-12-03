@@ -1,26 +1,4 @@
-srujan.kumar@DEV-H59N27LXKY rove % ./deploy/lbg-push.sh 
-From github-company:lbg-cloud-platform/tactical-innovation-f2b97b
- * branch              main_stage -> FETCH_HEAD
-From github.com:Srujan-DiagonalMatrix/rove
- * branch              main       -> FETCH_HEAD
-Preparing worktree (new branch 'feature/rove-sync-20261203-121057')
-HEAD is now at ee969f4e Merge pull request #37 from lbg-cloud-platform/feature/rove-sync-20261203-115753
-Auto-merging deploy/deploy-rove-updates-gcp.sh
-CONFLICT (content): Merge conflict in deploy/deploy-rove-updates-gcp.sh
-Automatic merge failed; fix conflicts and then commit the result.
-Conflicting changes require review. Nothing has been pushed.
-deploy/deploy-rove-updates-gcp.sh
-Resolve the files in /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T//rove-sync.LL1GkZ8P/worktree, then run:
-  git -C /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T//rove-sync.LL1GkZ8P/worktree add <resolved-files>
-  git -C /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T//rove-sync.LL1GkZ8P/worktree commit
-Before pushing, export a clean LBG-only commit (after committing the resolution):
-  cd /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T//rove-sync.LL1GkZ8P/worktree
-  git diff --exit-code ee969f4e08c041fc2af0df33b0918730a884816f HEAD -- .github &&
-  git update-ref refs/rove-sync-local/feature/rove-sync-20261203-121057 HEAD &&
-  CLEAN_COMMIT=$(git commit-tree "HEAD^{tree}" -p ee969f4e08c041fc2af0df33b0918730a884816f -m "Sync reconciled ROVE application") &&
-  git reset --soft "$CLEAN_COMMIT" &&
-  git -C /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T//rove-sync.LL1GkZ8P/worktree push --force-with-lease=refs/heads/feature/rove-sync-20261203-121057: git@github-company:lbg-cloud-platform/tactical-innovation-f2b97b.git HEAD:refs/heads/feature/rove-sync-20261203-121057
-Create PR: feature/rove-sync-20261203-121057 -> main_stage
-
-Sync worktree retained: /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T//rove-sync.LL1GkZ8P/worktree
-Branch: feature/rove-sync-20261203-121057
+git fetch git@github.com:Srujan-DiagonalMatrix/rove.git main &&
+git show FETCH_HEAD:deploy/lbg-sync.sh > deploy/lbg-sync.sh &&
+ROVE_SYNC_BASE=d239f8fb7c8fa00c8b8a28312f17e14908268573 \
+  bash deploy/lbg-push.sh
