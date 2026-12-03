@@ -1,139 +1,168 @@
-HTTP/2 404 
-content-type: text/html; charset=UTF-8
-referrer-policy: no-referrer
-content-length: 1568
-date: Thu, 03 Dec 2026 11:46:15 GMT
-alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-x-symc-transaction-uuid: c069de5ac890fc7d-0000000002689601-000000006b115687
+python3 <<'PY'
+import json
+import subprocess
+import tempfile
+from pathlib import Path
 
-<!DOCTYPE html>
-<html lang=en>
-  <meta charset=utf-8>
-  <meta name=viewport content="initial-scale=1, minimum-scale=1, width=device-width">
-  <title>Error 404 (Not Found)!!1</title>
-  <style>
-    *{margin:0;padding:0}html,code{font:15px/22px arial,sans-serif}html{background:#fff;color:#222;padding:15px}body{margin:7% auto 0;max-width:390px;min-height:180px;padding:30px 0 15px}* > body{background:url(//www.google.com/images/errors/robot.png) 100% 5px no-repeat;padding-right:205px}p{margin:11px 0 22px;overflow:hidden}ins{color:#777;text-decoration:none}a img{border:0}@media screen and (max-width:772px){body{background:none;margin-top:0;max-width:none;padding-right:0}}#logo{background:url(//www.google.com/images/branding/googlelogo/1x/googlelogo_color_150x54dp.png) no-repeat;margin-left:-5px}@media only screen and (min-resolution:192dpi){#logo{background:url(//www.google.com/images/branding/googlelogo/2x/googlelogo_color_150x54dp.png) no-repeat 0% 0%/100% 100%;-moz-border-image:url(//www.google.com/images/branding/googlelogo/2x/googlelogo_color_150x54dp.png) 0}}@media only screen and (-webkit-min-device-pixel-ratio:2){#logo{background:url(//www.google.com/images/branding/googlelogo/2x/googlelogo_color_150x54dp.png) no-repeat;-webkit-background-size:100% 100%}}#logo{display:inline-block;height:54px;width:150px}
-  </style>
-  <a href=//www.google.com/><span id=logo aria-label=Google></span></a>
-  <p><b>404.</b> <ins>That’s an error.</ins>
-  <p>The requested URL <code>/healthz</code> was not found on this server.  <ins>That’s all we know.</ins>
-[
-  {
-    "timestamp": "2026-12-03T11:46:08.364459Z"
-  },
-  {
-    "timestamp": "2026-12-03T11:45:37.332698Z"
-  },
-  {
-    "timestamp": "2026-12-03T11:45:06.247703Z"
-  },
-  {
-    "timestamp": "2026-12-03T11:44:35.328213Z"
-  },
-  {
-    "timestamp": "2026-12-03T11:44:04.259059Z"
-  },
-  {
-    "timestamp": "2026-12-03T11:43:33.318049Z"
-  },
-  {
-    "timestamp": "2026-12-03T11:43:02.303826Z"
-  },
-  {
-    "timestamp": "2026-12-03T11:42:31.279009Z"
-  },
-  {
-    "timestamp": "2026-12-03T11:42:00.366120Z"
-  },
-  {
-    "timestamp": "2026-12-03T11:41:29.309964Z"
-  },
-  {
-    "timestamp": "2026-12-03T11:40:58.562590Z"
-  },
-  {
-    "timestamp": "2026-12-03T11:40:27.339722Z"
-  },
-  {
-    "textPayload": "169.254.169.126 - - [03/Dec/2026:11:40:18 +0000] \"GET / HTTP/1.1\" 500 580 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/102.0.5005.197 Safari/537.36\" \"0.0.0.0\"",
-    "timestamp": "2026-12-03T11:40:18.999407Z"
-  },
-  {
-    "textPayload": "2026/12/03 11:40:18 [error] 25#25: *4 auth request unexpected status: 404 while sending to client, client: 169.254.169.126, server: _, request: \"GET / HTTP/1.1\", host: \"u-20261203113728-e3eeeb48---rove-web-b6v6r2j77a-ew.a.run.app\"",
-    "timestamp": "2026-12-03T11:40:18.999355Z"
-  },
-  {
-    "httpRequest": {
-      "latency": "0.021584869s",
-      "protocol": "HTTP/1.1",
-      "remoteIp": "0.0.0.0",
-      "requestMethod": "GET",
-      "requestSize": "448",
-      "requestUrl": "https://u-20261203113728-e3eeeb48---rove-web-b6v6r2j77a-ew.a.run.app/",
-      "responseSize": "725",
-      "serverIp": "34.143.72.2",
-      "status": 500,
-      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/102.0.5005.197 Safari/537.36"
-    },
-    "timestamp": "2026-12-03T11:40:18.976872Z"
-  },
-  {
-    "timestamp": "2026-12-03T11:40:15.505735Z"
-  },
-  {
-    "textPayload": "2026/12/03 11:40:15 [notice] 1#1: signal 29 (SIGIO) received",
-    "timestamp": "2026-12-03T11:40:15.436310Z"
-  },
-  {
-    "textPayload": "Default STARTUP TCP probe succeeded after 1 attempt for container \"rove-web-1\" on port 8080.",
-    "timestamp": "2026-12-03T11:40:15.435377Z"
-  },
-  {
-    "textPayload": "2026/12/03 11:40:15 [notice] 1#1: start worker process 25",
-    "timestamp": "2026-12-03T11:40:15.429917Z"
-  },
-  {
-    "textPayload": "2026/12/03 11:40:15 [notice] 1#1: start worker process 24",
-    "timestamp": "2026-12-03T11:40:15.429550Z"
-  },
-  {
-    "textPayload": "2026/12/03 11:40:15 [notice] 1#1: start worker processes",
-    "timestamp": "2026-12-03T11:40:15.429212Z"
-  },
-  {
-    "textPayload": "2026/12/03 11:40:15 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 25000:25000",
-    "timestamp": "2026-12-03T11:40:15.428964Z"
-  },
-  {
-    "textPayload": "2026/12/03 11:40:15 [notice] 1#1: OS: Linux 4.19.0-gvisor",
-    "timestamp": "2026-12-03T11:40:15.428951Z"
-  },
-  {
-    "textPayload": "2026/12/03 11:40:15 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0) ",
-    "timestamp": "2026-12-03T11:40:15.428935Z"
-  },
-  {
-    "textPayload": "2026/12/03 11:40:15 [notice] 1#1: nginx/1.31.10",
-    "timestamp": "2026-12-03T11:40:15.428922Z"
-  },
-  {
-    "textPayload": "2026/12/03 11:40:15 [notice] 1#1: using the \"epoll\" event method",
-    "timestamp": "2026-12-03T11:40:15.428863Z"
-  },
-  {
-    "textPayload": "/docker-entrypoint.sh: Configuration complete; ready for start up",
-    "timestamp": "2026-12-03T11:40:15.386183Z"
-  },
-  {
-    "textPayload": "/docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh",
-    "timestamp": "2026-12-03T11:40:15.382172Z"
-  },
-  {
-    "textPayload": "/docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh",
-    "timestamp": "2026-12-03T11:40:15.374343Z"
-  },
-  {
-    "textPayload": "/docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh",
-    "timestamp": "2026-12-03T11:40:15.373550Z"
-  }
-]
+PROJECT = "tactical-innovation-f2b97b"
+REGION = "europe-west1"
+
+def command(args):
+    p = subprocess.run(args, capture_output=True, text=True)
+    return p.returncode, p.stdout, p.stderr
+
+def gcloud(*args):
+    code, out, err = command([
+        "gcloud", *args, "--project", PROJECT, "--format=json"
+    ])
+    if code:
+        print("GCLOUD ERROR:", err.strip())
+        return None
+    try:
+        return json.loads(out)
+    except ValueError:
+        print("Could not parse gcloud response.")
+        return None
+
+def probe(label, url):
+    print(f"\n--- {label}: {url} ---")
+    with tempfile.TemporaryDirectory() as directory:
+        headers = str(Path(directory) / "headers")
+        body = str(Path(directory) / "body")
+        code, out, err = command([
+            "curl", "-sS", "--connect-timeout", "10", "--max-time", "25",
+            "-H", "Cache-Control: no-cache",
+            "-D", headers, "-o", body,
+            "-w", "HTTP=%{http_code} IP=%{remote_ip} TYPE=%{content_type}",
+            url
+        ])
+        print(out)
+        if code:
+            print("CURL ERROR:", err.strip())
+        if Path(headers).exists():
+            allowed = (
+                "http/", "content-type:", "server:", "location:",
+                "cache-control:", "via:", "x-cloud-trace-context:",
+                "x-symc-transaction-uuid:"
+            )
+            for line in Path(headers).read_text(errors="replace").splitlines():
+                if line.lower().startswith(allowed):
+                    print(line)
+        text = Path(body).read_text(errors="replace") if Path(body).exists() else ""
+        lower = text.lower()
+        print("Password field:", 'type="password"' in lower or "type='password'" in lower)
+        print("App shell:", 'id="root"' in lower or "id='root'" in lower)
+        print("Google error page:", "that's all we know" in lower)
+        print("Body preview:", " ".join(text[:350].split()))
+
+services = {}
+for name in ("rove-api", "rove-web", "rove-backoffice-web"):
+    print(f"\n{'=' * 60}\nSERVICE: {name}\n{'=' * 60}")
+    data = gcloud("run", "services", "describe", name, "--region", REGION)
+    if not data:
+        continue
+    status = data.get("status", {})
+    services[name] = data
+    annotations = data.get("metadata", {}).get("annotations", {})
+    print("URL:", status.get("url"))
+    print("Latest ready:", status.get("latestReadyRevisionName"))
+    print("Ingress:", annotations.get("run.googleapis.com/ingress", "not set"))
+    print("Invoker check disabled:",
+          annotations.get("run.googleapis.com/invoker-iam-disabled", "not set"))
+    print("Scaling:", annotations.get("run.googleapis.com/scalingMode", "automatic"))
+    print("Manual instances:", annotations.get("run.googleapis.com/manualInstanceCount", "not set"))
+
+    traffic = status.get("traffic", [])
+    for item in traffic:
+        if item.get("percent", 0) or item.get("revisionName") == status.get("latestReadyRevisionName"):
+            print("Traffic:", json.dumps(item))
+
+    revisions = {
+        item.get("revisionName") for item in traffic if item.get("percent", 0)
+    }
+    revisions.add(status.get("latestReadyRevisionName"))
+    for revision in sorted(filter(None, revisions)):
+        rev = gcloud("run", "revisions", "describe", revision, "--region", REGION)
+        if not rev:
+            continue
+        print("\nRevision:", revision)
+        for container in rev.get("spec", {}).get("containers", []):
+            print("Image:", container.get("image"))
+            if name == "rove-api":
+                env = {e["name"]: e for e in container.get("env", [])}
+                for key in ("PORTAL_ACCESS_ENABLED", "PORTAL_ACCESS_USERNAME", "PORTAL_ACCESS_PASSWORD"):
+                    value = env.get(key)
+                    if value is None:
+                        print(key + ": absent")
+                    elif "valueFrom" in value:
+                        print(key + ": secret reference " + json.dumps(value["valueFrom"]))
+                    elif key == "PORTAL_ACCESS_ENABLED":
+                        print(key + ": " + repr(value.get("value")))
+                    else:
+                        print(key + ": configured; value hidden")
+
+print("\n=== HTTP CHECKS: NO LOGIN COOKIES ===")
+for name, data in services.items():
+    status = data.get("status", {})
+    canonical = status.get("url")
+    latest = status.get("latestReadyRevisionName")
+    tagged = next((
+        t.get("url") for t in status.get("traffic", [])
+        if t.get("revisionName") == latest and t.get("url")
+    ), None)
+
+    paths = (
+        ["/api/health", "/api/portal/check"]
+        if name == "rove-api" else
+        ["/", "/api/admin/session"]
+        if name == "rove-backoffice-web" else
+        ["/healthz", "/_frontend-health", "/api/health", "/api/portal/check", "/_portal/login", "/"]
+    )
+    targets = [("serving", canonical)]
+    if tagged and tagged != canonical:
+        targets.append(("latest tagged", tagged))
+    for target, base in targets:
+        if base:
+            for path in paths:
+                probe(f"{name} {target}", base.rstrip("/") + path)
+
+probe("Lex public", "https://www.lexautolease.co.uk/businessvehicles/")
+
+print("\n=== LATEST FRONTEND REVISION LOGS ===")
+web = services.get("rove-web", {})
+revision = web.get("status", {}).get("latestReadyRevisionName")
+if revision:
+    query = (
+        'resource.type="cloud_run_revision" '
+        'AND resource.labels.service_name="rove-web" '
+        f'AND resource.labels.revision_name="{revision}"'
+    )
+    logs = gcloud(
+        "logging", "read", query,
+        "--freshness=2h", "--limit=45", "--order=desc"
+    )
+    for entry in logs or []:
+        item = {"timestamp": entry.get("timestamp")}
+        for key in ("httpRequest", "textPayload"):
+            if key in entry:
+                item[key] = entry[key]
+        payload = entry.get("jsonPayload", {})
+        if isinstance(payload, dict) and payload.get("message"):
+            item["message"] = payload["message"]
+        if len(item) > 1:
+            print(json.dumps(item))
+
+print("""
+=== INTERPRETATION ===
+- Latest ready differs from the revision receiving 100%: new code is staged only.
+- API /api/portal/check = 401: login gate active; no cookie supplied.
+- API /api/portal/check = 404: route absent on that API revision.
+- API /api/portal/check = 204: gate permits access without a cookie.
+- Tagged frontend auth-check 404 with serving API 404:
+  frontend is checking the old API before traffic switches.
+- Google HTML error versus Nginx error helps identify the responding layer.
+- /healthz fails but /api/health works: investigate path-specific handling.
+- Direct public login works but Lex does not: investigate Akamai caching/routing.
+Diagnostics complete. No settings or secret values were changed/read.
+""")
+PY
