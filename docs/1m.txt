@@ -1,4 +1,97 @@
-gcloud secrets add-iam-policy-binding PORTAL_ACCESS_ENABLED \
-  --project=tactical-innovation-f2b97b \
-  --member="serviceAccount:rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.com" \
-  --role="roles/secretmanager.secretAccessor"
+python3 <<'PY'
+import json
+import subprocess
+
+PROJECT = "tactical-innovation-f2b97b"
+REGION = "europe-west1"
+
+def run(args):
+    p = subprocess.run(args, capture_output=True, text=True)
+    return p.returncode, p.stdout, p.stderr
+
+for service in ("rove-api", "rove-web"):
+    print(f"\n=== {service}: CONFIGURATION ===")
+    code, out, err = run([
+        "gcloud", "run", "services", "describe", service,
+        "--project", PROJECT, "--region", REGION, "--format=json"
+    ])
+    if code:
+        print(err.strip())
+        continue
+
+    data = json.loads(out)
+    status = data.get("status", {})
+    print("Latest created:", status.get("latestCreatedRevisionName"))
+    print("Latest ready:", status.get("latestReadyRevisionName"))
+    print("Traffic:", json.dumps(status.get("traffic", [])))
+
+    containers = data.get("spec", {}).get("template", {}).get("spec", {}).get("containers", [])
+    for container in containers:
+        print("Configured image:", container.get("image"))
+        env = {e["name"]: e for e in container.get("env", [])}
+        if service == "rove-api":
+            for name in ("PORTAL_ACCESS_ENABLED", "PORTAL_ACCESS_USERNAME", "PORTAL_ACCESS_PASSWORD"):
+                item = env.get(name)
+                if item is None:
+                    print(name + ": MISSING")
+                elif "valueFrom" in item:
+                    print(name + ": secret reference " + json.dumps(item["valueFrom"]))
+                elif name == "PORTAL_ACCESS_ENABLED":
+                    print(name + ": " + repr(item.get("value")))
+                else:
+                    print(name + ": configured (value hidden)")
+
+    # Inspect revisions actually receiving traffic, which may differ from latest.
+    for traffic in status.get("traffic", []):
+        if not traffic.get("percent", 0):
+            continue
+        revision = traffic.get("revisionName")
+        if not revision:
+            continue
+        code, out, err = run([
+            "gcloud", "run", "revisions", "describe", revision,
+            "--project", PROJECT, "--region", REGION, "--format=json"
+        ])
+        if code:
+            print("Revision inspection:", err.strip())
+            continue
+        revision_data = json.loads(out)
+        print("Serving revision:", revision)
+        for container in revision_data.get("spec", {}).get("containers", []):
+            print("Serving image:", container.get("image"))
+            if service == "rove-api":
+                env = {e["name"]: e for e in container.get("env", [])}
+                item = env.get("PORTAL_ACCESS_ENABLED", {})
+                print("Serving PORTAL_ACCESS_ENABLED:",
+                      json.dumps(item) if item else "MISSING (code default applies)")
+
+print("\n=== HTTP CHECKS — NO LOGIN COOKIE SENT ===")
+checks = [
+    ("API gate", "https://rove-api-446065888450.europe-west1.run.app/api/portal/check"),
+    ("Public gate", "https://rove-web-446065888450.europe-west1.run.app/api/portal/check"),
+    ("Public login route", "https://rove-web-446065888450.europe-west1.run.app/_portal/login"),
+    ("Public home", "https://rove-web-446065888450.europe-west1.run.app/"),
+    ("Lex home", "https://www.lexautolease.co.uk/businessvehicles/"),
+]
+for label, url in checks:
+    print(f"\n--- {label} ---")
+    code, out, err = run([
+        "curl", "-sS", "-L", "--max-redirs", "5", "--max-time", "30",
+        "-H", "Cache-Control: no-cache",
+        "-w", "\n__CHECK__ HTTP=%{http_code} TYPE=%{content_type} URL=%{url_effective}",
+        url
+    ])
+    if code:
+        print("curl error:", err.strip())
+    body, separator, result = out.rpartition("\n__CHECK__ ")
+    print(result if separator else "No HTTP result")
+    text = body.lower()
+    print("Contains password input:",
+          'type="password"' in text or "type='password'" in text)
+    print("Contains app shell:",
+          'id="root"' in text or "id='root'" in text)
+    if "application/json" in result:
+        print("JSON response:", body[:500])
+
+print("\n=== FINISHED ===")
+PY
