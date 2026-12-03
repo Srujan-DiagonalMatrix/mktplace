@@ -1,6 +1,1 @@
-for secret in PORTAL_ACCESS_USERNAME PORTAL_ACCESS_PASSWORD; do
-  gcloud secrets add-iam-policy-binding "$secret" \
-    --project=tactical-innovation-f2b97b \
-    --member="serviceAccount:rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.com" \
-    --role="roles/secretmanager.secretAccessor"
-done
+PORTAL_ACCESS_ENABLED=true
