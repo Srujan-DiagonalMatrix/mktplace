@@ -1,26 +1,2 @@
-srujan.kumar@DEV-H59N27LXKY rove % ./deploy/lbg-push.sh 
-From github-company:lbg-cloud-platform/tactical-innovation-f2b97b
- * branch              main_stage -> FETCH_HEAD
-From github.com:Srujan-DiagonalMatrix/rove
- * branch              main       -> FETCH_HEAD
-Preparing worktree (new branch 'feature/rove-sync-20261203-115550')
-HEAD is now at e3eeeb48 Merge pull request #36 from lbg-cloud-platform/feature/rove-sync-20261203-113229
-Auto-merging deploy/deploy-rove-updates-gcp.sh
-CONFLICT (content): Merge conflict in deploy/deploy-rove-updates-gcp.sh
-Automatic merge failed; fix conflicts and then commit the result.
-Conflicting changes require review. Nothing has been pushed.
-deploy/deploy-rove-updates-gcp.sh
-Resolve the files in /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T//rove-sync.6S5n2ekL/worktree, then run:
-  git -C /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T//rove-sync.6S5n2ekL/worktree add <resolved-files>
-  git -C /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T//rove-sync.6S5n2ekL/worktree commit
-Before pushing, export a clean LBG-only commit (after committing the resolution):
-  cd /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T//rove-sync.6S5n2ekL/worktree
-  git diff --exit-code e3eeeb48871cfd69a1851a94b3ff642245f8bd98 HEAD -- .github &&
-  git update-ref refs/rove-sync-local/feature/rove-sync-20261203-115550 HEAD &&
-  CLEAN_COMMIT=$(git commit-tree "HEAD^{tree}" -p e3eeeb48871cfd69a1851a94b3ff642245f8bd98 -m "Sync reconciled ROVE application") &&
-  git reset --soft "$CLEAN_COMMIT" &&
-  git -C /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T//rove-sync.6S5n2ekL/worktree push --force-with-lease=refs/heads/feature/rove-sync-20261203-115550: git@github-company:lbg-cloud-platform/tactical-innovation-f2b97b.git HEAD:refs/heads/feature/rove-sync-20261203-115550
-Create PR: feature/rove-sync-20261203-115550 -> main_stage
-
-Sync worktree retained: /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T//rove-sync.6S5n2ekL/worktree
-Branch: feature/rove-sync-20261203-115550
+git -C /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/rove-sync.6S5n2ekL/worktree \
+  diff --cc -- deploy/deploy-rove-updates-gcp.sh
