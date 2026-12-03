@@ -1,23 +1,251 @@
-(
-set -e
-cd /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/rove-sync.ghkqWHe6/worktree
+=== 1. Fetch remote deployment source ===
+Source: company/main_stage
+remote: Enumerating objects: 1, done.
+remote: Counting objects: 100% (1/1), done.
+remote: Total 1 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+Unpacking objects: 100% (1/1), 944 bytes | 236.00 KiB/s, done.
+From github-company:lbg-cloud-platform/tactical-innovation-f2b97b
+ * branch              main_stage -> FETCH_HEAD
+   e3eeeb48..ee969f4e  main_stage -> company/main_stage
+Deploying remote branch main_stage, commit ee969f4e08c041fc2af0df33b0918730a884816f
+Target: tactical-innovation-f2b97b / europe-west1
+Local uncommitted application changes are excluded.
+Source extracted to: /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/source
+API image: europe-west1-docker.pkg.dev/tactical-innovation-f2b97b/cloud-run-source-deploy/rove-api:u-20261203120319-ee969f4e
+Web image: europe-west1-docker.pkg.dev/tactical-innovation-f2b97b/cloud-run-source-deploy/rove-web:u-20261203120319-ee969f4e
+Admin image: europe-west1-docker.pkg.dev/tactical-innovation-f2b97b/cloud-run-source-deploy/rove-admin-web:u-20261203120319-ee969f4e
+=== 2. Inspect existing services and database configuration ===
+Checking https://rove-api-b6v6r2j77a-ew.a.run.app/api/health
+Checking https://rove-web-b6v6r2j77a-ew.a.run.app/
+Encryption: Google-managed key
+Repository Size: 3141.577MB
+WARNING: Your config file at [/Users/srujan.kumar/.docker/config.json] contains these credential helper entries:
 
-git checkout --theirs -- deploy/deploy-rove-updates-gcp.sh
-chmod +x deploy/deploy-rove-updates-gcp.sh
-bash -n deploy/deploy-rove-updates-gcp.sh
-git add deploy/deploy-rove-updates-gcp.sh
-git commit -m "Resolve deployment readiness check conflict"
+{
+  "credHelpers": {
+    "europe-west1-docker.pkg.dev": "gcloud"
+  }
+}
+Adding credentials for: europe-west1-docker.pkg.dev
+gcloud credential helpers already registered correctly.
+=== 3. Fresh frontend build ===
+Warning: Ignoring extra certs from `/Users/srujan.kumar/combined_certs.pem`, load failed: error:80000002:system library::No such file or directory
 
-git diff --exit-code e3eeeb48871cfd69a1851a94b3ff642245f8bd98 HEAD -- .github
-git update-ref refs/rove-sync-local/feature/rove-sync-20261203-115753 HEAD
+added 164 packages, and audited 165 packages in 15s
 
-CLEAN_COMMIT=$(git commit-tree "HEAD^{tree}" \
-  -p e3eeeb48871cfd69a1851a94b3ff642245f8bd98 \
-  -m "Sync reconciled ROVE application")
-git reset --soft "$CLEAN_COMMIT"
+33 packages are looking for funding
+  run `npm fund` for details
 
-git push \
-  --force-with-lease=refs/heads/feature/rove-sync-20261203-115753: \
-  git@github-company:lbg-cloud-platform/tactical-innovation-f2b97b.git \
-  HEAD:refs/heads/feature/rove-sync-20261203-115753
-)
+9 vulnerabilities (3 moderate, 5 high, 1 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues, run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn allow-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn allow-scripts
+npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
+
+> rove-vehicle-finance@1.0.0 build
+> vite build --outDir /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/web/dist --emptyOutDir
+
+Warning: Ignoring extra certs from `/Users/srujan.kumar/combined_certs.pem`, load failed: error:80000002:system library::No such file or directory
+vite v8.2.0 building client environment for production...
+✓ 140 modules transformed.
+computing gzip size...
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/web/dist/index.html                                           3.27 kB │ gzip:   1.31 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/web/dist/assets/calendar-DiCTZK_F.svg                         5.01 kB │ gzip:   2.19 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/web/dist/assets/benefit-04-payment-Drbpg0Bh.svg               5.35 kB │ gzip:   2.33 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/web/dist/assets/benefit-02-key-bivLfTmL.svg                   8.37 kB │ gzip:   3.69 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/web/dist/assets/car-finance-Ch-O_T4_.svg                      8.51 kB │ gzip:   3.71 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/web/dist/assets/lloyds-auto-logo-D-PFTX0q.svg                 8.60 kB │ gzip:   3.59 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/web/dist/assets/lloyds-auto-RbMjKvET.svg                      8.69 kB │ gzip:   3.65 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/web/dist/assets/bmw-3-series-saloon-CgTpuqVT.png             12.49 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/web/dist/assets/hyundai-tucson-premium-Be1slO0j.png          16.03 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/web/dist/assets/benefit-01-car-B4DV-1tT.svg                  17.74 kB │ gzip:   7.05 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/web/dist/assets/car-BcYw8TjO.svg                             17.79 kB │ gzip:   6.99 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/web/dist/assets/vauxhall-vivaro-prime-ChLWv0Zb.png           20.67 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/web/dist/assets/lex-autolease-DULOjRRT.svg                   26.36 kB │ gzip:   7.69 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/web/dist/assets/GT-Ultra-Standard-Regular-BN1LWUs5.otf       90.63 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/web/dist/assets/GT-Ultra-Standard-Bold-DTx_BIWy.otf          92.39 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/web/dist/assets/GT-Ultra-Median-Regular-BabGl1ud.otf         92.62 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/web/dist/assets/GT-Ultra-Median-Bold-XTz1lAY7.otf            93.50 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/web/dist/assets/GT-Ultra-Median-Lloyds-Bold-b6ntGNCt.ttf    130.92 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/web/dist/assets/polo-match-Y6dxMRZc.png                     141.06 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/web/dist/assets/mercedes-benz-citan-CCdaCMxX.png            203.94 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/web/dist/assets/ford-ranger-wildtrak-C-WIDVWJ.png           205.45 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/web/dist/assets/volkswagen-golf-B7PpS_RT.png                238.14 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/web/dist/assets/marketing-vehicle-Bu36cTES.jpg              240.71 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/web/dist/assets/hero-BcWUZBaa.jpg                           768.43 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/web/dist/assets/how-it-works-F1VZfBAR.png                 1,287.85 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/web/dist/assets/landing-hero-mobile-C364tSuw.png          2,211.57 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/web/dist/assets/landing-hero-desktop-BdyH9ACj.png         2,491.16 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/web/dist/assets/index-SvWUJZaR.css                          333.39 kB │ gzip:  50.90 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/web/dist/assets/index-C36s2usA.js                           548.40 kB │ gzip: 173.74 kB
+
+✓ built in 469ms
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+> rove-vehicle-finance@1.0.0 build
+> vite build --outDir /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/admin/dist --emptyOutDir
+
+Warning: Ignoring extra certs from `/Users/srujan.kumar/combined_certs.pem`, load failed: error:80000002:system library::No such file or directory
+vite v8.2.0 building client environment for production...
+✓ 29 modules transformed.
+computing gzip size...
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/admin/dist/admin.html                                    0.42 kB │ gzip:  0.30 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/admin/dist/assets/lloyds-auto-RbMjKvET.svg               8.69 kB │ gzip:  3.65 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/admin/dist/assets/how-it-works-F1VZfBAR.png          1,287.85 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/admin/dist/assets/landing-hero-mobile-C364tSuw.png   2,211.57 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/admin/dist/assets/landing-hero-desktop-BdyH9ACj.png  2,491.16 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/admin/dist/assets/admin-BC8czWNH.css                   261.92 kB │ gzip: 40.98 kB
+../../../../../../../../var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.FxtqaNS4RC/admin/dist/assets/admin-BqNEmJj8.js                    257.98 kB │ gzip: 77.71 kB
+
+✓ built in 224ms
+=== 3a. Reconcile legacy pricing breakdown migration ===
+Migration 028 already includes the legacy column guard.
+=== 4. Fresh API/backend and frontend images ===
+[+] Building 32.9s (14/14) FINISHED                                                                                       docker:desktop-linux
+ => [internal] load build definition from Dockerfile                                                                                      0.0s
+ => => transferring dockerfile: 1.40kB                                                                                                    0.0s
+ => [internal] load metadata for docker.io/library/python:3.12-alpine                                                                     2.2s
+ => [internal] load .dockerignore                                                                                                         0.0s
+ => => transferring context: 2B                                                                                                           0.0s
+ => CACHED [stage-0 1/9] FROM docker.io/library/python:3.12-alpine@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd  0.0s
+ => => resolve docker.io/library/python:3.12-alpine@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89               0.0s
+ => [internal] load build context                                                                                                         0.1s
+ => => transferring context: 445.95kB                                                                                                     0.1s
+ => [stage-0 2/9] RUN --mount=type=secret,id=corporate_ca,required=false     if [ -s /run/secrets/corporate_ca ]; then       if [ -f /et  0.1s
+ => [stage-0 3/9] WORKDIR /app                                                                                                            0.0s
+ => [stage-0 4/9] COPY requirements.txt .                                                                                                 0.0s
+ => [stage-0 5/9] RUN pip install --no-cache-dir --trusted-host pypi.org --trusted-host files.pythonhosted.org --trusted-host pypi.pyth  28.0s
+ => [stage-0 6/9] COPY app ./app                                                                                                          0.0s 
+ => [stage-0 7/9] COPY scripts ./scripts                                                                                                  0.0s 
+ => [stage-0 8/9] COPY alembic ./alembic                                                                                                  0.0s 
+ => [stage-0 9/9] COPY alembic.ini ./alembic.ini                                                                                          0.0s 
+ => exporting to image                                                                                                                    2.3s 
+ => => exporting layers                                                                                                                   2.2s 
+ => => exporting manifest sha256:6dab70398aa98c756e081c181311efac99526df9cf30a22bdfea52ae445cd5c1                                         0.0s
+ => => exporting config sha256:17cc2f877fcf8104de9899ef962398c24c239bc0f7f8882b3c2dcca4266feead                                           0.0s
+ => => exporting attestation manifest sha256:0e8e9d35fafd168b49971a2d3ba09090a5831ebb2a9815811ac87df740a83ff6                             0.0s
+ => => exporting manifest list sha256:df61ebf75558e92771c508825a8036aa039cf6319002dfac206f939ab553d625                                    0.0s
+ => => naming to europe-west1-docker.pkg.dev/tactical-innovation-f2b97b/cloud-run-source-deploy/rove-api:u-20261203120319-ee969f4e        0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/sxg3qily6585po0vk8jli0xld
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+Migration heads: ['033_inventory_extras_text']
+The push refers to repository [europe-west1-docker.pkg.dev/tactical-innovation-f2b97b/cloud-run-source-deploy/rove-api]
+dec35ee5b965: Pushed 
+d6981f9c1ab2: Pushed 
+6dd601bb3014: Pushed 
+02de6f374fa1: Pushed 
+024f1e97e1f5: Pushed 
+15775a9c7760: Pushed 
+aa121b1b1cdb: Layer already exists 
+881fc932939e: Layer already exists 
+cc36311dc778: Layer already exists 
+9a383cd3bc96: Pushed 
+b50f3a59135c: Pushed 
+22b59e6da59f: Pushed 
+113b91713f05: Layer already exists 
+u-20261203120319-ee969f4e: digest: sha256:df61ebf75558e92771c508825a8036aa039cf6319002dfac206f939ab553d625 size: 856
+[+] Building 8.1s (11/11) FINISHED                                                                                        docker:desktop-linux
+ => [internal] load build definition from Dockerfile                                                                                      0.0s
+ => => transferring dockerfile: 470B                                                                                                      0.0s
+ => [internal] load metadata for docker.io/library/nginx:alpine                                                                           0.9s
+ => [internal] load .dockerignore                                                                                                         0.0s
+ => => transferring context: 2B                                                                                                           0.0s
+ => CACHED [1/5] FROM docker.io/library/nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae              0.0s
+ => => resolve docker.io/library/nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae                     0.0s
+ => [internal] load build context                                                                                                         0.1s
+ => => transferring context: 11.37MB                                                                                                      0.1s
+ => [2/5] COPY nginx.conf /etc/nginx/conf.d/default.conf                                                                                  0.0s
+ => [3/5] COPY dist /usr/share/nginx/html                                                                                                 0.0s
+ => [4/5] RUN chmod -R a+rX /usr/share/nginx/html                                                                                         0.2s
+ => [5/5] RUN test -r /usr/share/nginx/html/index.html     && test -x /usr/share/nginx/html/assets                                        0.2s
+ => exporting to image                                                                                                                    6.6s
+ => => exporting layers                                                                                                                   0.2s
+ => => exporting manifest sha256:7247169e9b2828fb44745ee640a21f932dd14b8295aa3fc41c26356949038468                                         0.0s
+ => => exporting config sha256:9c6d8a951e6272bba4c127687aba2c34c5080e6ffc286dcb6115a4901901852d                                           0.0s
+ => => exporting attestation manifest sha256:940d196804d8cf950d27f0e24306233c97ae4ce35c03dc4b4f3127c44c863973                             0.0s
+ => => exporting manifest list sha256:2c3b11d3831d4a621d7244fcb68bb02f73b4693183fde4838a1807188e4152a2                                    0.0s
+ => => naming to europe-west1-docker.pkg.dev/tactical-innovation-f2b97b/cloud-run-source-deploy/rove-web:u-20261203120319-ee969f4e        0.0s
+ => => pushing layers                                                                                                                     5.6s
+ => => pushing manifest for europe-west1-docker.pkg.dev/tactical-innovation-f2b97b/cloud-run-source-deploy/rove-web:u-20261203120319-ee9  0.7s
+ => [auth] tactical-innovation-f2b97b/cloud-run-source-deploy/rove-web:pull,push token for europe-west1-docker.pkg.dev                    0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/5lqxyycsuf4bbgzvzywb281h9
+[+] Building 5.3s (11/11) FINISHED                                                                                        docker:desktop-linux
+ => [internal] load build definition from Dockerfile                                                                                      0.0s
+ => => transferring dockerfile: 329B                                                                                                      0.0s
+ => [internal] load metadata for docker.io/library/nginx:alpine                                                                           0.2s
+ => [internal] load .dockerignore                                                                                                         0.0s
+ => => transferring context: 2B                                                                                                           0.0s
+ => CACHED [1/5] FROM docker.io/library/nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae              0.0s
+ => => resolve docker.io/library/nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae                     0.0s
+ => [internal] load build context                                                                                                         0.1s
+ => => transferring context: 8.56MB                                                                                                       0.1s
+ => [2/5] COPY nginx.conf /etc/nginx/conf.d/default.conf                                                                                  0.0s
+ => [3/5] COPY dist /usr/share/nginx/html                                                                                                 0.0s
+ => [4/5] RUN chmod -R a+rX /usr/share/nginx/html                                                                                         0.1s
+ => [5/5] RUN test -r /usr/share/nginx/html/admin.html && test -x /usr/share/nginx/html/assets                                            0.1s
+ => exporting to image                                                                                                                    4.6s
+ => => exporting layers                                                                                                                   0.2s
+ => => exporting manifest sha256:ca82edea375951b71a0b0783185e094afd04d97d16fb5a0666e98f02b3dde487                                         0.0s
+ => => exporting config sha256:c0edacfc133622fcab08720a26260c0fdbe7792fc25031b8d182d0022eae9556                                           0.0s
+ => => exporting attestation manifest sha256:7b3647126f5869ce0361bf5cff7fc05d7e357138d0430fcecfb07c17be11e26a                             0.0s
+ => => exporting manifest list sha256:ff1bbfc8aa7b21142017e767784115a616baae4af0fcb4e01843198d0d6e8fcc                                    0.0s
+ => => naming to europe-west1-docker.pkg.dev/tactical-innovation-f2b97b/cloud-run-source-deploy/rove-admin-web:u-20261203120319-ee969f4e  0.0s
+ => => pushing layers                                                                                                                     3.9s
+ => => pushing manifest for europe-west1-docker.pkg.dev/tactical-innovation-f2b97b/cloud-run-source-deploy/rove-admin-web:u-202612031203  0.5s
+ => [auth] tactical-innovation-f2b97b/cloud-run-source-deploy/rove-admin-web:pull,push token for europe-west1-docker.pkg.dev              0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/6ufmstq74o439v5vktsgnfq7g
+=== 5. Configure one-off migration Job ===
+Creating Cloud Run job [rove-migrate-u-20261203120319-ee969f4e] in project [tactical-innovation-f2b97b] region [europe-west1]
+✓ Creating job... Done.                                                        
+Done.                                                                          
+Job [rove-migrate-u-20261203120319-ee969f4e] has been successfully created.
+
+To execute this job, use:
+gcloud run jobs execute rove-migrate-u-20261203120319-ee969f4e
+=== 6. Migrate the existing database ===
+✓ Creating execution... Done.                                                  
+  ✓ Provisioning resources... Provisioned imported containers.                 
+  ✓ Starting execution... Started deployed execution in 12.55s.                
+  ✓ Running execution... 1 / 1 complete                                        
+Done.                                                                          
+Execution [rove-migrate-u-20261203120319-ee969f4e-9kphj] has successfully completed.
+
+View details about this execution by running:
+gcloud run jobs executions describe rove-migrate-u-20261203120319-ee969f4e-9kphj
+
+Or visit https://console.cloud.google.com/run/jobs/executions/details/europe-west1/rove-migrate-u-20261203120319-ee969f4e-9kphj?project=446065888450
+=== 7. Stage API/backend revision ===
+Deploying container to Cloud Run service [rove-api] in project [tactical-innovation-f2b97b] region [europe-west1]
+✓ Deploying... Done.                                                           
+  ✓ Creating Revision...                                                       
+Done.                                                                          
+Service [rove-api] revision [rove-api-00110-vam] has been deployed and is serving 0 percent of traffic.
+The revision can be reached directly at https://u-20261203120319-ee969f4e---rove-api-b6v6r2j77a-ew.a.run.app
+Checking https://u-20261203120319-ee969f4e---rove-api-b6v6r2j77a-ew.a.run.app/api/health
+Public API check: https://u-20261203120319-ee969f4e---rove-api-b6v6r2j77a-ew.a.run.app/api/catalogue/featured HTTP 401
+=== 8. Stage frontend revision ===
+Deploying container to Cloud Run service [rove-web] in project [tactical-innovation-f2b97b] region [europe-west1]
+✓ Deploying... Done.                                                           
+  ✓ Creating Revision...                                                       
+Done.                                                                          
+Service [rove-web] revision [rove-web-00118-biq] has been deployed and is serving 0 percent of traffic.
+The revision can be reached directly at https://u-20261203120319-ee969f4e---rove-web-b6v6r2j77a-ew.a.run.app
+Checking https://u-20261203120319-ee969f4e---rove-web-b6v6r2j77a-ew.a.run.app/rove-deployment-ready
+curl: (56) The requested URL returned error: 403
+Deployment failed at line 183.
+Database migrations are not automatically reversed. Do not reset the database.
