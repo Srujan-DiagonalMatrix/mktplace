@@ -1,18 +1,2 @@
-python3 - <<'PY'
-from pathlib import Path
-p = Path("deploy/deploy-rove-updates-gcp.sh")
-s = p.read_text()
-old = 'check_url "$api_url/api/health"\ncheck_url "$web_url/"'
-new = '''check_url "$api_url/api/health"
-if ! check_url "$web_url/"; then
-  echo "WARNING: Existing frontend unavailable; continuing to validate its replacement." >&2
-fi'''
-if old not in s:
-    raise SystemExit("Expected code not found; file unchanged.")
-p.write_text(s.replace(old, new, 1))
-print("Deployment precheck fixed.")
-PY
-
-
-bash -n deploy/deploy-rove-updates-gcp.sh &&
-./deploy/deploy-rove-updates-gcp.sh main_stage
+PORTAL_ACCESS_USERNAME=iam-rove
+PORTAL_ACCESS_PASSWORD='P$wd-srk-2026N#'
