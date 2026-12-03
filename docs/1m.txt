@@ -1,1 +1,12 @@
-PORTAL_ACCESS_ENABLED=true
+=== 5. Configure one-off migration Job ===
+Creating Cloud Run job [rove-migrate-u-20261203110956-043e89d8] in project [tactical-innovation-f2b97b] region [europe-west1]
+X Creating job... spec.template.spec.containers[0].env[21].value_from.secret_ke
+y_ref.name: Permission denied on secret: projects/446065888450/secrets/PORTAL_A
+CCESS_ENABLED/versions/latest for Revision service account rove-api-runtime@tac
+tical-innovation-f2b97b.iam.gserviceaccount.com. The service account used must 
+be granted the 'Secret Manager Secret Accessor' role (roles/secretmanager.secre
+tAccessor) at the secret, project or higher level.                             
+Job failed to deploy                                                           
+ERROR: (gcloud.run.jobs.replace) spec.template.spec.containers[0].env[21].value_from.secret_key_ref.name: Permission denied on secret: projects/446065888450/secrets/PORTAL_ACCESS_ENABLED/versions/latest for Revision service account rove-api-runtime@tactical-innovation-f2b97b.iam.gserviceaccount.com. The service account used must be granted the 'Secret Manager Secret Accessor' role (roles/secretmanager.secretAccessor) at the secret, project or higher level.
+Deployment failed at line 156.
+Database migrations are not automatically reversed. Do not reset the database.
