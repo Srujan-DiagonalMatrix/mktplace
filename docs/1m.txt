@@ -1,9 +1,1 @@
-./deploy/deploy-rove-updates-gcp.sh main_stage uat
-Preparing UAT only. Database rove_uat and restricted user rove_uat must already exist.
-Traceback (most recent call last):
-  File "/Users/srujan.kumar/Documents/git/rove/deploy/uat_config.py", line 80, in <module>
-    validate_database(resolve_env(live, 'DATABASE_URL', read_secret), read_secret(secret, 'latest'))
-    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/srujan.kumar/Documents/git/rove/deploy/uat_config.py", line 19, in validate_database
-    raise ValueError('UAT database and restricted database user must both be rove_uat.')
-ValueError: UAT database and restricted database user must both be rove_uat.
+postgresql+psycopg://rove_uat:B3ex4-nOB3ex4-nO@/rove?host=/cloudsql/tactical-innovation-f2b97b:europe-west1:rove-uat
