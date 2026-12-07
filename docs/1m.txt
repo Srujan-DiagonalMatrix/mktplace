@@ -1,4 +1,4 @@
-git fetch git@github.com:Srujan-DiagonalMatrix/rove.git main &&
-git show FETCH_HEAD:deploy/lbg-sync.sh > deploy/lbg-sync.sh &&
-ROVE_SYNC_BASE=d239f8fb7c8fa00c8b8a28312f17e14908268573 \
-  bash deploy/lbg-push.sh
+CREATE ROLE rove_uat LOGIN PASSWORD 'REPLACE_WITH_NEW_PASSWORD'
+NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION;
+
+CREATE DATABASE rove_uat OWNER rove_uat;
