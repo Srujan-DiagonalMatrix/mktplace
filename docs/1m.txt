@@ -1,1 +1,1 @@
-postgresql+psycopg://rove_uat:B3ex4-nOB3ex4-nO@/rove?host=/cloudsql/tactical-innovation-f2b97b:europe-west1:rove-uat
+postgresql+psycopg://rove_uat:B3ex4-nOB3ex4-nO@/rove_uat?host=/cloudsql/tactical-innovation-f2b97b:europe-west1:rove-postgres
