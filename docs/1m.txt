@@ -1,3 +1,9 @@
-GRANT rove_uat TO postgres;
-CREATE DATABASE rove_uat OWNER rove_uat TEMPLATE template0;
-REVOKE rove_uat FROM postgres;
+./deploy/deploy-rove-updates-gcp.sh main_stage uat
+Preparing UAT only. Database rove_uat and restricted user rove_uat must already exist.
+Traceback (most recent call last):
+  File "/Users/srujan.kumar/Documents/git/rove/deploy/uat_config.py", line 80, in <module>
+    validate_database(resolve_env(live, 'DATABASE_URL', read_secret), read_secret(secret, 'latest'))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/srujan.kumar/Documents/git/rove/deploy/uat_config.py", line 19, in validate_database
+    raise ValueError('UAT database and restricted database user must both be rove_uat.')
+ValueError: UAT database and restricted database user must both be rove_uat.
