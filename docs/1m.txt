@@ -1,27 +1,6 @@
-srujan.kumar@DEV-H59N27LXKY worktree % ./deploy/lbg-push.sh 
-From github-company:lbg-cloud-platform/tactical-innovation-f2b97b
- * branch              main_stage -> FETCH_HEAD
-From github.com:Srujan-DiagonalMatrix/rove
- * branch              main       -> FETCH_HEAD
-Preparing worktree (new branch 'feature/rove-sync-20261209-111254')
-HEAD is now at 92fbec26 Local sync anchor at personal checkpoint 18614a7451b2655af3527ae22de6eb0c362a6917
-Auto-merging deploy/akamai-lockdown.conf
-CONFLICT (add/add): Merge conflict in deploy/akamai-lockdown.conf
-Auto-merging deploy/deploy-rove-updates-gcp.sh
-Automatic merge failed; fix conflicts and then commit the result.
-Conflicting changes require review. Nothing has been pushed.
-deploy/akamai-lockdown.conf
-Resolve the files in /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T//rove-sync.WZuUNxXd/worktree, then run:
-  git -C /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T//rove-sync.WZuUNxXd/worktree add <resolved-files>
-  git -C /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T//rove-sync.WZuUNxXd/worktree commit
-Before pushing, export a clean LBG-only commit (after committing the resolution):
-  cd /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T//rove-sync.WZuUNxXd/worktree
-  git diff --exit-code ae68d04315e19cfbcf03cc6776dde0dc446f7b4a HEAD -- .github &&
-  git update-ref refs/rove-sync-local/feature/rove-sync-20261209-111254 HEAD &&
-  CLEAN_COMMIT=$(git commit-tree "HEAD^{tree}" -p ae68d04315e19cfbcf03cc6776dde0dc446f7b4a -m "Sync reconciled ROVE application" -m ROVE-Sync-Source:\ 72fbb00bc8cb31284a0e5c173727c5f65cb26de4) &&
-  git reset --soft "$CLEAN_COMMIT" &&
-  git -C /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T//rove-sync.WZuUNxXd/worktree push --force-with-lease=refs/heads/feature/rove-sync-20261209-111254: git@github-company:lbg-cloud-platform/tactical-innovation-f2b97b.git HEAD:refs/heads/feature/rove-sync-20261209-111254
-Create PR: feature/rove-sync-20261209-111254 -> main_stage
+cd /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/rove-sync.xpW2zD8o/worktree
+git status --short
+git log -1 --format='%h%n%B'
 
-Sync worktree retained: /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T//rove-sync.WZuUNxXd/worktree
-Branch: feature/rove-sync-20261209-111254
+
+git ls-remote git@github-company:lbg-cloud-platform/tactical-innovation-f2b97b.git refs/heads/feature/rove-sync-20261209-104243
