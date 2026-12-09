@@ -1,7 +1,1 @@
-brew install --cask gcloud-cli
-eval "$(/opt/homebrew/bin/brew shellenv)"
-gcloud auth login
-
-gcloud run services delete rove-admin-web \
-  --project=tactical-innovation-f2b97b \
-  --region=europe-west1
+ROVE_TRACKING_ENABLED=true ./deploy/deploy-rove-updates-gcp.sh main_stage live
