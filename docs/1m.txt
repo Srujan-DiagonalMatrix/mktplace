@@ -1,47 +1,151 @@
-(
-set -e
-brew install git-lfs
-export PATH="$(brew --prefix)/bin:$PATH"
-git lfs version
-
-python3 <<'PY'
-import os
-import pathlib
-import shlex
-import shutil
-import subprocess
-
-root = subprocess.check_output(
-    ["git", "rev-parse", "--show-toplevel"], text=True
-).strip()
-os.chdir(root)
-
-prefix = subprocess.check_output(
-    ["brew", "--prefix"], text=True
-).strip()
-line = f'export PATH={shlex.quote(prefix + "/bin")}:"$PATH"\n'
-
-for name in ("pre-push", "post-commit", "post-checkout", "post-merge"):
-    path = pathlib.Path(subprocess.check_output(
-        ["git", "rev-parse", "--git-path", "hooks/" + name], text=True
-    ).strip())
-    if not path.exists():
-        continue
-    content = path.read_text()
-    if "git-lfs" not in content or line in content:
-        continue
-    first, separator, rest = content.partition("\n")
-    if first.strip() not in ("#!/bin/sh", "#!/bin/bash", "#!/usr/bin/env bash"):
-        raise SystemExit(f"Custom hook needs review: {path}")
-    backup = path.with_name(path.name + ".before-lfs-path-fix")
-    if not backup.exists():
-        shutil.copy2(path, backup)
-    path.write_text(first + "\n" + line + rest)
-    print("Fixed:", name)
-
-print("LFS hook PATH fix completed.")
-PY
-)
+{
+  "insertId": "6b1927ef0008a4193ad3796e",
+  "httpRequest": {
+    "requestMethod": "POST",
+    "requestUrl": "https://rove-api-b6v6r2j77a-ew.a.run.app/api/portal/login",
+    "requestSize": "2642",
+    "status": 303,
+    "responseSize": "391",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "remoteIp": "2600:1900:0:4303::1d01",
+    "serverIp": "2600:1901:81d5:200::",
+    "latency": "0.005329650s",
+    "protocol": "HTTP/1.1"
+  },
+  "resource": {
+    "type": "cloud_run_revision",
+    "labels": {
+      "revision_name": "rove-api-00145-nih",
+      "project_id": "tactical-innovation-f2b97b",
+      "configuration_name": "rove-api",
+      "service_name": "rove-api",
+      "location": "europe-west1"
+    }
+  },
+  "timestamp": "2026-12-09T10:05:35.558869Z",
+  "severity": "INFO",
+  "labels": {
+    "instanceId": "00589257ebf502db5e21354c827c7e857baa6839d5d455923e9df06a1d5b04778f7bc7f0264e64939aba1204a74d965ff075261c1da49cd4ec222eca4177713b686df3fc4e1c854b97daa0a0406368c81261b174692499edc6",
+    "rove-live": "live"
+  },
+  "logName": "projects/tactical-innovation-f2b97b/logs/run.googleapis.com%2Frequests",
+  "trace": "projects/tactical-innovation-f2b97b/traces/635d1d85b3aa1cd2ffd5925442d76b43",
+  "receiveTimestamp": "2026-12-09T10:05:35.692114113Z",
+  "spanId": "ceca3002e47a05d1",
+  "traceSampled": true
+}
 
 
-git push origin main
+{
+  "insertId": "6b19297b000a0a7298245853",
+  "httpRequest": {
+    "requestMethod": "GET",
+    "requestUrl": "https://rove-api-b6v6r2j77a-ew.a.run.app/api/auth/me",
+    "requestSize": "3001",
+    "status": 401,
+    "responseSize": "257",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "remoteIp": "34.96.62.59",
+    "referer": "https://www.lexautolease.co.uk/businessvehicles/Vehicle-selection?catalogue=1&journey_step=2&source=homepage-search&homepage_type=car",
+    "serverIp": "34.143.79.2",
+    "latency": "0.006100130s",
+    "protocol": "HTTP/1.1"
+  },
+  "resource": {
+    "type": "cloud_run_revision",
+    "labels": {
+      "project_id": "tactical-innovation-f2b97b",
+      "revision_name": "rove-api-00145-nih",
+      "configuration_name": "rove-api",
+      "location": "europe-west1",
+      "service_name": "rove-api"
+    }
+  },
+  "timestamp": "2026-12-09T10:12:11.650496Z",
+  "severity": "WARNING",
+  "labels": {
+    "instanceId": "00589257ebf502db5e21354c827c7e857baa6839d5d455923e9df06a1d5b04778f7bc7f0264e64939aba1204a74d965ff075261c1da49cd4ec222eca4177713b686df3fc4e1c854b97daa0a0406368c81261b174692499edc6",
+    "rove-live": "live"
+  },
+  "logName": "projects/tactical-innovation-f2b97b/logs/run.googleapis.com%2Frequests",
+  "trace": "projects/tactical-innovation-f2b97b/traces/8134f7ef09b59607836985c960434ea2",
+  "receiveTimestamp": "2026-12-09T10:12:11.665812451Z",
+  "spanId": "f921cfe2fc171eb9",
+  "traceSampled": true
+}
+
+
+{
+  "insertId": "6b19297b000a1a07a8e63dde",
+  "httpRequest": {
+    "requestMethod": "GET",
+    "requestUrl": "https://rove-web-446065888450.europe-west1.run.app/api/auth/me",
+    "requestSize": "2873",
+    "status": 401,
+    "responseSize": "423",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "remoteIp": "23.72.37.157",
+    "referer": "https://www.lexautolease.co.uk/businessvehicles/Vehicle-selection?catalogue=1&journey_step=2&source=homepage-search&homepage_type=car",
+    "serverIp": "34.143.75.2",
+    "latency": "0.024369416s",
+    "protocol": "HTTP/1.1"
+  },
+  "resource": {
+    "type": "cloud_run_revision",
+    "labels": {
+      "revision_name": "rove-web-00153-zaq",
+      "project_id": "tactical-innovation-f2b97b",
+      "service_name": "rove-web",
+      "location": "europe-west1",
+      "configuration_name": "rove-web"
+    }
+  },
+  "timestamp": "2026-12-09T10:12:11.635174Z",
+  "severity": "WARNING",
+  "labels": {
+    "instanceId": "00589257ebb35eecd8c7cd179474b8ca0652347c72a712a2e5ca7c6891c200db8e6807a81cdb7ea4d644e50f55e3427379e4473ad8967a889ef88384972d850037b0ecc2f6e46a55ad8186299366de34c7e162528ba139",
+    "rove-live": "live"
+  },
+  "logName": "projects/tactical-innovation-f2b97b/logs/run.googleapis.com%2Frequests",
+  "trace": "projects/tactical-innovation-f2b97b/traces/8134f7ef09b59607836985c960434ea2",
+  "receiveTimestamp": "2026-12-09T10:12:11.671075140Z",
+  "spanId": "22e964a3a23d5f00",
+  "traceSampled": true
+}
+
+{
+  "insertId": "6b19297b000a06ddab3c01a2",
+  "jsonPayload": {
+    "db_ms": 0,
+    "duration_ms": 3.4,
+    "event": "api_request",
+    "logger": "rove.api",
+    "db_queries": 0,
+    "monitor": "API_AUTH_DENIED",
+    "message": "GET /api/auth/me 401 [API_AUTH_DENIED]",
+    "trace_id": "8134f7ef09b59607836985c960434ea2",
+    "route": "/api/auth/me",
+    "request_id": "a3fd442b15f74ea7a9901cf60570a5b0",
+    "status": 401,
+    "status_class": "4xx",
+    "http_method": "GET"
+  },
+  "resource": {
+    "type": "cloud_run_revision",
+    "labels": {
+      "configuration_name": "rove-api",
+      "project_id": "tactical-innovation-f2b97b",
+      "location": "europe-west1",
+      "service_name": "rove-api",
+      "revision_name": "rove-api-00145-nih"
+    }
+  },
+  "timestamp": "2026-12-09T10:12:11.657117Z",
+  "severity": "WARNING",
+  "labels": {
+    "instanceId": "00589257ebf502db5e21354c827c7e857baa6839d5d455923e9df06a1d5b04778f7bc7f0264e64939aba1204a74d965ff075261c1da49cd4ec222eca4177713b686df3fc4e1c854b97daa0a0406368c81261b174692499edc6",
+    "rove-live": "live"
+  },
+  "logName": "projects/tactical-innovation-f2b97b/logs/run.googleapis.com%2Fstdout",
+  "receiveTimestamp": "2026-12-09T10:12:11.662915408Z"
+}
