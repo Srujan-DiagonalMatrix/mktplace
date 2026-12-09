@@ -1,1 +1,47 @@
-ROVE_TRACKING_ENABLED=true ./deploy/deploy-rove-updates-gcp.sh main_stage live
+(
+set -e
+brew install git-lfs
+export PATH="$(brew --prefix)/bin:$PATH"
+git lfs version
+
+python3 <<'PY'
+import os
+import pathlib
+import shlex
+import shutil
+import subprocess
+
+root = subprocess.check_output(
+    ["git", "rev-parse", "--show-toplevel"], text=True
+).strip()
+os.chdir(root)
+
+prefix = subprocess.check_output(
+    ["brew", "--prefix"], text=True
+).strip()
+line = f'export PATH={shlex.quote(prefix + "/bin")}:"$PATH"\n'
+
+for name in ("pre-push", "post-commit", "post-checkout", "post-merge"):
+    path = pathlib.Path(subprocess.check_output(
+        ["git", "rev-parse", "--git-path", "hooks/" + name], text=True
+    ).strip())
+    if not path.exists():
+        continue
+    content = path.read_text()
+    if "git-lfs" not in content or line in content:
+        continue
+    first, separator, rest = content.partition("\n")
+    if first.strip() not in ("#!/bin/sh", "#!/bin/bash", "#!/usr/bin/env bash"):
+        raise SystemExit(f"Custom hook needs review: {path}")
+    backup = path.with_name(path.name + ".before-lfs-path-fix")
+    if not backup.exists():
+        shutil.copy2(path, backup)
+    path.write_text(first + "\n" + line + rest)
+    print("Fixed:", name)
+
+print("LFS hook PATH fix completed.")
+PY
+)
+
+
+git push origin main
