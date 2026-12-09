@@ -1,3 +1,1 @@
-git fetch git@github.com:Srujan-DiagonalMatrix/rove.git main
-git show 8fc5cc51d75b2578dba69b305f9799ee01a63d07:deploy/lbg-sync.sh > /tmp/rove-lbg-sync-fixed.sh
-bash /tmp/rove-lbg-sync-fixed.sh push
+rove-web-scheduler@tactical-innovation-f2b97b.iam.gserviceaccount.com
