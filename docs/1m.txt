@@ -1,1 +1,3 @@
-postgresql+psycopg://rove_uat:B3ex4-nOB3ex4-nO@/rove_uat?host=/cloudsql/tactical-innovation-f2b97b:europe-west1:rove-postgres
+gcloud run services delete rove-admin-web \
+  --project=tactical-innovation-f2b97b \
+  --region=europe-west1
