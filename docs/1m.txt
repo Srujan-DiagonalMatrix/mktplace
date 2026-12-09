@@ -1,2 +1,7 @@
-AA deploy/akamai-lockdown.conf
-M  deploy/deploy-rove-updates-gcp.sh
+cd /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/rove-sync.xpW2zD8o/worktree
+git restore --source=ae68d04315e19cfbcf03cc6776dde0dc446f7b4a --staged --worktree -- deploy/akamai-lockdown.conf
+git commit -m "Resolve sync conflict; preserve LBG Akamai configuration"
+
+
+git add deploy/akamai-lockdown.conf
+git commit -m "Resolve Akamai configuration sync conflict"
