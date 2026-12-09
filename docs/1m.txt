@@ -1,1 +1,2 @@
-git -C /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/rove-sync.xpW2zD8o/worktree status --short
+AA deploy/akamai-lockdown.conf
+M  deploy/deploy-rove-updates-gcp.sh
