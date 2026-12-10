@@ -1,3 +1,3 @@
-https://run.googleapis.com/v2/projects/tactical-innovation-f2b97b/locations/europe-west1/services/rove-web?update_mask=launchStage,scaling.scalingMode,scaling.manualInstanceCount
+curl -sS -w '\nHTTP %{http_code}\n' https://rove-api-446065888450.europe-west1.run.app/api/catalogue/aos-token
 
-{"launchStage":"BETA","scaling":{"scalingMode":"AUTOMATIC","manualInstanceCount":null}}
+curl -sS -o /dev/null -w 'BCA endpoint HTTP %{http_code}\n' https://br-api.aos.tv/token/
