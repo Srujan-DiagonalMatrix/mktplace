@@ -1,3 +1,2 @@
-sed -i '' "s|https://rove-uat-web-446065888450.europe-west1.run.app/businessvehicles/Vehicle-selection|https://www.lexautolease.co.uk/businessvehicles/Vehicle-selection|" ./rove-csp-proof-20261210-120123/check.cjs
-
+sed -i '' 's|https://www.lexautolease.co.uk/businessvehicles/Vehicle-selection|https://rove-uat-web-446065888450.europe-west1.run.app/businessvehicles/Vehicle-selection|g' ./rove-csp-proof-20261210-120123/check.cjs
 node ./rove-csp-proof-20261210-120123/check.cjs
