@@ -1,1 +1,1 @@
-https://run.googleapis.com/v2/projects/tactical-innovation-f2b97b/locations/europe-west1/services/rove-web?update_mask=scaling.scalingMode,scaling.manualInstanceCount
+https://www.googleapis.com/auth/cloud-platform
