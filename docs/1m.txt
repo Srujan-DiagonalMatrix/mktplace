@@ -1,4 +1,28 @@
-gcloud run services describe rove-uat-web \
-  --project=tactical-innovation-f2b97b \
-  --region=europe-west1 \
-  --format='yaml(status.latestCreatedRevisionName,status.latestReadyRevisionName,status.traffic,spec.template.spec.containers[0].image)'
+spec:
+  template:
+    spec:
+      containers:
+      - image: europe-west1-docker.pkg.dev/tactical-innovation-f2b97b/cloud-run-source-deploy/rove-web:u-261210132509-10aaa6
+status:
+  latestCreatedRevisionName: rove-uat-web-00012-huk
+  latestReadyRevisionName: rove-uat-web-00012-huk
+  traffic:
+  - revisionName: rove-uat-web-00002-yik
+    tag: u-261207114034-7cd3ad
+    url: https://u-261207114034-7cd3ad---rove-uat-web-b6v6r2j77a-ew.a.run.app
+  - revisionName: rove-uat-web-00004-qep
+    tag: u-261208125955-9ef120
+    url: https://u-261208125955-9ef120---rove-uat-web-b6v6r2j77a-ew.a.run.app
+  - revisionName: rove-uat-web-00006-feg
+    tag: u-261208171037-ae68d0
+    url: https://u-261208171037-ae68d0---rove-uat-web-b6v6r2j77a-ew.a.run.app
+  - revisionName: rove-uat-web-00008-hub
+    tag: u-261209162509-d72f11
+    url: https://u-261209162509-d72f11---rove-uat-web-b6v6r2j77a-ew.a.run.app
+  - revisionName: rove-uat-web-00010-xaj
+    tag: u-261210131202-10aaa6
+    url: https://u-261210131202-10aaa6---rove-uat-web-b6v6r2j77a-ew.a.run.app
+  - percent: 100
+    revisionName: rove-uat-web-00012-huk
+    tag: u-261210132509-10aaa6
+    url: https://u-261210132509-10aaa6---rove-uat-web-b6v6r2j77a-ew.a.run.app
