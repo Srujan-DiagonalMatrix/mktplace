@@ -1,1 +1,19 @@
-https://rove-uat-web-446065888450.europe-west1.run.app
+(
+set -e
+
+cd ./rove-csp-proof-20261210-120123
+
+sed -i '' \
+  's|https://www.lexautolease.co.uk|https://rove-uat-web-446065888450.europe-west1.run.app|g' \
+  check.cjs
+
+echo "=== Confirming UAT target ==="
+grep 'const url' check.cjs
+
+echo "=== Starting comparison ==="
+node check.cjs
+
+echo "=== Results ==="
+cat 01-tracking-enabled.json
+cat 02-tealium-blocked.json
+)
