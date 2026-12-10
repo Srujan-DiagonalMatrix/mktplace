@@ -1,5 +1,3 @@
-https://run.googleapis.com/v2/projects/tactical-innovation-f2b97b/locations/europe-west1/services/rove-web?update_mask=scaling.scalingMode,scaling.manualInstanceCount
+https://run.googleapis.com/v2/projects/tactical-innovation-f2b97b/locations/europe-west1/services/rove-web?update_mask=launchStage,scaling.scalingMode,scaling.manualInstanceCount
 
-{"scaling":{"scalingMode":"AUTOMATIC","manualInstanceCount":null}}
-
-{"scaling":{"scalingMode":"MANUAL","manualInstanceCount":0}}
+{"launchStage":"BETA","scaling":{"scalingMode":"AUTOMATIC","manualInstanceCount":null}}
