@@ -1,66 +1,125 @@
-Request URL
-https://rove-uat-web-446065888450.europe-west1.run.app/businessvehicles/api/auth/me
-Request method
-GET
-Status code
-401 Unauthorized
-Remote address
-[2600:1901:81d4:200::]:443
-Referrer policy
-strict-origin-when-cross-origin
-alt-svc
-h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-alt-svc
-h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
-cache-control
-private, no-store
-cache-control
-private, no-store
-content-length
-30
-content-type
-application/json
-date
-Thu, 10 Dec 2026 10:59:56 GMT
-server
-Google Frontend
-set-cookie
-rove_session=""; expires=Thu, 10 Dec 2026 10:59:56 GMT; Max-Age=0; Path=/; SameSite=lax
-x-cloud-trace-context
-dc3e40aee15e8cd12c84fa3457ca8966
-:authority
-rove-uat-web-446065888450.europe-west1.run.app
-:method
-GET
-:path
-/businessvehicles/api/auth/me
-:scheme
-https
-accept
-*/*
-accept-encoding
-gzip, deflate, br, zstd
-accept-language
-en-GB,en-US;q=0.9,en;q=0.8
-content-type
-application/json
-cookie
-rove_portal_access=1796928773.W8N5LbljjO74RWh50czXWjffqbEqRStj.640faaa54e3f17a5caa9984baa28a46d26556a93131cc742fc368b4cc3587418
-priority
-u=1, i
-referer
-https://rove-uat-web-446065888450.europe-west1.run.app/businessvehicles/Vehicle-selection?catalogue=1&journey_step=2&source=homepage-search&homepage_type=car
-sec-ch-ua
-"Chromium";v="158", "Not.A/Brand";v="24", "Google Chrome";v="158"
-sec-ch-ua-mobile
-?0
-sec-ch-ua-platform
-"macOS"
-sec-fetch-dest
-empty
-sec-fetch-mode
-cors
-sec-fetch-site
-same-origin
-user-agent
-Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+(
+set -e
+PROOF_DIR="$PWD/rove-csp-proof-$(date +%Y%m%d-%H%M%S)"
+mkdir -p "$PROOF_DIR"
+npm install --prefix "$PROOF_DIR" playwright --no-audit --no-fund
+
+cat > "$PROOF_DIR/check.cjs" <<'JS'
+const { chromium } = require('playwright');
+const fs = require('fs');
+const path = require('path');
+
+const url = 'https://rove-uat-web-446065888450.europe-west1.run.app/businessvehicles/Vehicle-selection?catalogue=1&journey_step=2&source=homepage-search&homepage_type=car';
+
+(async () => {
+  const browser = await chromium.launch({ channel: 'chrome', headless: false });
+  try {
+    for (const blockTealium of [false, true]) {
+      const name = blockTealium ? '02-tealium-blocked' : '01-tracking-enabled';
+      const report = { test: name, events: [] };
+      const context = await browser.newContext();
+
+      await context.exposeBinding('recordCspEvidence', (_, event) => {
+        report.events.push(event);
+      });
+
+      await context.addInitScript(() => {
+        const record = event => {
+          window.recordCspEvidence(event).catch(() => {});
+        };
+        const inspect = (node, operation) => {
+          const nodes = [];
+          if (node?.matches?.('meta[http-equiv="Content-Security-Policy" i]'))
+            nodes.push(node);
+          nodes.push(...(node?.querySelectorAll?.(
+            'meta[http-equiv="Content-Security-Policy" i]') || []));
+          for (const meta of nodes) {
+            record({
+              type: 'CSP insertion',
+              operation,
+              policy: meta.content,
+              stack: new Error('CSP insertion stack').stack
+            });
+          }
+        };
+
+        for (const method of ['appendChild', 'insertBefore', 'replaceChild']) {
+          const original = Node.prototype[method];
+          Node.prototype[method] = function (...args) {
+            inspect(args[0], method);
+            return Reflect.apply(original, this, args);
+          };
+        }
+
+        const original = Element.prototype.setAttribute;
+        Element.prototype.setAttribute = function (name, value) {
+          const result = Reflect.apply(original, this, [name, value]);
+          if (this.tagName === 'META') inspect(this, 'setAttribute');
+          return result;
+        };
+
+        document.addEventListener('securitypolicyviolation', event => {
+          record({
+            type: 'CSP violation',
+            directive: event.effectiveDirective,
+            blockedURI: event.blockedURI,
+            sourceFile: event.sourceFile,
+            lineNumber: event.lineNumber,
+            policy: event.originalPolicy
+          });
+        });
+      });
+
+      if (blockTealium) {
+        await context.route('https://tags.tiqcdn.com/**',
+          route => route.abort());
+      }
+
+      const page = await context.newPage();
+      page.on('response', response => {
+        const u = new URL(response.url());
+        if (u.hostname === 'br-api.aos.tv' &&
+            u.pathname.startsWith('/vehicles/')) {
+          report.events.push({
+            type: 'BCA vehicle response',
+            url: u.origin + u.pathname,
+            status: response.status()
+          });
+        }
+      });
+
+      console.log(`\n${name}: open FH25EHK details now; collecting for 45 seconds.`);
+      await page.goto(url, { waitUntil: 'domcontentloaded' });
+      await page.waitForTimeout(45000);
+
+      report.finalState = await page.evaluate(() => ({
+        trackingEnabled: window.ROVE_TRACKING_ENABLED,
+        policies: [...document.querySelectorAll(
+          'meta[http-equiv="Content-Security-Policy" i]'
+        )].map(meta => meta.content)
+      }));
+
+      await page.screenshot({
+        path: path.join(__dirname, `${name}.png`)
+      });
+      fs.writeFileSync(
+        path.join(__dirname, `${name}.json`),
+        JSON.stringify(report, null, 2)
+      );
+      await context.close();
+    }
+  } finally {
+    await browser.close();
+  }
+})().catch(error => {
+  console.error(error.message);
+  process.exitCode = 1;
+});
+JS
+
+node "$PROOF_DIR/check.cjs"
+echo "Evidence saved in: $PROOF_DIR"
+)
+
+
+FH25EHK
