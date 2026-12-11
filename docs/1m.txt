@@ -1,8 +1,6 @@
-console.log(JSON.stringify({
-  scripts: [...document.scripts]
-    .map(s => s.src)
-    .filter(s => s.includes('utag.sync.js')),
-  csp: [...document.querySelectorAll(
-    'meta[http-equiv="Content-Security-Policy" i]'
-  )].map(m => m.content)
-}, null, 2));
+{
+  "scripts": [
+    "https://tags.tiqcdn.com/utag/lbg/code/prod/utag.sync.js"
+  ],
+  "csp": []
+}
