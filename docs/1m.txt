@@ -1,21 +1,11 @@
-srujan.kumar@DEV-H59N27LXKY rove % ./deploy/lbg-pull.sh main_stage
-From github.com:Srujan-DiagonalMatrix/rove
- * branch              main       -> FETCH_HEAD
-From github-company:lbg-cloud-platform/tactical-innovation-f2b97b
- * branch              main_stage -> FETCH_HEAD
-Preparing worktree (new branch 'feature/lbg-import-20261211-105047')
-HEAD is now at 5729ef93 comments
-Auto-merging deploy/deploy-rove-updates-gcp.sh
-CONFLICT (content): Merge conflict in deploy/deploy-rove-updates-gcp.sh
-Recorded preimage for 'deploy/deploy-rove-updates-gcp.sh'
-Automatic merge failed; fix conflicts and then commit the result.
-Conflicting changes require review. Nothing has been pushed.
-deploy/deploy-rove-updates-gcp.sh
-Resolve the files in /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T//rove-sync.CCXk2a9u/worktree, then run:
-  git -C /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T//rove-sync.CCXk2a9u/worktree add <resolved-files>
-  git -C /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T//rove-sync.CCXk2a9u/worktree commit
-  git -C /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T//rove-sync.CCXk2a9u/worktree push --force-with-lease=refs/heads/feature/lbg-import-20261211-105047: git@github.com:Srujan-DiagonalMatrix/rove.git HEAD:refs/heads/feature/lbg-import-20261211-105047
-Create PR: feature/lbg-import-20261211-105047 -> main
+(
+set -e
 
-Sync worktree retained: /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T//rove-sync.CCXk2a9u/worktree
-Branch: feature/lbg-import-20261211-105047
+cp deploy/lbg-sync.sh "/tmp/rove-lbg-sync-backup-$(date +%Y%m%d-%H%M%S).sh"
+
+git fetch git@github.com:Srujan-DiagonalMatrix/rove.git main
+
+git show FETCH_HEAD:deploy/lbg-sync.sh > deploy/lbg-sync.sh
+
+bash ./deploy/lbg-pull.sh main_stage
+)
