@@ -1,12 +1,72 @@
-(async () => {
-  const r = await fetch('/businessvehicles/api/catalogue/vehicles');
-  const vehicles = await r.json();
-  console.log(JSON.stringify(vehicles.slice(0, 2).map(v => ({
-    fields: Object.keys(v),
-    registration: v.registration,
-    registration_number: v.registration_number,
-    registrationNumber: v.registrationNumber,
-    reg_number: v.reg_number,
-    auction_metadata: v.auction_metadata
-  })), null, 2));
-})();
+[
+  {
+    "fields": [
+      "id",
+      "created_at",
+      "updated_at",
+      "stock_reference",
+      "manufacturer",
+      "model",
+      "derivative",
+      "vehicle_type",
+      "vehicle_category",
+      "condition",
+      "model_year",
+      "mileage",
+      "fuel_type",
+      "transmission",
+      "door_count",
+      "colour",
+      "list_price",
+      "currency",
+      "image_url",
+      "video_url",
+      "is_available",
+      "our_price_gross",
+      "our_price_net",
+      "hire_monthly_from",
+      "registration",
+      "auction_metadata",
+      "images",
+      "features",
+      "specification"
+    ],
+    "registration": null,
+    "auction_metadata": {}
+  },
+  {
+    "fields": [
+      "id",
+      "created_at",
+      "updated_at",
+      "stock_reference",
+      "manufacturer",
+      "model",
+      "derivative",
+      "vehicle_type",
+      "vehicle_category",
+      "condition",
+      "model_year",
+      "mileage",
+      "fuel_type",
+      "transmission",
+      "door_count",
+      "colour",
+      "list_price",
+      "currency",
+      "image_url",
+      "video_url",
+      "is_available",
+      "our_price_gross",
+      "our_price_net",
+      "hire_monthly_from",
+      "registration",
+      "auction_metadata",
+      "images",
+      "features",
+      "specification"
+    ],
+    "registration": null,
+    "auction_metadata": {}
+  }
+]
