@@ -1,16 +1,7 @@
-console.log(JSON.stringify({
-  page: location.href,
-  tracking: window.ROVE_TRACKING_ENABLED,
-  tealiumScripts: [...document.scripts]
-    .map(s => s.src)
-    .filter(s => /tiqcdn|utag/i.test(s)),
-  csp: [...document.querySelectorAll(
-    'meta[http-equiv="Content-Security-Policy" i]'
-  )].map(m => m.content),
-  bcaRequests: performance.getEntriesByType('resource')
-    .filter(r => /br-api\.aos\.tv|autosonshow\.tv/.test(r.name))
-    .map(r => {
-      const u = new URL(r.name);
-      return u.origin + u.pathname;
-    })
-}, null, 2));
+{
+  "page": "https://rove-uat-web-446065888450.europe-west1.run.app/businessvehicles/Vehicle-selection?catalogue=1&journey_step=2&source=homepage-search&homepage_type=car",
+  "tracking": false,
+  "tealiumScripts": [],
+  "csp": [],
+  "bcaRequests": []
+}
