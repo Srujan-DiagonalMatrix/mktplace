@@ -1,11 +1,45 @@
-(
-set -e
-
-cp deploy/lbg-sync.sh "/tmp/rove-lbg-sync-backup-$(date +%Y%m%d-%H%M%S).sh"
-
-git fetch git@github.com:Srujan-DiagonalMatrix/rove.git main
-
-git show FETCH_HEAD:deploy/lbg-sync.sh > deploy/lbg-sync.sh
-
-bash ./deploy/lbg-pull.sh main_stage
-)
+undefined
+utag.sync.js:3 [DLE][DLE] Loading localhost from storage
+utag.sync.js:3 [DLE][localhost] Running storage-loaded enrichment
+utag.js:8 asap Fix PM cookies 12.700000002980232
+utag.js:555 GA360Page (&dp) is canonical: /Vehicle-selection
+utag.js:555 GA4VirtualEventTitle is taken from dom.title
+utag.js:560 Declared GA360Page (&dp) in data layer is /Vehicle-selection
+utag.js:560 GA4 Event Title in data layer is Lloyds Auto Business Vehicles | Drive your business forward
+utag.js:561 GA360PathName (&dl) is canonical: http://localhost/Vehicle-selection
+utag.js:565 GA360PathName (&dl) in data layer is http://localhost/Vehicle-selection
+react-dom_client.js?v=6cfec3ac:14334 Download the React DevTools for a better development experience: https://react.dev/link/react-devtools
+utag.js:555 GA360Page (&dp) is canonical: /Vehicle-selection
+utag.js:555 GA4VirtualEventTitle is taken from dom.title
+utag.js:560 Declared GA360Page (&dp) in data layer is /Vehicle-selection
+utag.js:560 GA4 Event Title in data layer is Lloyds Auto Business Vehicles | Drive your business forward
+utag.js:561 GA360PathName (&dl) is canonical: http://localhost/Vehicle-selection
+utag.js:565 GA360PathName (&dl) in data layer is http://localhost/Vehicle-selection
+:5173/api/auth/me:1  Failed to load resource: the server responded with a status of 401 (Unauthorized)
+utag.js:555 GA360Page (&dp) is canonical: /Vehicle-selection
+utag.js:555 GA4VirtualEventTitle is taken from dom.title
+utag.js:560 Declared GA360Page (&dp) in data layer is /Vehicle-selection
+utag.js:560 GA4 Event Title in data layer is Lloyds Auto Business Vehicles | Drive your business forward
+utag.js:561 GA360PathName (&dl) is canonical: http://localhost/Vehicle-selection
+utag.js:565 GA360PathName (&dl) in data layer is http://localhost/Vehicle-selection
+:5173/api/auth/me:1  Failed to load resource: the server responded with a status of 401 (Unauthorized)
+utag.js:555 GA360Page (&dp) is canonical: /Vehicle-selection
+utag.js:555 GA4VirtualEventTitle is taken from dom.title
+utag.js:560 Declared GA360Page (&dp) in data layer is /Vehicle-selection
+utag.js:560 GA4 Event Title in data layer is Lloyds Auto Business Vehicles | Drive your business forward
+utag.js:561 GA360PathName (&dl) is canonical: http://localhost/Vehicle-selection
+utag.js:565 GA360PathName (&dl) in data layer is http://localhost/Vehicle-selection
+latest_n.js:179793 
+            ################# ! WARNING ! ####################
+            Multiple Toonimo codeline detected on the page, the second script was stopped to prevent unexpected behavior.
+            For assistance, Please contact your success manager.
+            ##################################################
+        
+utag.js:681 Analytics event sent
+utag.js:1650 Attaching Webchat Event Handlers
+br-api.aos.tv/vehicles/ND24WYL:1  Failed to load resource: the server responded with a status of 404 ()
+2utag.js:681 Analytics event sent
+21463023:1  Failed to load resource: the server responded with a status of 403 ()
+21463023:1  Failed to load resource: the server responded with a status of 403 ()
+21463023:1  Failed to load resource: the server responded with a status of 403 ()
+br-api.aos.tv/vehicles/OV24YHS:1  Failed to load resource: the server responded with a status of 404 ()
