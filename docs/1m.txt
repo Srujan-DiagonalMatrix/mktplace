@@ -1,1 +1,19 @@
-[...document.scripts].map(s => s.src).filter(s => s.includes('utag'))
+(4) ['https://tags.tiqcdn.com/utag/lbg/code/dev/utag.sync.js', 'https://tags.tiqcdn.com/utag/lbg/main/dev/utag.js', 'http://tags.tiqcdn.com/utag/lbg/main/dev/utag.1656.js?utv=ut4.48.202612101624', 'http://tags.tiqcdn.com/utag/lbg/main/dev/utag.1815.js?utv=ut4.48.202612101624']
+0
+: 
+"https://tags.tiqcdn.com/utag/lbg/code/dev/utag.sync.js"
+1
+: 
+"https://tags.tiqcdn.com/utag/lbg/main/dev/utag.js"
+2
+: 
+"http://tags.tiqcdn.com/utag/lbg/main/dev/utag.1656.js?utv=ut4.48.202612101624"
+3
+: 
+"http://tags.tiqcdn.com/utag/lbg/main/dev/utag.1815.js?utv=ut4.48.202612101624"
+length
+: 
+4
+[[Prototype]]
+: 
+Array(0)
