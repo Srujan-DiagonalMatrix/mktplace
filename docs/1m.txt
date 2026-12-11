@@ -1,19 +1,56 @@
-(async () => {
-  try {
-    const t = await fetch('/businessvehicles/api/catalogue/aos-token');
-    const data = await t.json();
-    const token = data.access_token || data.token;
-    if (!t.ok || !token) {
-      console.log({ stage: 'token', status: t.status, tokenPresent: !!token });
-      return;
-    }
+Promise {<pending>}
+VM351:15 
+{stage: 'vehicle', status: 200}
+stage
+: 
+"vehicle"
+status
+: 
+200
+[[Prototype]]
+: 
+Object
+constructor
+: 
+ƒ Object()
+hasOwnProperty
+: 
+ƒ hasOwnProperty()
+isPrototypeOf
+: 
+ƒ isPrototypeOf()
+propertyIsEnumerable
+: 
+ƒ propertyIsEnumerable()
+toLocaleString
+: 
+ƒ toLocaleString()
+toString
+: 
+ƒ toString()
+valueOf
+: 
+ƒ valueOf()
+__defineGetter__
+: 
+ƒ __defineGetter__()
+__defineSetter__
+: 
+ƒ __defineSetter__()
+__lookupGetter__
+: 
+ƒ __lookupGetter__()
+__lookupSetter__
+: 
+ƒ __lookupSetter__()
+__proto__
+: 
+(...)
+get __proto__
+: 
+ƒ __proto__()
+set __proto__
+: 
+ƒ __proto__()
+﻿
 
-    const r = await fetch('https://br-api.aos.tv/vehicles/FH25EHK', {
-      headers: { Authorization: `Bearer ${token}` },
-      credentials: 'omit'
-    });
-    console.log({ stage: 'vehicle', status: r.status });
-  } catch (e) {
-    console.error('BCA diagnostic:', e.message);
-  }
-})();
