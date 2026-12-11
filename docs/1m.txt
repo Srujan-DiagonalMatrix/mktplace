@@ -1,100 +1,28 @@
-=== ROVE DIAGNOSTIC RESULT ===
-VM444:167 {
-  "registration": "FH25EHK",
-  "page": "https://rove-uat-web-446065888450.europe-west1.run.app/businessvehicles/Vehicle-details",
-  "trackingEnabled": true,
-  "tealiumScripts": [
-    "https://tags.tiqcdn.com/utag/lbg/code/prod/utag.sync.js"
-  ],
-  "cspMeta": [],
-  "cspViolations": [],
-  "document": {
-    "status": 200,
-    "cspHeader": null,
-    "cspReportOnly": null
-  },
-  "token": {
-    "status": 200,
-    "present": true
-  },
-  "vehicle": {
-    "status": 200,
-    "responseKeys": [
-      "title",
-      "description",
-      "thumbnail",
-      "thumbnailLarge",
-      "viewCount",
-      "libraryId",
-      "assetId",
-      "photographerId",
-      "dateCreated",
-      "dateModified",
-      "images",
-      "360Images",
-      "internal360",
-      "tags",
-      "videourl",
-      "features",
-      "settings"
-    ],
-    "imageCount": 25,
-    "firstImageKeys": [
-      "small",
-      "medium",
-      "large"
-    ],
-    "recognisedImageUrls": 25
-  },
-  "imageTests": [
-    {
-      "url": "https://eu.cdn.autosonshow.tv/9358/25404/FH25EHK/04.jpg",
-      "result": "LOADED",
-      "width": 1920,
-      "height": 1080
-    },
-    {
-      "url": "https://eu.cdn.autosonshow.tv/9358/25404/FH25EHK/03.jpg",
-      "result": "LOADED",
-      "width": 1920,
-      "height": 1080
-    },
-    {
-      "url": "https://eu.cdn.autosonshow.tv/9358/25404/FH25EHK/02.jpg",
-      "result": "LOADED",
-      "width": 1920,
-      "height": 1080
-    }
-  ],
-  "displayedBcaImages": [],
-  "placeholderImageCount": 7,
-  "conclusion": "Direct BCA API and sampled images work. Investigate ROVE registration mapping, token timing, image state or rendering."
-}
-utag.js:680 Analytics event sent
-utag.js:680 Analytics event sent
-utag.js:680 Analytics event sent
-utag.js:680 Analytics event sent
-utag.js:680 Analytics event sent
-utag.js:680 Analytics event sent
-utag.js:680 Analytics event sent
-utag.js:680 Analytics event sent
-utag.js:680 Analytics event sent
-utag.js:680 Analytics event sent
-utag.js:680 Analytics event sent
-utag.js:680 Analytics event sent
-utag.js:680 Analytics event sent
-utag.js:680 Analytics event sent
-utag.js:680 Analytics event sent
-utag.js:680 Analytics event sent
-utag.js:680 Analytics event sent
-utag.js:680 Analytics event sent
-utag.js:680 Analytics event sent
-utag.js:680 Analytics event sent
-utag.js:680 Analytics event sent
-utag.js:680 Analytics event sent
-utag.js:680 Analytics event sent
-utag.js:680 Analytics event sent
-utag.js:680 Analytics event sent
-utag.js:680 Analytics event sent
-utag.js:680 Analytics event sent
-utag.js:680 Analytics event sent
+(async () => {
+  const r = await fetch('/businessvehicles/api/catalogue/vehicles', {
+    cache: 'no-store'
+  });
+  const data = await r.json();
+  if (!Array.isArray(data)) {
+    console.log({ status: r.status, result: 'Unexpected catalogue response' });
+    return;
+  }
+
+  const reg = v => [
+    v.registration, v.registration_number, v.registrationNumber,
+    v.reg_number, v.auction_metadata?.reg_no
+  ].find(x => typeof x === 'string' && x.trim())
+    ?.replace(/\s+/g, '').toUpperCase();
+
+  console.log(JSON.stringify({
+    status: r.status,
+    detailsId: new URLSearchParams(location.search).get('details'),
+    matchingVehicles: data.filter(v => reg(v) === 'FH25EHK').map(v => ({
+      id: v.id,
+      registration: reg(v),
+      manufacturer: v.manufacturer,
+      model: v.model
+    })),
+    vehiclesWithoutRegistration: data.filter(v => !reg(v)).length
+  }, null, 2));
+})();
