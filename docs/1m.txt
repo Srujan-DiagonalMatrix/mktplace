@@ -1,6 +1,19 @@
-{
-  "scripts": [
-    "https://tags.tiqcdn.com/utag/lbg/code/prod/utag.sync.js"
-  ],
-  "csp": []
-}
+(async () => {
+  try {
+    const t = await fetch('/businessvehicles/api/catalogue/aos-token');
+    const data = await t.json();
+    const token = data.access_token || data.token;
+    if (!t.ok || !token) {
+      console.log({ stage: 'token', status: t.status, tokenPresent: !!token });
+      return;
+    }
+
+    const r = await fetch('https://br-api.aos.tv/vehicles/FH25EHK', {
+      headers: { Authorization: `Bearer ${token}` },
+      credentials: 'omit'
+    });
+    console.log({ stage: 'vehicle', status: r.status });
+  } catch (e) {
+    console.error('BCA diagnostic:', e.message);
+  }
+})();
