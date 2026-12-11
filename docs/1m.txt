@@ -1,7 +1,12 @@
-Promise {<pending>}[[Prototype]]: Promise[[PromiseState]]: "fulfilled"[[PromiseResult]]: undefined
-VM540:17 {
-  "status": 200,
-  "detailsId": null,
-  "matchingVehicles": [],
-  "vehiclesWithoutRegistration": 39
-}
+(async () => {
+  const r = await fetch('/businessvehicles/api/catalogue/vehicles');
+  const vehicles = await r.json();
+  console.log(JSON.stringify(vehicles.slice(0, 2).map(v => ({
+    fields: Object.keys(v),
+    registration: v.registration,
+    registration_number: v.registration_number,
+    registrationNumber: v.registrationNumber,
+    reg_number: v.reg_number,
+    auction_metadata: v.auction_metadata
+  })), null, 2));
+})();
