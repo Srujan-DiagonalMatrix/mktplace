@@ -17,3 +17,5 @@ length
 [[Prototype]]
 : 
 Array(0)
+
+I tested locally using /utag/lbg/code/dev/utag.sync.js. BCA vehicle images loaded and Tealium reported analytics events. I saw no CSP errors in the console. Two vehicle registrations returned BCA 404s: ND24WYL and OV24YHS. Please promote the CSP additions to the production CDN.
