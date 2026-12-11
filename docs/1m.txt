@@ -1,56 +1,169 @@
-Promise {<pending>}
-VM351:15 
-{stage: 'vehicle', status: 200}
-stage
-: 
-"vehicle"
-status
-: 
-200
-[[Prototype]]
-: 
-Object
-constructor
-: 
-ƒ Object()
-hasOwnProperty
-: 
-ƒ hasOwnProperty()
-isPrototypeOf
-: 
-ƒ isPrototypeOf()
-propertyIsEnumerable
-: 
-ƒ propertyIsEnumerable()
-toLocaleString
-: 
-ƒ toLocaleString()
-toString
-: 
-ƒ toString()
-valueOf
-: 
-ƒ valueOf()
-__defineGetter__
-: 
-ƒ __defineGetter__()
-__defineSetter__
-: 
-ƒ __defineSetter__()
-__lookupGetter__
-: 
-ƒ __lookupGetter__()
-__lookupSetter__
-: 
-ƒ __lookupSetter__()
-__proto__
-: 
-(...)
-get __proto__
-: 
-ƒ __proto__()
-set __proto__
-: 
-ƒ __proto__()
-﻿
+(async () => {
+  const REG = 'FH25EHK';
+  const report = {
+    registration: REG,
+    page: location.origin + location.pathname,
+    trackingEnabled: window.ROVE_TRACKING_ENABLED,
+    tealiumScripts: [...document.scripts]
+      .map(s => s.src)
+      .filter(s => /utag\.sync\.js/.test(s)),
+    cspMeta: [...document.querySelectorAll(
+      'meta[http-equiv="Content-Security-Policy" i]'
+    )].map(m => m.content),
+    cspViolations: []
+  };
 
+  const safeUrl = value => {
+    try {
+      const u = new URL(value, location.href);
+      return u.origin + u.pathname;
+    } catch {
+      return '(invalid URL)';
+    }
+  };
+
+  const violation = e => report.cspViolations.push({
+    directive: e.effectiveDirective,
+    blocked: safeUrl(e.blockedURI),
+    disposition: e.disposition
+  });
+
+  document.addEventListener('securitypolicyviolation', violation);
+
+  async function request(url, options = {}) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    try {
+      return await fetch(url, { ...options, signal: controller.signal });
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function checkImage(url) {
+    return new Promise(resolve => {
+      const img = new Image();
+      let settled = false;
+      const finish = result => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        img.onload = img.onerror = null;
+        resolve({ url: safeUrl(url), ...result });
+      };
+      const timer = setTimeout(
+        () => finish({ result: 'TIMEOUT' }), 10000
+      );
+      img.onload = () => finish({
+        result: 'LOADED',
+        width: img.naturalWidth,
+        height: img.naturalHeight
+      });
+      img.onerror = () => finish({ result: 'FAILED' });
+      img.src = url;
+    });
+  }
+
+  try {
+    console.log('ROVE diagnostic started…');
+
+    // Inspect response-header CSP as well as meta policies.
+    try {
+      const page = await request(location.href, {
+        cache: 'no-store',
+        credentials: 'same-origin'
+      });
+      report.document = {
+        status: page.status,
+        cspHeader: page.headers.get('content-security-policy'),
+        cspReportOnly: page.headers.get('content-security-policy-report-only')
+      };
+    } catch (e) {
+      report.document = { error: e.message };
+    }
+
+    const prefix = location.pathname.startsWith('/businessvehicles')
+      ? '/businessvehicles' : '';
+
+    const tokenResponse = await request(
+      prefix + '/api/catalogue/aos-token',
+      { cache: 'no-store', credentials: 'same-origin' }
+    );
+    const auth = await tokenResponse.json().catch(() => ({}));
+    const token = auth.access_token || auth.token;
+
+    report.token = {
+      status: tokenResponse.status,
+      present: typeof token === 'string' && token.length > 0
+    };
+
+    if (!tokenResponse.ok || !report.token.present) {
+      report.conclusion = 'Token retrieval failed or returned an unexpected structure.';
+      return;
+    }
+
+    const response = await request(
+      'https://br-api.aos.tv/vehicles/' + REG,
+      {
+        headers: { Authorization: 'Bearer ' + token },
+        credentials: 'omit'
+      }
+    );
+
+    report.vehicle = { status: response.status };
+
+    if (!response.ok) {
+      report.conclusion = 'BCA vehicle request returned HTTP ' + response.status;
+      return;
+    }
+
+    const vehicle = await response.json();
+    const images = Array.isArray(vehicle.images) ? vehicle.images : [];
+
+    report.vehicle.responseKeys = Object.keys(vehicle);
+    report.vehicle.imageCount = images.length;
+    report.vehicle.firstImageKeys =
+      images[0] && typeof images[0] === 'object'
+        ? Object.keys(images[0]) : [];
+
+    const urls = [...new Set(images.map(image =>
+      typeof image === 'string'
+        ? image
+        : image?.large || image?.medium || image?.small
+    ).filter(url => typeof url === 'string' && /^https?:\/\//i.test(url)))];
+
+    report.vehicle.recognisedImageUrls = urls.length;
+    report.imageTests = await Promise.all(urls.slice(0, 3).map(checkImage));
+
+    report.displayedBcaImages = [...document.images]
+      .filter(img => /aos\.tv|autosonshow\.tv/i.test(img.currentSrc || img.src))
+      .map(img => ({
+        url: safeUrl(img.currentSrc || img.src),
+        loaded: img.complete && img.naturalWidth > 0,
+        width: img.naturalWidth
+      }));
+
+    report.placeholderImageCount = [...document.images]
+      .filter(img => /coming.?soon/i.test(img.src + ' ' + img.alt)).length;
+
+    if (!images.length) {
+      report.conclusion = 'BCA returned 200 but no top-level vehicle images.';
+    } else if (!urls.length) {
+      report.conclusion = 'BCA returned images in a structure not recognised by this diagnostic.';
+    } else if (report.imageTests.every(img => img.result === 'LOADED')) {
+      report.conclusion =
+        'Direct BCA API and sampled images work. Investigate ROVE registration mapping, token timing, image state or rendering.';
+    } else {
+      report.conclusion =
+        'BCA API works, but some sampled images failed or timed out. Check CSP violations and image requests in Network.';
+    }
+  } catch (e) {
+    report.error = { name: e.name, message: e.message };
+    report.conclusion =
+      'A diagnostic request failed. Check accompanying browser errors for CSP, CORS, network or timeout details.';
+  } finally {
+    document.removeEventListener('securitypolicyviolation', violation);
+    console.log('=== ROVE DIAGNOSTIC RESULT ===');
+    console.log(JSON.stringify(report, null, 2));
+  }
+})();
