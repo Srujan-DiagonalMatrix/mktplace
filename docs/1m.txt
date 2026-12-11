@@ -1,28 +1,7 @@
-(async () => {
-  const r = await fetch('/businessvehicles/api/catalogue/vehicles', {
-    cache: 'no-store'
-  });
-  const data = await r.json();
-  if (!Array.isArray(data)) {
-    console.log({ status: r.status, result: 'Unexpected catalogue response' });
-    return;
-  }
-
-  const reg = v => [
-    v.registration, v.registration_number, v.registrationNumber,
-    v.reg_number, v.auction_metadata?.reg_no
-  ].find(x => typeof x === 'string' && x.trim())
-    ?.replace(/\s+/g, '').toUpperCase();
-
-  console.log(JSON.stringify({
-    status: r.status,
-    detailsId: new URLSearchParams(location.search).get('details'),
-    matchingVehicles: data.filter(v => reg(v) === 'FH25EHK').map(v => ({
-      id: v.id,
-      registration: reg(v),
-      manufacturer: v.manufacturer,
-      model: v.model
-    })),
-    vehiclesWithoutRegistration: data.filter(v => !reg(v)).length
-  }, null, 2));
-})();
+Promise {<pending>}[[Prototype]]: Promise[[PromiseState]]: "fulfilled"[[PromiseResult]]: undefined
+VM540:17 {
+  "status": 200,
+  "detailsId": null,
+  "matchingVehicles": [],
+  "vehiclesWithoutRegistration": 39
+}
