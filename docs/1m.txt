@@ -1,15 +1,5 @@
-=== rove-web ===
-Traffic: [{'revision': 'rove-web-00206-rok', 'percent': 100, 'tag': None}, {'revision': 'rove-web-00206-rok', 'percent': None, 'tag': 'u-20261215091834-783fa218'}]
-Latest ready revision: rove-web-00206-rok
-Resources: {'limits': {'cpu': '1000m', 'memory': '512Mi'}}
-Concurrency: 80
-Min/max instances: {'run.googleapis.com/client-name': 'gcloud', 'run.googleapis.com/client-version': '595.0.0', 'run.googleapis.com/startup-cpu-boost': 'true'}
-2026-12-15T09:21:14.699982Z rove-web-00206-rok status= None latency= None url=  message= Default STARTUP TCP probe succeeded after 1 attempt for container "rove-web-1" on port 8080.
-2026-12-15T09:24:57.731325Z rove-web-00199-jon status= None latency= None url=  message= 2026/12/15 09:24:57 [notice] 1#1: signal 15 (SIGTERM) received, exiting
-
-=== rove-api ===
-Traffic: [{'revision': 'rove-api-00198-kax', 'percent': 100, 'tag': None}, {'revision': 'rove-api-00198-kax', 'percent': None, 'tag': 'u-20261215091834-783fa218'}]
-Latest ready revision: rove-api-00198-kax
-Resources: {'limits': {'cpu': '1000m', 'memory': '512Mi'}}
-Concurrency: 80
-Min/max instances: {'autoscaling.knative.dev/maxScale': '1', 'autoscaling.knative.dev/minScale': '0', 'run.googleapis.com/client-name': 'gcloud', 'run.googleapis.com/client-version': '595.0.0', 'run.googleapis.com/cloudsql-instances': 'tactical-innovation-f2b97b:europe-west1:rove-postgres', 'run.googleapis.com/cpu-throttling': 'true', 'run.googleapis.com/sessionAffinity': 'false', 'run.googleapis.com/startup-cpu-boost': 'true'}
+gcloud logging read \
+  'resource.type="cloud_run_revision" AND resource.labels.service_name="rove-api" AND timestamp>="2026-12-15T09:18:00Z" AND timestamp<="2026-12-15T09:30:00Z"' \
+  --project=tactical-innovation-f2b97b \
+  --limit=5000 \
+  --format='table(timestamp,resource.labels.revision_name,httpRequest.status,httpRequest.latency,textPayload)'
