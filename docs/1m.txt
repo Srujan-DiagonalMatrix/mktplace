@@ -1,64 +1,15 @@
-PROJECT=tactical-innovation-f2b97b
-REGION=europe-west1
-OUT="$HOME/Desktop/rove-diagnostics-$(date +%Y%m%d-%H%M%S)"
-mkdir -p "$OUT"
+=== rove-web ===
+Traffic: [{'revision': 'rove-web-00206-rok', 'percent': 100, 'tag': None}, {'revision': 'rove-web-00206-rok', 'percent': None, 'tag': 'u-20261215091834-783fa218'}]
+Latest ready revision: rove-web-00206-rok
+Resources: {'limits': {'cpu': '1000m', 'memory': '512Mi'}}
+Concurrency: 80
+Min/max instances: {'run.googleapis.com/client-name': 'gcloud', 'run.googleapis.com/client-version': '595.0.0', 'run.googleapis.com/startup-cpu-boost': 'true'}
+2026-12-15T09:21:14.699982Z rove-web-00206-rok status= None latency= None url=  message= Default STARTUP TCP probe succeeded after 1 attempt for container "rove-web-1" on port 8080.
+2026-12-15T09:24:57.731325Z rove-web-00199-jon status= None latency= None url=  message= 2026/12/15 09:24:57 [notice] 1#1: signal 15 (SIGTERM) received, exiting
 
-for SERVICE in rove-web rove-api; do
-  gcloud run services describe "$SERVICE" \
-    --project="$PROJECT" --region="$REGION" \
-    --format=json > "$OUT/$SERVICE-service.json"
-
-  gcloud run revisions list \
-    --project="$PROJECT" --region="$REGION" \
-    --service="$SERVICE" \
-    --format='table(metadata.name,status.conditions[0].status,status.conditions[0].message,metadata.creationTimestamp)' \
-    > "$OUT/$SERVICE-revisions.txt"
-
-  gcloud logging read \
-    "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"$SERVICE\" AND timestamp>=\"$(date -u -v-2H +%Y-%m-%dT%H:%M:%SZ)\"" \
-    --project="$PROJECT" --limit=1000 \
-    --format=json > "$OUT/$SERVICE-logs.json"
-done
-
-python3 - "$OUT" <<'PY'
-import json
-import pathlib
-import sys
-
-folder = pathlib.Path(sys.argv[1])
-for service in ("rove-web", "rove-api"):
-    print(f"\n=== {service} ===")
-    config = json.loads((folder / f"{service}-service.json").read_text())
-    spec = config.get("spec", {})
-    template = spec.get("template", {})
-    container = (template.get("spec", {}).get("containers") or [{}])[0]
-    print("Traffic:", [
-        {"revision": t.get("revisionName"), "percent": t.get("percent"), "tag": t.get("tag")}
-        for t in spec.get("traffic", [])
-    ])
-    print("Latest ready revision:", config.get("status", {}).get("latestReadyRevisionName"))
-    print("Resources:", container.get("resources", {}))
-    print("Concurrency:", template.get("spec", {}).get("containerConcurrency"))
-    print("Min/max instances:", template.get("metadata", {}).get("annotations", {}))
-    entries = json.loads((folder / f"{service}-logs.json").read_text())
-    for entry in sorted(entries, key=lambda item: item.get("timestamp", "")):
-        request = entry.get("httpRequest") or {}
-        message = str(entry.get("textPayload") or entry.get("jsonPayload") or "")
-        status = request.get("status")
-        interesting = (
-            status and (int(status) >= 500 or float(str(request.get("latency", "0")).rstrip("s")) >= 5)
-        ) or any(word in message.lower() for word in (
-            "memory", "terminated", "sigterm", "startup", "failed", "error",
-            "timeout", "unavailable", "exceeded"
-        ))
-        if interesting:
-            print(
-                entry.get("timestamp"),
-                entry.get("resource", {}).get("labels", {}).get("revision_name"),
-                "status=", status,
-                "latency=", request.get("latency"),
-                "url=", request.get("requestUrl", "")[:160],
-                "message=", message[:350].replace("\n", " "),
-            )
-print(f"\nFull diagnostic files: {folder}")
-PY
+=== rove-api ===
+Traffic: [{'revision': 'rove-api-00198-kax', 'percent': 100, 'tag': None}, {'revision': 'rove-api-00198-kax', 'percent': None, 'tag': 'u-20261215091834-783fa218'}]
+Latest ready revision: rove-api-00198-kax
+Resources: {'limits': {'cpu': '1000m', 'memory': '512Mi'}}
+Concurrency: 80
+Min/max instances: {'autoscaling.knative.dev/maxScale': '1', 'autoscaling.knative.dev/minScale': '0', 'run.googleapis.com/client-name': 'gcloud', 'run.googleapis.com/client-version': '595.0.0', 'run.googleapis.com/cloudsql-instances': 'tactical-innovation-f2b97b:europe-west1:rove-postgres', 'run.googleapis.com/cpu-throttling': 'true', 'run.googleapis.com/sessionAffinity': 'false', 'run.googleapis.com/startup-cpu-boost': 'true'}
