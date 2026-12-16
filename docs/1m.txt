@@ -1,5 +1,5 @@
 gcloud logging read \
-  'resource.type="cloud_run_revision" AND resource.labels.service_name="rove-backoffice-web" AND timestamp>="-15m"' \
+  "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"rove-backoffice-web\" AND timestamp>=\"$(date -u -v-15M '+%Y-%m-%dT%H:%M:%SZ')\"" \
   --project=tactical-innovation-f2b97b \
   --limit=200 \
   --format='table(timestamp,resource.labels.revision_name,httpRequest.status,httpRequest.requestUrl,textPayload)'
