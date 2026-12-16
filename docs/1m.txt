@@ -1,5 +1,81 @@
-gcloud logging read \
-  "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"rove-backoffice-web\" AND timestamp>=\"$(date -u -v-15M '+%Y-%m-%dT%H:%M:%SZ')\"" \
-  --project=tactical-innovation-f2b97b \
-  --limit=200 \
-  --format='table(timestamp,resource.labels.revision_name,httpRequest.status,httpRequest.requestUrl,textPayload)'
+TIMESTAMP                    REVISION_NAME                  STATUS  REQUEST_URL                                                                       TEXT_PAYLOAD
+2026-12-16T16:15:33.143420Z  rove-backoffice-web-00115-cuz                                                                                            169.254.169.126 - - [16/Dec/2026:16:15:33 +0000] "GET /favicon.ico HTTP/1.1" 403 556 "https://rove-backoffice-web-446065888450.europe-west1.run.app/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36" "2a00:23c6:b209:8701:7ccb:80a3:e496:eba3"
+2026-12-16T16:15:33.140936Z  rove-backoffice-web-00115-cuz  403     https://rove-backoffice-web-446065888450.europe-west1.run.app/favicon.ico
+2026-12-16T16:15:33.103367Z  rove-backoffice-web-00115-cuz                                                                                            169.254.169.126 - - [16/Dec/2026:16:15:33 +0000] "GET / HTTP/1.1" 403 556 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36" "2a00:23c6:b209:8701:7ccb:80a3:e496:eba3"
+2026-12-16T16:15:33.099935Z  rove-backoffice-web-00115-cuz  403     https://rove-backoffice-web-446065888450.europe-west1.run.app/
+2026-12-16T16:10:04.247808Z  rove-backoffice-web-00115-cuz                                                                                            169.254.169.126 - - [16/Dec/2026:16:10:04 +0000] "GET /favicon.ico HTTP/1.1" 403 556 "https://rove-backoffice-web-446065888450.europe-west1.run.app/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36" "2a00:23c6:b209:8701:7ccb:80a3:e496:eba3"
+2026-12-16T16:10:04.244437Z  rove-backoffice-web-00115-cuz  403     https://rove-backoffice-web-446065888450.europe-west1.run.app/favicon.ico
+2026-12-16T16:10:04.206856Z  rove-backoffice-web-00115-cuz                                                                                            169.254.169.126 - - [16/Dec/2026:16:10:04 +0000] "GET / HTTP/1.1" 403 556 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36" "2a00:23c6:b209:8701:7ccb:80a3:e496:eba3"
+2026-12-16T16:10:04.203668Z  rove-backoffice-web-00115-cuz  403     https://rove-backoffice-web-446065888450.europe-west1.run.app/
+2026-12-16T16:10:01.622673Z  rove-backoffice-web-00115-cuz                                                                                            169.254.169.126 - - [16/Dec/2026:16:10:01 +0000] "GET /favicon.ico HTTP/1.1" 403 556 "https://rove-backoffice-web-446065888450.europe-west1.run.app/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36" "2a00:23c6:b209:8701:7ccb:80a3:e496:eba3"
+2026-12-16T16:10:01.619820Z  rove-backoffice-web-00115-cuz  403     https://rove-backoffice-web-446065888450.europe-west1.run.app/favicon.ico
+2026-12-16T16:10:01.571537Z  rove-backoffice-web-00115-cuz                                                                                            169.254.169.126 - - [16/Dec/2026:16:10:01 +0000] "GET / HTTP/1.1" 403 556 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36" "2a00:23c6:b209:8701:7ccb:80a3:e496:eba3"
+2026-12-16T16:10:01.569084Z  rove-backoffice-web-00115-cuz  403     https://rove-backoffice-web-446065888450.europe-west1.run.app/
+2026-12-16T16:09:55.634982Z  rove-backoffice-web-00115-cuz                                                                                            169.254.169.126 - - [16/Dec/2026:16:09:55 +0000] "GET / HTTP/1.1" 403 154 "-" "curl/8.7.1" "2a00:23c6:b209:8701:7ccb:80a3:e496:eba3"
+2026-12-16T16:09:55.630231Z  rove-backoffice-web-00115-cuz  403     https://rove-backoffice-web-b6v6r2j77a-ew.a.run.app/
+2026-12-16T16:09:54.778668Z
+2026-12-16T16:09:54.678110Z  rove-backoffice-web-00113-muj
+2026-12-16T16:09:53.341525Z  rove-backoffice-web-00115-cuz
+2026-12-16T16:09:52.891996Z
+2026-12-16T16:09:52.822483Z
+2026-12-16T16:09:44.180501Z  rove-backoffice-web-00115-cuz                                                                                            169.254.169.126 - - [16/Dec/2026:16:09:44 +0000] "GET / HTTP/1.1" 403 154 "-" "curl/8.7.1" "2a00:23c6:b209:8701:7ccb:80a3:e496:eba3"
+2026-12-16T16:09:44.176273Z  rove-backoffice-web-00115-cuz  403     https://u-20261216160708-51f812fc---rove-backoffice-web-b6v6r2j77a-ew.a.run.app/
+2026-12-16T16:09:43.849912Z
+2026-12-16T16:09:42.540572Z
+2026-12-16T16:09:41.217386Z  rove-backoffice-web-00115-cuz
+2026-12-16T16:09:41.135096Z  rove-backoffice-web-00115-cuz                                                                                            2026/12/16 16:09:41 [notice] 1#1: signal 29 (SIGIO) received
+2026-12-16T16:09:41.133413Z  rove-backoffice-web-00115-cuz                                                                                            Default STARTUP TCP probe succeeded after 1 attempt for container "rove-admin-web-1" on port 8080.
+2026-12-16T16:09:41.129963Z  rove-backoffice-web-00115-cuz                                                                                            2026/12/16 16:09:41 [notice] 1#1: start worker process 32
+2026-12-16T16:09:41.128802Z  rove-backoffice-web-00115-cuz                                                                                            2026/12/16 16:09:41 [notice] 1#1: start worker process 31
+2026-12-16T16:09:41.128415Z  rove-backoffice-web-00115-cuz                                                                                            2026/12/16 16:09:41 [notice] 1#1: start worker processes
+2026-12-16T16:09:41.128107Z  rove-backoffice-web-00115-cuz                                                                                            2026/12/16 16:09:41 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 25000:25000
+2026-12-16T16:09:41.128105Z  rove-backoffice-web-00115-cuz                                                                                            2026/12/16 16:09:41 [notice] 1#1: OS: Linux 4.19.0-gvisor
+2026-12-16T16:09:41.128075Z  rove-backoffice-web-00115-cuz                                                                                            2026/12/16 16:09:41 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0)
+2026-12-16T16:09:41.128072Z  rove-backoffice-web-00115-cuz                                                                                            2026/12/16 16:09:41 [notice] 1#1: nginx/1.31.11
+2026-12-16T16:09:41.128039Z  rove-backoffice-web-00115-cuz                                                                                            2026/12/16 16:09:41 [notice] 1#1: using the "epoll" event method
+2026-12-16T16:09:41.081349Z  rove-backoffice-web-00115-cuz                                                                                            /docker-entrypoint.sh: Configuration complete; ready for start up
+2026-12-16T16:09:41.076708Z  rove-backoffice-web-00115-cuz                                                                                            /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+2026-12-16T16:09:41.058408Z  rove-backoffice-web-00115-cuz                                                                                            20-envsubst-on-templates.sh: Running envsubst on /etc/nginx/templates/default.conf.template to /etc/nginx/conf.d/default.conf
+2026-12-16T16:09:41.044111Z  rove-backoffice-web-00115-cuz                                                                                            /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+2026-12-16T16:09:41.043625Z  rove-backoffice-web-00115-cuz                                                                                            /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+2026-12-16T16:09:41.043144Z  rove-backoffice-web-00115-cuz                                                                                            10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf
+2026-12-16T16:09:40.950263Z  rove-backoffice-web-00115-cuz                                                                                            10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+2026-12-16T16:09:40.935731Z  rove-backoffice-web-00115-cuz                                                                                            /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+2026-12-16T16:09:40.930257Z  rove-backoffice-web-00115-cuz                                                                                            /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+2026-12-16T16:09:40.929636Z  rove-backoffice-web-00115-cuz                                                                                            /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+2026-12-16T16:09:40.739872Z  rove-backoffice-web-00115-cuz                                                                                            Starting new instance. Reason: DEPLOYMENT_ROLLOUT - Instance started due to traffic shifting between revisions due to deployment, traffic split adjustment, or deployment health check.
+2026-12-16T16:09:37.204672Z
+2026-12-16T16:09:37.042436Z
+2026-12-16T16:08:35.150769Z  rove-backoffice-web-00113-muj
+2026-12-16T16:08:35.107510Z
+2026-12-16T16:08:35.102400Z
+2026-12-16T16:08:03.649389Z  rove-backoffice-web-00113-muj
+2026-12-16T16:08:03.598021Z
+2026-12-16T16:08:03.592674Z
+2026-12-16T16:07:31.041326Z  rove-backoffice-web-00113-muj
+2026-12-16T16:07:30.979400Z
+2026-12-16T16:07:30.978038Z
+2026-12-16T16:07:20.475506Z
+2026-12-16T16:07:17.270092Z
+2026-12-16T16:07:00.534353Z  rove-backoffice-web-00113-muj
+2026-12-16T16:07:00.478034Z
+2026-12-16T16:07:00.476078Z
+2026-12-16T16:06:47.597535Z  rove-backoffice-web-00113-muj                                                                                            169.254.169.126 - - [16/Dec/2026:16:06:47 +0000] "GET /favicon.ico HTTP/1.1" 403 556 "https://rove-backoffice-web-446065888450.europe-west1.run.app/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36" "2a00:23c6:b209:8701:7ccb:80a3:e496:eba3"
+2026-12-16T16:06:47.593824Z  rove-backoffice-web-00113-muj  403     https://rove-backoffice-web-446065888450.europe-west1.run.app/favicon.ico
+2026-12-16T16:06:47.552933Z  rove-backoffice-web-00113-muj                                                                                            169.254.169.126 - - [16/Dec/2026:16:06:47 +0000] "GET / HTTP/1.1" 403 556 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36" "2a00:23c6:b209:8701:7ccb:80a3:e496:eba3"
+2026-12-16T16:06:47.550304Z  rove-backoffice-web-00113-muj  403     https://rove-backoffice-web-446065888450.europe-west1.run.app/
+2026-12-16T16:06:27.923872Z  rove-backoffice-web-00113-muj
+2026-12-16T16:06:27.871642Z
+2026-12-16T16:06:27.863593Z
+2026-12-16T16:05:54.632183Z  rove-backoffice-web-00113-muj                                                                                            169.254.169.126 - - [16/Dec/2026:16:05:54 +0000] "GET /favicon.ico HTTP/1.1" 403 556 "https://rove-backoffice-web-446065888450.europe-west1.run.app/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36" "2a00:23c6:b209:8701:7ccb:80a3:e496:eba3"
+2026-12-16T16:05:54.629980Z  rove-backoffice-web-00113-muj  403     https://rove-backoffice-web-446065888450.europe-west1.run.app/favicon.ico
+2026-12-16T16:05:54.525262Z  rove-backoffice-web-00113-muj                                                                                            169.254.169.126 - - [16/Dec/2026:16:05:54 +0000] "GET / HTTP/1.1" 403 556 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36" "2a00:23c6:b209:8701:7ccb:80a3:e496:eba3"
+2026-12-16T16:05:54.522807Z  rove-backoffice-web-00113-muj  403     https://rove-backoffice-web-446065888450.europe-west1.run.app/
+2026-12-16T16:04:47.266884Z  rove-backoffice-web-00113-muj                                                                                            169.254.169.126 - - [16/Dec/2026:16:04:47 +0000] "GET /favicon.ico HTTP/1.1" 403 556 "https://rove-backoffice-web-446065888450.europe-west1.run.app/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0" "134.238.51.216"
+2026-12-16T16:04:47.264702Z  rove-backoffice-web-00113-muj  403     https://rove-backoffice-web-446065888450.europe-west1.run.app/favicon.ico
+2026-12-16T16:04:47.123311Z  rove-backoffice-web-00113-muj                                                                                            169.254.169.126 - - [16/Dec/2026:16:04:47 +0000] "GET / HTTP/1.1" 403 556 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0" "134.238.51.216"
+2026-12-16T16:04:47.120708Z  rove-backoffice-web-00113-muj  403     https://rove-backoffice-web-446065888450.europe-west1.run.app/
+2026-12-16T16:04:42.954911Z  rove-backoffice-web-00113-muj                                                                                            169.254.169.126 - - [16/Dec/2026:16:04:42 +0000] "GET /favicon.ico HTTP/1.1" 403 556 "https://rove-backoffice-web-446065888450.europe-west1.run.app/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0" "134.238.51.216"
+2026-12-16T16:04:42.952639Z  rove-backoffice-web-00113-muj  403     https://rove-backoffice-web-446065888450.europe-west1.run.app/favicon.ico
+2026-12-16T16:04:42.786538Z  rove-backoffice-web-00113-muj                                                                                            169.254.169.126 - - [16/Dec/2026:16:04:42 +0000] "GET / HTTP/1.1" 403 556 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0" "134.238.51.216"
+2026-12-16T16:04:42.783766Z  rove-backoffice-web-00113-muj  403     https://rove-backoffice-web-446065888450.europe-west1.run.app/
