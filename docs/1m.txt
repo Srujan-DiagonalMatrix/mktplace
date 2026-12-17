@@ -1,5 +1,2 @@
-gcloud logging read \
-  'resource.type="cloud_run_revision" AND resource.labels.service_name="rove-api" AND resource.labels.revision_name="rove-api-00209-zuc" AND timestamp>="2026-12-17T08:48:00Z" AND timestamp<="2026-12-17T09:00:00Z"' \
-  --project=tactical-innovation-f2b97b \
-  --limit=150 \
-  --format='table(timestamp,severity,textPayload,jsonPayload.message)'
+TIMESTAMP                    SEVERITY  TEXT_PAYLOAD  MESSAGE
+2026-12-17T08:49:12.036069Z  INFO
