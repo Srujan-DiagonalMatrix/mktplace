@@ -1,13 +1,2 @@
-gcloud logging read \
-  'resource.type="cloud_run_revision" AND resource.labels.service_name="rove-api" AND timestamp>="2026-12-17T08:48:00Z" AND timestamp<="2026-12-17T08:55:00Z"' \
-  --project=tactical-innovation-f2b97b \
-  --limit=500 \
-  --format=json | python3 -c '
-import json, sys
-for e in sorted(json.load(sys.stdin), key=lambda x: x.get("timestamp", "")):
-    h = e.get("httpRequest") or {}
-    msg = e.get("textPayload") or (e.get("jsonPayload") or {}).get("message", "")
-    if h.get("status", 0) >= 500 or msg:
-        print(e.get("timestamp"), (e.get("resource") or {}).get("labels", {}).get("revision_name"),
-              h.get("status", ""), h.get("requestUrl", ""), str(msg)[:700])
-'
+curl -sS -i --max-time 15 \
+  https://rove-api-b6v6r2j77a-ew.a.run.app/api/health
