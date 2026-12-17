@@ -1,2 +1,9 @@
-curl -sS -i --max-time 15 \
-  https://rove-api-b6v6r2j77a-ew.a.run.app/api/health
+HTTP/2 200 
+content-type: application/json
+x-cloud-trace-context: 31b12db7a454ac4a72f58869e603b051;o=1
+date: Thu, 17 Dec 2026 08:54:54 GMT
+server: Google Frontend
+content-length: 59
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+
+{"status":"ok","service":"rove-api","database":"connected"}%  
