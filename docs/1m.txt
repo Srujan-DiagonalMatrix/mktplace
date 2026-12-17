@@ -1,39 +1,5 @@
-srujan.kumar@DEV-H59N27LXKY rove % ROVE_TRACKING_ENABLED=true ./deploy/deploy-rove-updates-gcp.sh main_stage live
-=== 1. Fetch remote deployment source ===
-Source: company/main_stage
-From github-company:lbg-cloud-platform/tactical-innovation-f2b97b
- * branch              main_stage -> FETCH_HEAD
-Deploying remote branch main_stage, commit 7b567e5aaa297a34990ed36098a27516896c8958
-Target: tactical-innovation-f2b97b / europe-west1
-Local uncommitted application changes are excluded.
-Source extracted to: /var/folders/xj/rmn6klgj0ylbbdhzt9ffcc780000gp/T/tmp.t99drMYLh1/source
-API image: europe-west1-docker.pkg.dev/tactical-innovation-f2b97b/cloud-run-source-deploy/rove-api:u-20261217084903-7b567e5a
-Web image: europe-west1-docker.pkg.dev/tactical-innovation-f2b97b/cloud-run-source-deploy/rove-web:u-20261217084903-7b567e5a
-Admin image: europe-west1-docker.pkg.dev/tactical-innovation-f2b97b/cloud-run-source-deploy/rove-admin-web:u-20261217084903-7b567e5a
-=== 2. Inspect existing services and database configuration ===
-Akamai lockdown switch: off
-✓ Deploying... Done.                                                           
-  ✓ Creating Revision...                                                       
-Done.                                                                          
-Service [rove-api] revision [rove-api-00209-zuc] has been deployed and is serving 100 percent of traffic.
-Service URL: https://rove-api-446065888450.europe-west1.run.app
-Proxy locally with: gcloud run services proxy rove-api --region europe-west1 --project tactical-innovation-f2b97b
-Started: rove-api.
-✓ Deploying... Done.                                                           
-  ✓ Creating Revision...                                                       
-Done.                                                                          
-Service [rove-web] revision [rove-web-00217-mig] has been deployed and is serving 100 percent of traffic.
-Service URL: https://rove-web-446065888450.europe-west1.run.app
-Proxy locally with: gcloud run services proxy rove-web --region europe-west1 --project tactical-innovation-f2b97b
-Started: rove-web.
-✓ Deploying... Done.                                                           
-  ✓ Creating Revision...                                                       
-Done.                                                                          
-Service [rove-backoffice-web] revision [rove-backoffice-web-00117-wes] has been deployed and is serving 100 percent of traffic.
-Service URL: https://rove-backoffice-web-446065888450.europe-west1.run.app
-Proxy locally with: gcloud run services proxy rove-backoffice-web --region europe-west1 --project tactical-innovation-f2b97b
-Started: rove-backoffice-web.
-Checking https://rove-api-b6v6r2j77a-ew.a.run.app/api/health
-curl: (56) The requested URL returned error: 500
-Deployment failed at line 195.
-Database migrations are not automatically reversed. Do not reset the database.
+gcloud logging read \
+  'resource.type="cloud_run_revision" AND resource.labels.service_name="rove-api" AND resource.labels.revision_name="rove-api-00209-zuc" AND timestamp>="2026-12-17T08:48:00Z" AND timestamp<="2026-12-17T09:00:00Z"' \
+  --project=tactical-innovation-f2b97b \
+  --limit=150 \
+  --format='table(timestamp,severity,textPayload,jsonPayload.message)'
