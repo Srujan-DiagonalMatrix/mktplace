@@ -1,17 +1,19 @@
 gcloud run services describe rove-api \
   --project=tactical-innovation-f2b97b \
   --region=europe-west1 \
-  --format=json | python3 -c '
+  --format=json | python3 -c "
 import json, sys
 service = json.load(sys.stdin)
-env = service["spec"]["template"]["spec"]["containers"][0].get("env", [])
-settings = {item["name"]: item for item in env}
-for name in ["ADMIN_NOTIFICATION_EMAIL", "SMTP_HOST", "SMTP_PORT",
-             "SMTP_FROM_EMAIL", "SMTP_USER", "SMTP_PASSWORD",
-             "SMTP_USE_TLS", "SMTP_DELIVERY_MODE"]:
+env = service['spec']['template']['spec']['containers'][0].get('env', [])
+settings = {item['name']: item for item in env}
+names = ['ADMIN_NOTIFICATION_EMAIL', 'SMTP_HOST', 'SMTP_PORT',
+         'SMTP_FROM_EMAIL', 'SMTP_USER', 'SMTP_PASSWORD',
+         'SMTP_USE_TLS', 'SMTP_DELIVERY_MODE']
+for name in names:
     item = settings.get(name, {})
-    print(f"{name}: {'SET' if item.get('value') or item.get('valueFrom') else 'NOT SET'}")
-'
+    status = 'SET' if item.get('value') or item.get('valueFrom') else 'NOT SET'
+    print(name + ': ' + status)
+"
 
 gcloud logging read \
   'resource.type="cloud_run_revision" AND resource.labels.service_name="rove-api" AND ("reservation notification" OR "SMTP" OR "smtp")' \
