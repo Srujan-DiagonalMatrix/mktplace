@@ -1,12 +1,36 @@
-ADMIN_NOTIFICATION_EMAIL: NOT SET
-SMTP_HOST: NOT SET
-SMTP_PORT: NOT SET
-SMTP_FROM_EMAIL: NOT SET
-SMTP_USER: NOT SET
-SMTP_PASSWORD: NOT SET
-SMTP_USE_TLS: NOT SET
-SMTP_DELIVERY_MODE: NOT SET
-TIMESTAMP                    SEVERITY  TEXT_PAYLOAD
-2026-12-18T10:04:37.271991Z  INFO
-2026-12-18T09:52:43.219855Z  INFO
-2026-12-18T09:47:34.490255Z  INFO
+python3 <<'PY'
+import pathlib
+import subprocess
+
+env_file = pathlib.Path(".env")
+if not env_file.is_file():
+    raise SystemExit("ERROR: .env not found. Run this from the ROVE project directory.")
+
+names = {
+    "SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASSWORD",
+    "SMTP_FROM_EMAIL", "SMTP_FROM_NAME", "SMTP_USE_TLS",
+    "SMTP_DELIVERY_MODE",
+}
+settings = {}
+for line in env_file.read_text().splitlines():
+    line = line.strip()
+    if not line or line.startswith("#") or "=" not in line:
+        continue
+    name, value = line.split("=", 1)
+    if name.strip() in names:
+        settings[name.strip()] = value.strip().strip("\"'")
+
+required = ["SMTP_HOST", "SMTP_FROM_EMAIL"]
+missing = [name for name in required if not settings.get(name)]
+if missing:
+    raise SystemExit("Missing values in .env: " + ", ".join(missing))
+
+recipient = input("Admin notification email address: ").strip()
+if not recipient:
+    raise SystemExit("A recipient email address is required.")
+settings["ADMIN_NOTIFICATION_EMAIL"] = recipient
+
+delimiter = "@"
+if any(delimiter in value for value in settings.values()):
+    raise SystemExit("A setting contains @. Use the alternative command provided by the assistant.")
+PY
