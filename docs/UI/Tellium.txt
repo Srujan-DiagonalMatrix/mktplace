@@ -1,0 +1,227 @@
+Implementing Tealium 
+Place the following script snippet at the top of the tag (or in the ). It must be called before any analytics function invocations to prevent race conditions. 
+
+########
+Initial Datalayer 
+Execute this code when the journey initially loads, prior to the first screen, to configure the journey-level data layer. 
+
+window.runAnalytics(function(LBGAnalytics){ LBGAnalytics .data // Set journey name and version of tag spec implemented .setJourney( "BCA Used Car Platform", 2 ) // Populate brand details // TODO: Populate brandName from permitted list: // ["Lloyds","Halifax","BOS","Lloyds Banking Group","MBNA", // "Scottish Widows","UK Land and Farms","Birmingham Midshires", // "Black Horse","Lex Autolease","iWeb","AMC","SJP","PSJP"] .setBrand( brandName ) // Populate business division from permitted list: // ["Retail","Commercial","Insurance and Wealth"] .setDivision( "Commercial" ) // Describe how the content is being optimised for devices // Typical value is "Responsive" .setPresentation( "Desktop" ) // Define the journey's location within a broader product hierarchy .setProduct( "Car Finance", "Lex Autolease" ) // Define the journey's channel classification, between // "Online", "Branch", "Telephony", "Intranet" .setChannel( "Online", undefined, undefined, // is the customer authenticated: false ) // Define the nature of the page or journey .setPageRole( "Servicing" ); }); 
+
+
+########
+Landing Page 
+On-Page Data Layer Trigger this code when the page renders to the customer: 
+
+window.runAnalytics(function(LBGAnalytics){ LBGAnalytics .data // Set the journey's current step number and name .setJourneyStep( "1", "Landing Page" ) // Define journey status and application state .setJourneyStatus( "Application Processing", "Used car vehicle platform and leasing/financing", "Pre-Application" ) .done() .events .pageView() .send(); }); 
+
+Raw Data Layer Details
+ { "JourneyStep": "1", "JourneyStepName": "Landing Page", "JourneyAction": "Application Processing", "JourneyActionNarrative": "Used car vehicle platform and leasing/financing", "ApplicationState": "Pre-Application" } 
+
+On-Page Events Trigger the following functions when the relevant feature on the page is interacted with: On ‘getstarted’ button click (docs) 
+LBGAnalytics.events .send({ JourneyEvent: 'Button Click', LinkValue: 'button/getstarted' }); 
+
+DataLayer variables set by this event: { "JourneyEvent": "Button Click", "LinkValue": "button/getstarted" } 
+
+On ‘car’ button click (docs) LBGAnalytics.events .send({ JourneyEvent: 'Button Click', LinkValue: 'button/car' }); 
+
+DataLayer variables set by this event: { "JourneyEvent": "Button Click", "LinkValue": "button/car" } 
+
+On ‘van’ button click (docs) LBGAnalytics.events .send({ JourneyEvent: 'Button Click', LinkValue: 'button/van' }); 
+
+DataLayer variables set by this event: { "JourneyEvent": "Button Click", "LinkValue": "button/van" } 
+
+On ‘search’ button click (docs) LBGAnalytics.events .send({ JourneyEvent: 'Button Click', LinkValue: 'button/search' }); 
+
+DataLayer variables set by this event: { "JourneyEvent": "Button Click", "LinkValue": "button/search" } 
+
+On ‘browseallvehicles’ button click (docs) LBGAnalytics.events .send({ JourneyEvent: 'Button Click', LinkValue: 'button/browseallvehicles' }); 
+
+DataLayer variables set by this event: { "JourneyEvent": "Button Click", "LinkValue": "button/browseallvehicles" } 
+
+########
+Vehicle Needs 
+On-Page Data Layer 
+Trigger this code when the page renders to the customer: 
+window.runAnalytics(function(LBGAnalytics){ LBGAnalytics .data // Set the journey's current step number and name .setJourneyStep( "2", "Vehicle Needs" ) // Define journey status and application state .setJourneyStatus( "Alternate Journey", "Used car vehicle platform and leasing/financing", "Application" ) // Capture the impression of an interface element .leadViewed( ["[Set as the items that were filtered i.e for a Car filter set as 'Vehicle/Car']","[Additional filters can be added i.e 'Contract Type/Contract Hire']"] ) .done() .events .pageView() .send(); }); 
+
+
+Raw Data Layer Details 
+{ "JourneyStep": "2", "JourneyStepName": "Vehicle Needs", "JourneyAction": "Alternate Journey", "JourneyActionNarrative": "Used car vehicle platform and leasing/financing", "InterfaceImpression": [ "[Set as the items that were filtered i.e for a Car filter set as 'Vehicle/Car']", "[Additional filters can be added i.e 'Contract Type/Contract Hire']" ], "ApplicationState": "Application" } 
+
+On-Page Events 
+Trigger the following functions when the relevant feature on the page is interacted with: 
+On blur/update of ‘vehicletype’ field (docs) LBGAnalytics.events .fieldUpdate('Vehicle Type', dwell_in_ms) .captureInput('vehicletype', value_of_field) .send(); 
+
+DataLayer variables set by this event: { "FieldName": "Vehicle Type" } 
+On blur/update of ‘vehiclecategory’ field (docs) LBGAnalytics.events .fieldUpdate('Vehicle category', dwell_in_ms) .captureInput('vehiclecategory', value_of_field) .send(); 
+
+DataLayer variables set by this event: { "FieldName": "Vehicle category" } 
+On blur/update of ‘fueltype’ field (docs) LBGAnalytics.events .fieldUpdate('Fuel type', dwell_in_ms) .captureInput('fueltype', value_of_field) .send(); 
+
+DataLayer variables set by this event: { "FieldName": "Fuel type" } 
+On blur/update of ‘make’ field (docs) LBGAnalytics.events .fieldUpdate('Make', dwell_in_ms) .captureInput('make', value_of_field) .send(); 
+
+DataLayer variables set by this event: { "FieldName": "Make" } On blur/update of ‘model’ field (docs) LBGAnalytics.events .fieldUpdate('Model', dwell_in_ms) .captureInput('model', value_of_field) .send(); 
+
+DataLayer variables set by this event: { "FieldName": "Model" } On blur/update of ‘transmission’ field (docs) LBGAnalytics.events .fieldUpdate('Transmission', dwell_in_ms) .captureInput('transmission', value_of_field) .send(); 
+
+DataLayer variables set by this event: { "FieldName": "Transmission" } On blur/update of ‘colour’ field (docs) LBGAnalytics.events .fieldUpdate('Colour', dwell_in_ms) .captureInput('colour', value_of_field) .send(); 
+
+DataLayer variables set by this event: { "FieldName": "Colour" } 
+
+On blur/update of ‘yearofmanufacturefrom’ field (docs) LBGAnalytics.events .fieldUpdate('Year of manufacture from', dwell_in_ms) .captureInput('yearofmanufacturefrom', value_of_field) .send(); 
+
+DataLayer variables set by this event: { "FieldName": "Year of manufacture from" } On blur/update of ‘yearofmanufactureto’ field (docs) LBGAnalytics.events .fieldUpdate('Year of manufacture to', dwell_in_ms) .captureInput('yearofmanufactureto', value_of_field) .send(); 
+
+DataLayer variables set by this event: { "FieldName": "Year of manufacture to" } 
+
+On ‘back’ button click (docs) LBGAnalytics.events .send({ JourneyEvent: 'Button Click', LinkValue: 'button/back' }); 
+
+DataLayer variables set by this event: { "JourneyEvent": "Button Click", "LinkValue": "button/back" } 
+
+On ‘skip’ button click (docs) LBGAnalytics.events .send({ JourneyEvent: 'Button Click', LinkValue: 'button/skip' }); 
+
+DataLayer variables set by this event: { "JourneyEvent": "Button Click", "LinkValue": "button/skip" } On ‘next’ button click (docs) LBGAnalytics.events .send({ JourneyEvent: 'Button Click', LinkValue: 'button/next' }); 
+
+DataLayer variables set by this event: { "JourneyEvent": "Button Click", "LinkValue": "button/next" } 
+########
+
+Business Needs 
+On-Page Data Layer 
+Trigger this code when the page renders to the customer: 
+window.runAnalytics(function(LBGAnalytics){ LBGAnalytics .data // Set the journey's current step number and name .setJourneyStep( "3", "Business Needs" ) // Define journey status and application state .setJourneyStatus( "Alternate Journey", "Used car vehicle platform and leasing/financing", "Application" ) // Capture the impression of an interface element .leadViewed( ["[Set as the items that were filtered i.e for a Car filter set as 'Vehicle/Car']","[Additional filters can be added i.e 'Contract Type/Contract Hire']"] ) .done() .events .pageView() .send(); }); 
+
+Raw Data Layer Details { "JourneyStep": "3", "JourneyStepName": "Business Needs", "JourneyAction": "Alternate Journey", "JourneyActionNarrative": "Used car vehicle platform and leasing/financing", "InterfaceImpression": [ "[Set as the items that were filtered i.e for a Car filter set as 'Vehicle/Car']", "[Additional filters can be added i.e 'Contract Type/Contract Hire']" ], "ApplicationState": "Application" } 
+
+On-Page Events 
+Trigger the following functions when the relevant feature on the page is interacted with: 
+On blur/update of ‘contracttype’ field (docs) 
+LBGAnalytics.events .fieldUpdate('Contract type', dwell_in_ms) .captureInput('contracttype', value_of_field) .send(); 
+
+DataLayer variables set by this event: { "FieldName": "Contract type" } 
+On blur/update of ‘contractlength’ field (docs) 
+LBGAnalytics.events .fieldUpdate('Contract length', dwell_in_ms) .captureInput('contractlength', value_of_field) .send(); 
+
+DataLayer variables set by this event: { "FieldName": "Contract length" } On blur/update of ‘estimatedannualmileage’ field (docs) 
+LBGAnalytics.events .fieldUpdate('Estimated annual mileage', dwell_in_ms) .captureInput('estimatedannualmileage', value_of_field) .send(); 
+
+DataLayer variables set by this event: { "FieldName": "Estimated annual mileage" } 
+########
+
+
+Vehicle Selection 
+On-Page Data Layer Trigger this code when the page renders to the customer: 
+window.runAnalytics(function(LBGAnalytics){ LBGAnalytics .data // Set the journey's current step number and name .setJourneyStep( "4", "Vehicle Selection" ) // Define journey status and application state .setJourneyStatus( "Alternate Journey", "Used car vehicle platform and leasing/financing", "Application" ) .setJourneyAmount( "[Number of results displayed i.e for no results shown input '0']" ) // Capture the impression of an interface element .leadViewed( ["[Set as the items that were filtered i.e for a Car filter set as 'Vehicle/Car']","[Additional filters can be added i.e 'Contract Type/Contract Hire']"] ) .done() .events .pageView() .send(); }); 
+
+
+Raw Data Layer Details { "JourneyStep": "4", "JourneyStepName": "Vehicle Selection", "JourneyAction": "Alternate Journey", "JourneyActionNarrative": "Used car vehicle platform and leasing/financing", "JourneyAmount": "[Number of results displayed i.e for no results shown input '0']", "InterfaceImpression": [ "[Set as the items that were filtered i.e for a Car filter set as 'Vehicle/Car']", "[Additional filters can be added i.e 'Contract Type/Contract Hire']" ], "ApplicationState": "Application" } 
+
+On-Page Events 
+Trigger the following functions when the relevant feature on the page is interacted with: 
+On ‘clickvehicleimage’ button click (docs) 
+LBGAnalytics.events .send({ JourneyEvent: 'Button Click', LinkValue: 'button/clickvehicleimage' }); 
+
+DataLayer variables set by this event: { "JourneyEvent": "Button Click", "LinkValue": "button/clickvehicleimage" } 
+
+On ‘financeoption’ button click (docs) LBGAnalytics.events .send({ JourneyEvent: 'Button Click', LinkValue: 'button/financeoption' }); 
+
+DataLayer variables set by this event: { "JourneyEvent": "Button Click", "LinkValue": "button/financeoption" } 
+########
+
+Finance Options 
+On-Page Data Layer 
+Trigger this code when the page renders to the customer: 
+window.runAnalytics(function(LBGAnalytics){ LBGAnalytics .data // Set the journey's current step number and name .setJourneyStep( "5", "Finance Options" ) // Define journey status and application state .setJourneyStatus( "Alternate Journey", "Used car vehicle platform and leasing/financing", "Application" ) .setJourneyProduct( "[Car name i.e 'Ford Kuga']", "[Car sub-details i.e 'Kuga ST-Line 2.5 PHEV 5dr CVT']", undefined ) .setJourneyAmount( "[Total value of car selected i.e for £35,0000 set as '35000']" ) // Capture the impression of an interface element .leadViewed( ["[Set as the items that were filtered i.e for a Car filter set as 'Vehicle/Car']","[Additional filters can be added i.e 'Contract Type/Contract Hire']"] ) .done() .events .pageView() .send(); }); 
+
+Raw Data Layer Details { "JourneyStep": "5", "JourneyStepName": "Finance Options", "JourneyAction": "Alternate Journey", "JourneyActionNarrative": "Used car vehicle platform and leasing/financing", "JourneyAmount": "[Total value of car selected i.e for £35,0000 set as '35000']", "InterfaceImpression": [ "[Set as the items that were filtered i.e for a Car filter set as 'Vehicle/Car']", "[Additional filters can be added i.e 'Contract Type/Contract Hire']" ], "JourneyProduct": "[Car name i.e 'Ford Kuga']", "JourneyTariff": "[Car sub-details i.e 'Kuga ST-Line 2.5 PHEV 5dr CVT']", "ApplicationState": "Application" } 
+
+On-Page Events 
+Trigger the following functions when the relevant feature on the page is interacted with: 
+On blur/update of ‘contracttypesselection’ field (docs) 
+LBGAnalytics.events .fieldUpdate('Contract types selection', dwell_in_ms) .captureInput('contracttypesselection', value_of_field) .send(); 
+
+DataLayer variables set by this event: { "FieldName": "Contract types selection" } 
+On blur/update of ‘extendedcarepackage’ field (docs) LBGAnalytics.events .fieldUpdate('Extended care package', dwell_in_ms) .captureInput('extendedcarepackage', value_of_field) .send(); 
+
+DataLayer variables set by this event: { "FieldName": "Extended care package" } 
+
+On blur/update of ‘contractlength’ field (docs) LBGAnalytics.events .fieldUpdate('Contract length', dwell_in_ms) .captureInput('contractlength', value_of_field) .send(); 
+DataLayer variables set by this event: { "FieldName": "Contract length" } 
+
+On blur/update of ‘annualmileage’ field (docs) LBGAnalytics.events .fieldUpdate('Annual mileage', dwell_in_ms) .captureInput('annualmileage', value_of_field) .send(); 
+
+DataLayer variables set by this event: { "FieldName": "Annual mileage" } 
+
+On blur/update of ‘contractlength’ field (docs) LBGAnalytics.events .fieldUpdate('Contract length', dwell_in_ms) .captureInput('contractlength', value_of_field) .send(); 
+
+DataLayer variables set by this event: { "FieldName": "Contract length" } 
+########
+
+Summary 
+On-Page Data Layer Trigger this code when the page renders to the customer: 
+window.runAnalytics(function(LBGAnalytics){ LBGAnalytics .data // Set the journey's current step number and name .setJourneyStep( "6", "Summary" ) // Define journey status and application state .setJourneyStatus( "Configuration", "Used car vehicle platform and leasing/financing", "Application" ) .setJourneyProduct( "[Car name i.e 'Ford Kuga']", "[Car sub-details i.e 'Kuga ST-Line 2.5 PHEV 5dr CVT']", undefined ) .setJourneyAmount( "[Total value of car selected i.e for £35,0000 set as '35000']" ) // Capture the impression of an interface element .leadViewed( ["[Set as the items that were filtered i.e for a Car filter set as 'Vehicle/Car']","[Additional filters can be added i.e 'Contract Type/Contract Hire']"] ) .done() .events .pageView() .send(); }); 
+
+Raw Data Layer Details { "JourneyStep": "6", "JourneyStepName": "Summary", "JourneyAction": "Configuration", "JourneyActionNarrative": "Used car vehicle platform and leasing/financing", "JourneyAmount": "[Total value of car selected i.e for £35,0000 set as '35000']", "InterfaceImpression": [ "[Set as the items that were filtered i.e for a Car filter set as 'Vehicle/Car']", "[Additional filters can be added i.e 'Contract Type/Contract Hire']" ], "JourneyProduct": "[Car name i.e 'Ford Kuga']", "JourneyTariff": "[Car sub-details i.e 'Kuga ST-Line 2.5 PHEV 5dr CVT']", "ApplicationState": "Application" } 
+
+On-Page Events 
+Trigger the following functions when the relevant feature on the page is interacted with: 
+On ‘reserveforfreeoverlay’ button click (docs) LBGAnalytics.events .send({ JourneyEvent: 'Button Click', LinkValue: 'button/reserveforfreeoverlay' }); 
+DataLayer variables set by this event: { "JourneyEvent": "Button Click", "LinkValue": "button/reserveforfreeoverlay" } 
+
+On ‘reserveforfreeconfirmation’ button click (docs) LBGAnalytics.events .send({ JourneyEvent: 'Button Click', LinkValue: 'button/reserveforfreeconfirmation' }); 
+
+DataLayer variables set by this event: { "JourneyEvent": "Button Click", "LinkValue": "button/reserveforfreeconfirmation" } On ‘proceedconfirmation’ button click (docs) LBGAnalytics.events .send({ JourneyEvent: 'Button Click', LinkValue: 'button/proceedconfirmation' }); 
+
+DataLayer variables set by this event: { "JourneyEvent": "Button Click", "LinkValue": "button/proceedconfirmation" } 
+On ‘back’ button click (docs) LBGAnalytics.events .send({ JourneyEvent: 'Button Click', LinkValue: 'button/back' }); 
+
+DataLayer variables set by this event: { "JourneyEvent": "Button Click", "LinkValue": "button/back" } 
+
+On ‘share’ button click (docs) LBGAnalytics.events .send({ JourneyEvent: 'Button Click', LinkValue: 'button/share' }); 
+
+DataLayer variables set by this event: { "JourneyEvent": "Button Click", "LinkValue": "button/share" } 
+
+On ‘save’ button click (docs) LBGAnalytics.events .send({ JourneyEvent: 'Button Click', LinkValue: 'button/save' }); 
+
+DataLayer variables set by this event: { "JourneyEvent": "Button Click", "LinkValue": "button/save" } 
+Unknown element type: Download PDF 
+########
+
+Confirmation 
+On-Page Data Layer 
+Trigger this code when the page renders to the customer: 
+window.runAnalytics(function(LBGAnalytics){ LBGAnalytics .data // Set the journey's current step number and name .setJourneyStep( "7", "Confirmation" ) // Define journey status and application state .setJourneyStatus( "Service Action Complete", "['Contract Proceeded' or 'Reserved']", "Application" ) .setJourneyProduct( "[Car name i.e 'Ford Kuga']", "[Car sub-details i.e 'Kuga ST-Line 2.5 PHEV 5dr CVT']", undefined ) .setJourneyAmount( "[Total value of car selected i.e for £35,0000 set as '35000']" ) // Capture the impression of an interface element .leadViewed( ["[Set as the items that were filtered i.e for a Car filter set as 'Vehicle/Car']","[Additional filters can be added i.e 'Contract Type/Contract Hire']"] ) .done() .events .pageView() .send(); }); 
+
+Raw Data Layer Details { "JourneyStep": "7", "JourneyStepName": "Confirmation", "JourneyAction": "Service Action Complete", "JourneyActionNarrative": "['Contract Proceeded' or 'Reserved']", "JourneyAmount": "[Total value of car selected i.e for £35,0000 set as '35000']", "JourneyProduct": "[Car name i.e 'Ford Kuga']", "JourneyTariff": "[Car sub-details i.e 'Kuga ST-Line 2.5 PHEV 5dr CVT']", "InterfaceImpression": [ "[Set as the items that were filtered i.e for a Car filter set as 'Vehicle/Car']", "[Additional filters can be added i.e 'Contract Type/Contract Hire']" ], "ApplicationState": "Application" } 
+########
+
+Vehicle Details page 
+On-Page Data Layer 
+Trigger this code when the page renders to the customer: 
+window.runAnalytics(function(LBGAnalytics){ LBGAnalytics .data // Set the journey's current step number and name .setJourneyStep( "7", "Vehicle Details page" ) // Define journey status and application state .setJourneyStatus( "Alternate Journey", "Used car vehicle platform and leasing/financing", "Application" ) .setJourneyProduct( "[Car name i.e 'Ford Kuga']", "[Car sub-details i.e 'Kuga ST-Line 2.5 PHEV 5dr CVT']", undefined ) .setJourneyAmount( "[Total value of car selected i.e for £35,0000 set as '35000']" ) // Capture the impression of an interface element .leadViewed( ["[Set as the items that were filtered i.e for a Car filter set as 'Vehicle/Car']","[Additional filters can be added i.e 'Contract Type/Contract Hire']"] ) .done() .events .pageView() .send(); }); 
+
+Raw Data Layer Details 
+{ "JourneyStep": "7", "JourneyStepName": "Vehicle Details page", "JourneyAction": "Alternate Journey", "JourneyActionNarrative": "Used car vehicle platform and leasing/financing", "InterfaceImpression": [ "[Set as the items that were filtered i.e for a Car filter set as 'Vehicle/Car']", "[Additional filters can be added i.e 'Contract Type/Contract Hire']" ], "JourneyAmount": "[Total value of car selected i.e for £35,0000 set as '35000']", "JourneyProduct": "[Car name i.e 'Ford Kuga']", "JourneyTariff": "[Car sub-details i.e 'Kuga ST-Line 2.5 PHEV 5dr CVT']", "ApplicationState": "Application" } 
+
+On-Page Events 
+Trigger the following functions when the relevant feature on the page is interacted with: 
+On ‘contracthire’ button click (docs) LBGAnalytics.events .send({ JourneyEvent: 'Button Click', LinkValue: 'button/contracthire' }); 
+
+DataLayer variables set by this event: { "JourneyEvent": "Button Click", "LinkValue": "button/contracthire" } 
+
+On ‘contractpurchase’ button click (docs) LBGAnalytics.events .send({ JourneyEvent: 'Button Click', LinkValue: 'button/contractpurchase' }); 
+
+DataLayer variables set by this event: { "JourneyEvent": "Button Click", "LinkValue": "button/contractpurchase" } 
+
+On ‘buyoutright’ button click (docs) LBGAnalytics.events .send({ JourneyEvent: 'Button Click', LinkValue: 'button/buyoutright' }); 
+
+DataLayer variables set by this event: { "JourneyEvent": "Button Click", "LinkValue": "button/buyoutright" } 
+
+On ‘financeoptions’ button click (docs) 
+LBGAnalytics.events .send({ JourneyEvent: 'Button Click', LinkValue: 'button/financeoptions' }); 
+
+DataLayer variables set by this event: { "JourneyEvent": "Button Click", "LinkValue": "button/financeoptions" } 
+########
+
+Full Spec JSON 
+{ "journey": { "name": "BCA Used Car Platform", "journeyName": "BCA Used Car Platform", "journeyVersion": 2, "datalayer": { "Brand": "Lex Autolease", "Division": "Commercial", "Channel": "Online", "State": "Unauth", "Presentation": "Desktop", "ProductGroup": "Car Finance", "ProductSubGroup": "Lex Autolease", "PageRole": "Servicing", "RetailCustomerID": "", "JourneyName": "BCA Used Car Platform", "JourneyDescription": "Understand Customer preferences and choices" } }, "steps": [ { "name": "Landing Page", "datalayer": { "JourneyStep": "1", "JourneyStepName": "Landing Page", "JourneyAction": "Application Processing", "JourneyActionNarrative": "Used car vehicle platform and leasing/financing", "ApplicationState": "Pre-Application" }, "elements": [ { "name": "Get Started", "type": "button", "datalayer": { "JourneyEvent": "Button Click", "LinkValue": "button/getstarted" } }, { "name": "Car", "type": "button", "datalayer": { "JourneyEvent": "Button Click", "LinkValue": "button/car" } }, { "name": "Van", "type": "button", "datalayer": { "JourneyEvent": "Button Click", "LinkValue": "button/van" } }, { "name": "Search", "type": "button", "datalayer": { "JourneyEvent": "Button Click", "LinkValue": "button/search" } }, { "name": "Browse All Vehicles", "type": "button", "datalayer": { "JourneyEvent": "Button Click", "LinkValue": "button/browseallvehicles" } } ] }, { "name": "Vehicle Needs", "datalayer": { "JourneyStep": "2", "JourneyStepName": "Vehicle Needs", "JourneyAction": "Alternate Journey", "JourneyActionNarrative": "Used car vehicle platform and leasing/financing", "InterfaceImpression": [ "[Set as the items that were filtered i.e for a Car filter set as 'Vehicle/Car']", "[Additional filters can be added i.e 'Contract Type/Contract Hire']" ], "ApplicationState": "Application" }, "elements": [ { "name": "Vehicle Type", "type": "trackedinput" }, { "name": "Vehicle category", "type": "trackedinput" }, { "name": "Fuel type", "type": "trackedinput" }, { "name": "Make", "type": "trackedinput" }, { "name": "Model", "type": "trackedinput" }, { "name": "Transmission", "type": "trackedinput" }, { "name": "Colour", "type": "trackedinput" }, { "name": "Year of manufacture from", "type": "trackedinput" }, { "name": "Year of manufacture to", "type": "trackedinput" }, { "name": "Back", "type": "button", "datalayer": { "JourneyEvent": "Button Click", "LinkValue": "button/back" } }, { "name": "Skip", "type": "button", "datalayer": { "JourneyEvent": "Button Click", "LinkValue": "button/skip" } }, { "name": "Next", "type": "button", "datalayer": { "JourneyEvent": "Button Click", "LinkValue": "button/next" } } ] }, { "name": "Business Needs", "datalayer": { "JourneyStep": "3", "JourneyStepName": "Business Needs", "JourneyAction": "Alternate Journey", "JourneyActionNarrative": "Used car vehicle platform and leasing/financing", "InterfaceImpression": [ "[Set as the items that were filtered i.e for a Car filter set as 'Vehicle/Car']", "[Additional filters can be added i.e 'Contract Type/Contract Hire']" ], "ApplicationState": "Application" }, "elements": [ { "name": "Contract type", "type": "trackedinput" }, { "name": "Contract length", "type": "trackedinput" }, { "name": "Estimated annual mileage", "type": "trackedinput" } ] }, { "name": "Vehicle Selection", "datalayer": { "JourneyStep": "4", "JourneyStepName": "Vehicle Selection", "JourneyAction": "Alternate Journey", "JourneyActionNarrative": "Used car vehicle platform and leasing/financing", "JourneyAmount": "[Number of results displayed i.e for no results shown input '0']", "InterfaceImpression": [ "[Set as the items that were filtered i.e for a Car filter set as 'Vehicle/Car']", "[Additional filters can be added i.e 'Contract Type/Contract Hire']" ], "ApplicationState": "Application" }, "elements": [ { "name": "Click Vehicle Image", "type": "button", "datalayer": { "JourneyEvent": "Button Click", "LinkValue": "button/clickvehicleimage" } }, { "name": "Finance Option", "type": "button", "datalayer": { "JourneyEvent": "Button Click", "LinkValue": "button/financeoption" } } ] }, { "name": "Finance Options", "datalayer": { "JourneyStep": "5", "JourneyStepName": "Finance Options", "JourneyAction": "Alternate Journey", "JourneyActionNarrative": "Used car vehicle platform and leasing/financing", "JourneyAmount": "[Total value of car selected i.e for £35,0000 set as '35000']", "InterfaceImpression": [ "[Set as the items that were filtered i.e for a Car filter set as 'Vehicle/Car']", "[Additional filters can be added i.e 'Contract Type/Contract Hire']" ], "JourneyProduct": "[Car name i.e 'Ford Kuga']", "JourneyTariff": "[Car sub-details i.e 'Kuga ST-Line 2.5 PHEV 5dr CVT']", "ApplicationState": "Application" }, "elements": [ { "name": "Contract types selection", "type": "trackedinput" }, { "name": "Extended care package", "type": "trackedinput" }, { "name": "Contract length", "type": "trackedinput" }, { "name": "Annual mileage", "type": "trackedinput" }, { "name": "Contract length", "type": "trackedinput" } ] }, { "name": "Summary", "datalayer": { "JourneyStep": "6", "JourneyStepName": "Summary", "JourneyAction": "Configuration", "JourneyActionNarrative": "Used car vehicle platform and leasing/financing", "JourneyAmount": "[Total value of car selected i.e for £35,0000 set as '35000']", "InterfaceImpression": [ "[Set as the items that were filtered i.e for a Car filter set as 'Vehicle/Car']", "[Additional filters can be added i.e 'Contract Type/Contract Hire']" ], "JourneyProduct": "[Car name i.e 'Ford Kuga']", "JourneyTariff": "[Car sub-details i.e 'Kuga ST-Line 2.5 PHEV 5dr CVT']", "ApplicationState": "Application" }, "elements": [ { "name": "Reserve for free overlay", "type": "button" }, { "name": "Reserve for free confirmation", "type": "button" }, { "name": "Proceed confirmation", "type": "button" }, { "name": "Back", "type": "button" }, { "name": "Share", "type": "button" }, { "name": "Save", "type": "button" }, { "name": "Save", "type": "Download PDF" } ] }, { "name": "Confirmation", "datalayer": { "JourneyStep": "7", "JourneyStepName": "Confirmation", "JourneyAction": "Service Action Complete", "JourneyActionNarrative": "['Contract Proceeded' or 'Reserved']", "JourneyAmount": "[Total value of car selected i.e for £35,0000 set as '35000']", "JourneyProduct": "[Car name i.e 'Ford Kuga']", "JourneyTariff": "[Car sub-details i.e 'Kuga ST-Line 2.5 PHEV 5dr CVT']", "InterfaceImpression": [ "[Set as the items that were filtered i.e for a Car filter set as 'Vehicle/Car']", "[Additional filters can be added i.e 'Contract Type/Contract Hire']" ], "ApplicationState": "Application" }, "elements": [] }, { "name": "Vehicle Details page", "datalayer": { "JourneyStep": "7", "JourneyStepName": "Vehicle Details page", "JourneyAction": "Alternate Journey", "JourneyActionNarrative": "Used car vehicle platform and leasing/financing", "InterfaceImpression": [ "[Set as the items that were filtered i.e for a Car filter set as 'Vehicle/Car']", "[Additional filters can be added i.e 'Contract Type/Contract Hire']" ], "JourneyAmount": "[Total value of car selected i.e for £35,0000 set as '35000']", "JourneyProduct": "[Car name i.e 'Ford Kuga']", "JourneyTariff": "[Car sub-details i.e 'Kuga ST-Line 2.5 PHEV 5dr CVT']", "ApplicationState": "Application" }, "elements": [ { "name": "Contract Hire", "type": "button", "datalayer": { "JourneyEvent": "Button Click", "LinkValue": "button/contracthire" } }, { "name": "Contract Purchase", "type": "button", "datalayer": { "JourneyEvent": "Button Click", "LinkValue": "button/contractpurchase" } }, { "name": "Buy Outright", "type": "button", "datalayer": { "JourneyEvent": "Button Click", "LinkValue": "button/buyoutright" } }, { "name": "Finance Options", "type": "button", "datalayer": { "JourneyEvent": "Button Click", "LinkValue": "button/financeoptions" } } ] } ] }
