@@ -2,9 +2,9 @@ python3 <<'PY'
 import pathlib
 import subprocess
 
-env_file = pathlib.Path(".env")
+env_file = pathlib.Path(".env.docker")
 if not env_file.is_file():
-    raise SystemExit("ERROR: .env not found. Run this from the ROVE project directory.")
+    raise SystemExit("ERROR: .env.docker not found in the current folder.")
 
 names = {
     "SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASSWORD",
@@ -20,17 +20,24 @@ for line in env_file.read_text().splitlines():
     if name.strip() in names:
         settings[name.strip()] = value.strip().strip("\"'")
 
-required = ["SMTP_HOST", "SMTP_FROM_EMAIL"]
-missing = [name for name in required if not settings.get(name)]
+missing = [name for name in ("SMTP_HOST", "SMTP_FROM_EMAIL") if not settings.get(name)]
 if missing:
-    raise SystemExit("Missing values in .env: " + ", ".join(missing))
+    raise SystemExit("Missing values in .env.docker: " + ", ".join(missing))
 
 recipient = input("Admin notification email address: ").strip()
 if not recipient:
     raise SystemExit("A recipient email address is required.")
 settings["ADMIN_NOTIFICATION_EMAIL"] = recipient
 
-delimiter = "@"
-if any(delimiter in value for value in settings.values()):
-    raise SystemExit("A setting contains @. Use the alternative command provided by the assistant.")
+if any("|" in value for value in settings.values()):
+    raise SystemExit("A setting contains '|'. Contact the assistant for an alternative.")
+
+env_arg = "^|^" + "|".join(f"{key}={value}" for key, value in settings.items())
+subprocess.run([
+    "gcloud", "run", "services", "update", "rove-api",
+    "--project=tactical-innovation-f2b97b",
+    "--region=europe-west1",
+    "--update-env-vars=" + env_arg,
+], check=True)
+print("Email settings applied to rove-api.")
 PY
