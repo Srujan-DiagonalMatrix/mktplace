@@ -1,10 +1,9 @@
-unset ROVE_ADMIN_RECIPIENT
-Admin notification email address: Srujan.Kumar@lloydsbanking.com
-Deploying...
-Creating Revision................done
-Done.
-Service [rove-api] revision [rove-api-00219-gab] has been deployed and is serving 100 percent of traffic.
-Service URL: https://rove-api-446065888450.europe-west1.run.app
-The revision can be reached directly at https://u-20261218111333-16097aac---rove-api-b6v6r2j77a-ew.a.run.app
-Proxy locally with: gcloud run services proxy rove-api --region europe-west1 --project tactical-innovation-f2b97b
-Email settings applied to rove-api.
+printf "Email addresses (comma-separated): "
+IFS= read -r ROVE_RECIPIENTS
+
+gcloud run services update rove-api \
+  --project=tactical-innovation-f2b97b \
+  --region=europe-west1 \
+  --update-env-vars="^|^ADMIN_NOTIFICATION_EMAIL=${ROVE_RECIPIENTS}"
+
+unset ROVE_RECIPIENTS
