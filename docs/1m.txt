@@ -1,9 +1,20 @@
-HTTP/2 200 
-content-type: application/json
-x-cloud-trace-context: 31b12db7a454ac4a72f58869e603b051;o=1
-date: Thu, 17 Dec 2026 08:54:54 GMT
-server: Google Frontend
-content-length: 59
-alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+gcloud run services describe rove-api \
+  --project=tactical-innovation-f2b97b \
+  --region=europe-west1 \
+  --format=json | python3 -c '
+import json, sys
+service = json.load(sys.stdin)
+env = service["spec"]["template"]["spec"]["containers"][0].get("env", [])
+settings = {item["name"]: item for item in env}
+for name in ["ADMIN_NOTIFICATION_EMAIL", "SMTP_HOST", "SMTP_PORT",
+             "SMTP_FROM_EMAIL", "SMTP_USER", "SMTP_PASSWORD",
+             "SMTP_USE_TLS", "SMTP_DELIVERY_MODE"]:
+    item = settings.get(name, {})
+    print(f"{name}: {'SET' if item.get('value') or item.get('valueFrom') else 'NOT SET'}")
+'
 
-{"status":"ok","service":"rove-api","database":"connected"}%  
+gcloud logging read \
+  'resource.type="cloud_run_revision" AND resource.labels.service_name="rove-api" AND ("reservation notification" OR "SMTP" OR "smtp")' \
+  --project=tactical-innovation-f2b97b \
+  --limit=40 \
+  --format='table(timestamp,severity,textPayload)'
