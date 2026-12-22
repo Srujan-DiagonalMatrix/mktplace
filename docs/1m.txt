@@ -1,9 +1,1 @@
-printf "Email addresses (comma-separated): "
-IFS= read -r ROVE_RECIPIENTS
-
-gcloud run services update rove-api \
-  --project=tactical-innovation-f2b97b \
-  --region=europe-west1 \
-  --update-env-vars="^|^ADMIN_NOTIFICATION_EMAIL=${ROVE_RECIPIENTS}"
-
-unset ROVE_RECIPIENTS
+//cloudresourcemanager.googleapis.com/projects/tactical-innovation-f2b97b
