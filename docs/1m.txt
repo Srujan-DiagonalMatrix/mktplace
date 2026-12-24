@@ -1,1 +1,7 @@
-//cloudresourcemanager.googleapis.com/projects/tactical-innovation-f2b97b
+for svc in rove-web rove-api; do
+  echo "=== $svc ==="
+  gcloud run services describe "$svc" \
+    --project=tactical-innovation-f2b97b \
+    --region=europe-west1 \
+    --format='value(spec.template.spec.containers[0].image,status.latestReadyRevisionName)'
+done
