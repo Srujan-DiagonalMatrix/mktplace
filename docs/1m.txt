@@ -1,3 +1,10 @@
+for svc in rove-web rove-api; do
+  echo "=== $svc ==="
+  gcloud run services describe "$svc" \
+    --project=tactical-innovation-f2b97b \
+    --region=europe-west1 \
+    --format='value(spec.template.spec.containers[0].image,status.latestReadyRevisionName)'
+done
 === rove-web ===
 europe-west1-docker.pkg.dev/tactical-innovation-f2b97b/cloud-run-source-deploy/rove-web:u-20261224101734-2df3c156       rove-web-00261-dac
 === rove-api ===
