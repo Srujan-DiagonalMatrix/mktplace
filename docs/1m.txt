@@ -1,70 +1,240 @@
-Request URL
-https://www.lexautolease.co.uk/businessvehicles/api/applications/d8424b68-d77e-4c6e-88d9-0edf641f5fd1/finance-selection
-Request method
-PUT
-Status code
-400 Bad Request
-Remote address
-2.16.247.171:443
-Referrer policy
-strict-origin-when-cross-origin
-access-control-allow-credentials
-true
-cache-control
-private, no-store
-content-length
-74
-content-type
-application/json
-date
-Thu, 24 Dec 2026 10:33:21 GMT
-server-timing
-ak_p; desc="1798108401085_34666173_314612288_13529_17385_14_0_219";dur=1
-strict-transport-security
-max-age=31536000 ; includeSubDomains
-x-cloud-trace-context
-ee73e231bec3030a448397b4a6dee1ea;o=1
-:authority
-www.lexautolease.co.uk
-:method
-PUT
-:path
-/businessvehicles/api/applications/d8424b68-d77e-4c6e-88d9-0edf641f5fd1/finance-selection
-:scheme
-https
-accept
-*/*
-accept-encoding
-gzip, deflate, br, zstd
-accept-language
-en-GB,en-US;q=0.9,en;q=0.8
-cache-control
-no-cache
-content-length
-60
-content-type
-application/json
-cookie
-AMCVS_230D643E5A2550980A495DB6%40AdobeOrg=1; WTLOPTOUT=X; OPTOUTMULTIMESSAGE=1; s_cc=true; LPVID=Q0MmE5MzdlYzY0YzdjODc4; LBGc3=ytqi8ym0200X4LFlexautoleasecouk; ak_bmsc=F2F2EF0B8A4FC4A88B44A18EA13D9665~000000000000000000000000000000~YAAQhOxlX1n0zoCiAQAA2+lCpwJJmYZwllIBO5xrXXTcegIeQ/TcubPf2eeEZJE/OITp4D1BP88XZMRGvL8nTz/vNM1YXZpMYHD4Fd0fC96VKdi6NsF990IgbYAY2upwTlvmBSH16ZYjxoY6en1eVVMQLntqD9f0Wo+zYM9rN6N39Tps/OlscLF95A98NGUAn9YP1/NIsRRoLEyFX9JHQxGH7Bv9xZI1oRa9VljTs0/Lrq199HHv1vfa79A6EP/viwWrhk6Cuk9OEw6slFezygZciDHYujxkJg5kKLvruQ+f1DNROtWtfqXT/sK0JfKqHxpbXKbofb4VmiIl3CJcN8dCicXKm0205ZhEEBdrFjOT3TKn9Y0TeMfSl9mrTjIzuW0HIZ1aUQGPSVDxIYoazGecoA==; at_check=true; _cs_mk_aa=0.3360825292338072_1798105799332; LPSID-49955747=NT-3UQWDTMmKmg-KFFhDUA; rove_guest_958d6023ef224cdba7689f5bb850a328=CAUIzpEJ8VsB9fGaMg-lN05uV3Fa6knBmm8LBRuT7eo; rove_guest_3929c349abf3422f960302209a7c5da0=yYFA8GAi-JFpaBIoakS6z6jvvxVvmMO7k5Uf7zdzMKw; AMCV_230D643E5A2550980A495DB6%40AdobeOrg=-2121179033|MCIDTS|20811|MCMID|90099193883346157843368107177196577344|MCAAMLH-1798707311|6|MCAAMB-1798707311|6G1ynYcLPuiQxYZrsz_pkqfLG9yMXBpb2zX5dvJdYQJzPXImdj0y|MCOPTOUT-1798109711s|NONE|MCAID|NONE|vVersion|5.3.0; rove_guest_46e0b5d8050c4544970167c7f692e681=0Fbk_Cq5vjMpTjy4pUMYPLCOF4fBrsY5rnC3tLtYRyM; _gcl_au=1.1.1458344376.1798040542.648019237.1798040542.1798108098; OPTOUTMULTI=0:0%7Cc1:1%7Cc3:0%7Cc5:0%7Cc4:0%7Cc2:0; RT="z=1&dm=www.lexautolease.co.uk&si=416e77e4-ace9-4315-ab8a-ea6a6bbff4c0&ss=my1drl93&sl=9&tt=9jf&bcn=%2F%2Face820af.akstat.io%2F&ld=1decg"; rove_guest_d8424b68d77e4c6e88d90edf641f5fd1=UvCToJ6LerzUT5ob4WXCX4rXr2yMhrxhAdrl-dZcP-E; mbox=PC#b361fcf165ae463983a3b540486e6750.37_0#1861352903|session#3a9133d9fc484024930d409a7630f5e1#1798110239; s_sq=%5B%5BB%5D%5D; utag_main=v_id:01a2a390ee0e000e3c33b30eaff405075003406d009dc$_sn:3$_se:165$_ss:0$_st:1798110201049$_afdt:2026-12-23T15%3A41%3A54.065$vapi_domain:lexautolease.co.uk$dc_visit:2$ses_id:1798105799158%3Bexp-session$_pn:10%3Bexp-session$_aaof:N%3Bexp-session$dc_event:44%3Bexp-session
-origin
-https://www.lexautolease.co.uk
-pragma
-no-cache
-priority
-u=1, i
-referer
-https://www.lexautolease.co.uk/businessvehicles/Finance-Options?catalogue=1&journey_step=3&source=homepage-search&homepage_type=van&homepage_make=Vauxhall&homepage_model=Vauxhall
-sec-ch-ua
-"Google Chrome";v="159", "Not/A)Brand";v="8", "Chromium";v="159"
-sec-ch-ua-mobile
-?0
-sec-ch-ua-platform
-"macOS"
-sec-fetch-dest
-empty
-sec-fetch-mode
-cors
-sec-fetch-site
-same-origin
-user-agent
-Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
+{
+    "id": "16c12a4a-2ca1-40f8-9025-47b343b8e54f",
+    "created_at": "2026-12-24T10:48:09.289474Z",
+    "updated_at": "2026-12-24T10:48:19.700112Z",
+    "application_id": "5814dccf-8247-4930-82fd-d5c19c362b75",
+    "vehicle_id": "b294c277-bd67-41c0-8ccd-0822bcd64f52",
+    "selected_at": "2026-12-24T10:48:19.736794Z",
+    "finance_plan_cleared": true
+}
+{
+    "application_id": "5814dccf-8247-4930-82fd-d5c19c362b75",
+    "vehicle_id": "b60dea85-e987-4425-a5cf-d7850b76a237",
+    "vehicle_selection_id": "16c12a4a-2ca1-40f8-9025-47b343b8e54f",
+    "default_term_months": 48,
+    "used_hire_rates": [
+        {
+            "term_months": 12,
+            "annual_mileage": 5000
+        },
+        {
+            "term_months": 12,
+            "annual_mileage": 8000
+        },
+        {
+            "term_months": 12,
+            "annual_mileage": 10000
+        },
+        {
+            "term_months": 12,
+            "annual_mileage": 15000
+        },
+        {
+            "term_months": 12,
+            "annual_mileage": 20000
+        },
+        {
+            "term_months": 24,
+            "annual_mileage": 5000
+        },
+        {
+            "term_months": 24,
+            "annual_mileage": 8000
+        },
+        {
+            "term_months": 24,
+            "annual_mileage": 10000
+        },
+        {
+            "term_months": 24,
+            "annual_mileage": 15000
+        },
+        {
+            "term_months": 24,
+            "annual_mileage": 20000
+        },
+        {
+            "term_months": 36,
+            "annual_mileage": 5000
+        },
+        {
+            "term_months": 36,
+            "annual_mileage": 8000
+        },
+        {
+            "term_months": 36,
+            "annual_mileage": 10000
+        },
+        {
+            "term_months": 36,
+            "annual_mileage": 15000
+        },
+        {
+            "term_months": 36,
+            "annual_mileage": 20000
+        },
+        {
+            "term_months": 48,
+            "annual_mileage": 5000
+        },
+        {
+            "term_months": 48,
+            "annual_mileage": 8000
+        },
+        {
+            "term_months": 48,
+            "annual_mileage": 10000
+        },
+        {
+            "term_months": 48,
+            "annual_mileage": 15000
+        },
+        {
+            "term_months": 48,
+            "annual_mileage": 20000
+        }
+    ],
+    "default_annual_mileage": 5000,
+    "quotes": [
+        {
+            "id": "ea19d83e-7984-4a25-b825-5a243689faf6",
+            "created_at": "2026-12-24T10:48:10.963535Z",
+            "updated_at": "2026-12-24T10:48:10.963535Z",
+            "vehicle_selection_id": "16c12a4a-2ca1-40f8-9025-47b343b8e54f",
+            "finance_product_id": "51bd4b31-7078-4702-9001-000000000001",
+            "quote_reference": "ROVE-16c12a4a-2ca1-40f8-9025-47b343b8e54f-contract_hire-48-5000",
+            "term_months": 48,
+            "annual_mileage": 5000,
+            "monthly_payment": "282.84",
+            "upfront_payment": "0.00",
+            "balloon_payment": null,
+            "total_payable": "13576.32",
+            "currency": "GBP",
+            "valid_until": null,
+            "pricing_breakdown": {
+                "smr_cost": "31.42",
+                "extended_care": "false",
+                "used_hire_rate": "c80b22c3-4a02-48df-b47c-ac6fdae0d6b9",
+                "total_payable_ex_vat": "13576.32",
+                "total_payable_inc_vat": "16291.58",
+                "total_vat_payable": "2715.26"
+            },
+            "product_code": "contract_hire",
+            "product_name": "Contract Hire",
+            "product_description": null,
+            "ownership_at_end": false,
+            "has_balloon_payment": false,
+            "allows_amendment": true,
+            "vat_reclaim_possible": true,
+            "capital_allowance_possible": false
+        },
+        {
+            "id": "b33b726f-0d75-4450-abc8-16e12b5f0403",
+            "created_at": "2026-12-24T10:48:10.963535Z",
+            "updated_at": "2026-12-24T10:48:10.963535Z",
+            "vehicle_selection_id": "16c12a4a-2ca1-40f8-9025-47b343b8e54f",
+            "finance_product_id": "51bd4b31-7078-4702-9001-000000000002",
+            "quote_reference": "ROVE-16c12a4a-2ca1-40f8-9025-47b343b8e54f-finance_lease-48-5000",
+            "term_months": 48,
+            "annual_mileage": 5000,
+            "monthly_payment": "0.00",
+            "upfront_payment": "1200.00",
+            "balloon_payment": "0.00",
+            "total_payable": "1200.00",
+            "currency": "GBP",
+            "valid_until": null,
+            "pricing_breakdown": null,
+            "product_code": "finance_lease",
+            "product_name": "Finance Lease",
+            "product_description": null,
+            "ownership_at_end": false,
+            "has_balloon_payment": true,
+            "allows_amendment": false,
+            "vat_reclaim_possible": true,
+            "capital_allowance_possible": false
+        },
+        {
+            "id": "2a2d5b33-3240-4942-b8c6-d978bc5851a1",
+            "created_at": "2026-12-24T10:48:10.963535Z",
+            "updated_at": "2026-12-24T10:48:10.963535Z",
+            "vehicle_selection_id": "16c12a4a-2ca1-40f8-9025-47b343b8e54f",
+            "finance_product_id": "51bd4b31-7078-4702-9001-000000000003",
+            "quote_reference": "ROVE-16c12a4a-2ca1-40f8-9025-47b343b8e54f-hire_purchase-48-5000",
+            "term_months": 48,
+            "annual_mileage": 5000,
+            "monthly_payment": "572.20",
+            "upfront_payment": "3000.00",
+            "balloon_payment": null,
+            "total_payable": "30465.67",
+            "currency": "GBP",
+            "valid_until": null,
+            "pricing_breakdown": {
+                "smr_cost": "31.42",
+                "vat_rate": "0.20",
+                "monthly_fee": "15",
+                "funded_value": "18446.50",
+                "customer_rate": "0.0740",
+                "extended_care": "false",
+                "vat_per_month": "95.37",
+                "pricing_version": "cp-gross-smr-v4:9eb3150762b6ccfb",
+                "road_fund_licence": "800",
+                "total_vat_payable": "4577.61",
+                "smr_annual_mileage": "5000",
+                "funded_value_ex_vat": "15372.08",
+                "monthly_cost_ex_vat": "476.83",
+                "term_fees_per_month": "20.83333333333333333333333333",
+                "monthly_cost_inc_vat": "572.20",
+                "total_payable_ex_vat": "25888.06",
+                "vehicle_depreciation": "18436.50",
+                "vehicle_value_ex_vat": "17872.08",
+                "total_payable_inc_vat": "30465.67",
+                "vehicle_value_inc_vat": "21446.50",
+                "depreciation_per_month": "384.09375",
+                "average_vehicle_capital": "9228.25",
+                "total_annual_vehicle_rate": "0.0740",
+                "vehicle_finance_over_term": "2731.562000",
+                "vehicle_finance_per_month": "56.90754166666666666666666667",
+                "total_rental_cost_over_term": "27465.67",
+                "total_rental_cost_over_term_ex_vat": "22888.06"
+            },
+            "product_code": "hire_purchase",
+            "product_name": "Hire Purchase",
+            "product_description": null,
+            "ownership_at_end": true,
+            "has_balloon_payment": false,
+            "allows_amendment": true,
+            "vat_reclaim_possible": true,
+            "capital_allowance_possible": true
+        },
+        {
+            "id": "ec0b7431-d338-487d-8a5e-b8bf52e85b66",
+            "created_at": "2026-12-24T10:48:10.963535Z",
+            "updated_at": "2026-12-24T10:48:10.963535Z",
+            "vehicle_selection_id": "16c12a4a-2ca1-40f8-9025-47b343b8e54f",
+            "finance_product_id": "51bd4b31-7078-4702-9001-000000000004",
+            "quote_reference": "ROVE-16c12a4a-2ca1-40f8-9025-47b343b8e54f-outright_purchase-48-5000",
+            "term_months": 48,
+            "annual_mileage": 5000,
+            "monthly_payment": null,
+            "upfront_payment": "21446.50",
+            "balloon_payment": null,
+            "total_payable": "21446.50",
+            "currency": "GBP",
+            "valid_until": null,
+            "pricing_breakdown": {
+                "vehicle_value_inc_vat": "21446.50"
+            },
+            "product_code": "outright_purchase",
+            "product_name": "Outright Purchase",
+            "product_description": null,
+            "ownership_at_end": true,
+            "has_balloon_payment": false,
+            "allows_amendment": false,
+            "vat_reclaim_possible": false,
+            "capital_allowance_possible": true
+        }
+    ],
+    "selection": null
+}
+
+{"detail":"Finance quote does not belong to the active vehicle selection"}
