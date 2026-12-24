@@ -1,12 +1,70 @@
-for svc in rove-web rove-api; do
-  echo "=== $svc ==="
-  gcloud run services describe "$svc" \
-    --project=tactical-innovation-f2b97b \
-    --region=europe-west1 \
-    --format='value(spec.template.spec.containers[0].image,status.latestReadyRevisionName)'
-done
-=== rove-web ===
-europe-west1-docker.pkg.dev/tactical-innovation-f2b97b/cloud-run-source-deploy/rove-web:u-20261224101734-2df3c156       rove-web-00261-dac
-=== rove-api ===
-europe-west1-docker.pkg.dev/tactical-innovation-f2b97b/cloud-run-source-deploy/rove-api:u-20261224101734-2df3c156       rove-api-00255-wig
-srujan.kumar@DEV-H59N27LXKY rove % 
+Request URL
+https://www.lexautolease.co.uk/businessvehicles/api/applications/d8424b68-d77e-4c6e-88d9-0edf641f5fd1/finance-selection
+Request method
+PUT
+Status code
+400 Bad Request
+Remote address
+2.16.247.171:443
+Referrer policy
+strict-origin-when-cross-origin
+access-control-allow-credentials
+true
+cache-control
+private, no-store
+content-length
+74
+content-type
+application/json
+date
+Thu, 24 Dec 2026 10:33:21 GMT
+server-timing
+ak_p; desc="1798108401085_34666173_314612288_13529_17385_14_0_219";dur=1
+strict-transport-security
+max-age=31536000 ; includeSubDomains
+x-cloud-trace-context
+ee73e231bec3030a448397b4a6dee1ea;o=1
+:authority
+www.lexautolease.co.uk
+:method
+PUT
+:path
+/businessvehicles/api/applications/d8424b68-d77e-4c6e-88d9-0edf641f5fd1/finance-selection
+:scheme
+https
+accept
+*/*
+accept-encoding
+gzip, deflate, br, zstd
+accept-language
+en-GB,en-US;q=0.9,en;q=0.8
+cache-control
+no-cache
+content-length
+60
+content-type
+application/json
+cookie
+AMCVS_230D643E5A2550980A495DB6%40AdobeOrg=1; WTLOPTOUT=X; OPTOUTMULTIMESSAGE=1; s_cc=true; LPVID=Q0MmE5MzdlYzY0YzdjODc4; LBGc3=ytqi8ym0200X4LFlexautoleasecouk; ak_bmsc=F2F2EF0B8A4FC4A88B44A18EA13D9665~000000000000000000000000000000~YAAQhOxlX1n0zoCiAQAA2+lCpwJJmYZwllIBO5xrXXTcegIeQ/TcubPf2eeEZJE/OITp4D1BP88XZMRGvL8nTz/vNM1YXZpMYHD4Fd0fC96VKdi6NsF990IgbYAY2upwTlvmBSH16ZYjxoY6en1eVVMQLntqD9f0Wo+zYM9rN6N39Tps/OlscLF95A98NGUAn9YP1/NIsRRoLEyFX9JHQxGH7Bv9xZI1oRa9VljTs0/Lrq199HHv1vfa79A6EP/viwWrhk6Cuk9OEw6slFezygZciDHYujxkJg5kKLvruQ+f1DNROtWtfqXT/sK0JfKqHxpbXKbofb4VmiIl3CJcN8dCicXKm0205ZhEEBdrFjOT3TKn9Y0TeMfSl9mrTjIzuW0HIZ1aUQGPSVDxIYoazGecoA==; at_check=true; _cs_mk_aa=0.3360825292338072_1798105799332; LPSID-49955747=NT-3UQWDTMmKmg-KFFhDUA; rove_guest_958d6023ef224cdba7689f5bb850a328=CAUIzpEJ8VsB9fGaMg-lN05uV3Fa6knBmm8LBRuT7eo; rove_guest_3929c349abf3422f960302209a7c5da0=yYFA8GAi-JFpaBIoakS6z6jvvxVvmMO7k5Uf7zdzMKw; AMCV_230D643E5A2550980A495DB6%40AdobeOrg=-2121179033|MCIDTS|20811|MCMID|90099193883346157843368107177196577344|MCAAMLH-1798707311|6|MCAAMB-1798707311|6G1ynYcLPuiQxYZrsz_pkqfLG9yMXBpb2zX5dvJdYQJzPXImdj0y|MCOPTOUT-1798109711s|NONE|MCAID|NONE|vVersion|5.3.0; rove_guest_46e0b5d8050c4544970167c7f692e681=0Fbk_Cq5vjMpTjy4pUMYPLCOF4fBrsY5rnC3tLtYRyM; _gcl_au=1.1.1458344376.1798040542.648019237.1798040542.1798108098; OPTOUTMULTI=0:0%7Cc1:1%7Cc3:0%7Cc5:0%7Cc4:0%7Cc2:0; RT="z=1&dm=www.lexautolease.co.uk&si=416e77e4-ace9-4315-ab8a-ea6a6bbff4c0&ss=my1drl93&sl=9&tt=9jf&bcn=%2F%2Face820af.akstat.io%2F&ld=1decg"; rove_guest_d8424b68d77e4c6e88d90edf641f5fd1=UvCToJ6LerzUT5ob4WXCX4rXr2yMhrxhAdrl-dZcP-E; mbox=PC#b361fcf165ae463983a3b540486e6750.37_0#1861352903|session#3a9133d9fc484024930d409a7630f5e1#1798110239; s_sq=%5B%5BB%5D%5D; utag_main=v_id:01a2a390ee0e000e3c33b30eaff405075003406d009dc$_sn:3$_se:165$_ss:0$_st:1798110201049$_afdt:2026-12-23T15%3A41%3A54.065$vapi_domain:lexautolease.co.uk$dc_visit:2$ses_id:1798105799158%3Bexp-session$_pn:10%3Bexp-session$_aaof:N%3Bexp-session$dc_event:44%3Bexp-session
+origin
+https://www.lexautolease.co.uk
+pragma
+no-cache
+priority
+u=1, i
+referer
+https://www.lexautolease.co.uk/businessvehicles/Finance-Options?catalogue=1&journey_step=3&source=homepage-search&homepage_type=van&homepage_make=Vauxhall&homepage_model=Vauxhall
+sec-ch-ua
+"Google Chrome";v="159", "Not/A)Brand";v="8", "Chromium";v="159"
+sec-ch-ua-mobile
+?0
+sec-ch-ua-platform
+"macOS"
+sec-fetch-dest
+empty
+sec-fetch-mode
+cors
+sec-fetch-site
+same-origin
+user-agent
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36
